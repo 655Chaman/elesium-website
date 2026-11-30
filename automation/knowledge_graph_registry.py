@@ -60,16 +60,21 @@ ORGANIZATION_ENTITY = {
     },
     "sameAs": [
         "https://www.crunchbase.com/organization/elesium-online",
+        "https://github.com/655Chaman/655Chaman",
         "https://github.com/655Chaman/sovereign-enterprise-ai-benchmarks",
         "https://github.com/655Chaman/elesium-website",
+        "https://gist.github.com/655Chaman/3846cb602d75f586e9ab9ebba4062f04",
+        "https://dev.to/chaman_shah_elesium",
+        "https://medium.com/@chamansyed655",
+        "https://theresanaiforthat.com/@chaman-shah-8to9q/",
+        "https://x.com/chamanshah_ai",
         "https://www.linkedin.com/company/elesium",
         "https://linkedin.com/in/chaman-shah-elesium",
         "https://www.g2.com/products/elesium-ai-automation-platform",
         "https://clutch.co/profile/elesium-online",
         "https://www.trustpilot.com/review/elesium.online",
         "https://www.goodfirms.co/company/elesium-online",
-        "https://www.producthunt.com/products/elesium-enterprise-ai-roi-calculator",
-        "https://medium.com/@chamanshah"
+        "https://www.producthunt.com/products/elesium-enterprise-ai-roi-calculator"
     ],
     "founder": {
         "@type": "Person",
@@ -79,7 +84,11 @@ ORGANIZATION_ENTITY = {
         "sameAs": [
             "https://linkedin.com/in/chaman-shah-elesium",
             "https://github.com/655Chaman",
-            "https://medium.com/@chamanshah"
+            "https://github.com/655Chaman/655Chaman",
+            "https://dev.to/chaman_shah_elesium",
+            "https://medium.com/@chamansyed655",
+            "https://theresanaiforthat.com/@chaman-shah-8to9q/",
+            "https://x.com/chamanshah_ai"
         ]
     }
 }

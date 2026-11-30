@@ -124,6 +124,10 @@ export default function Portfolio() {
                 },
                 sameAs: [
                     'https://github.com/655Chaman',
+                    'https://github.com/655Chaman/655Chaman',
+                    'https://dev.to/chaman_shah_elesium',
+                    'https://medium.com/@chamansyed655',
+                    'https://theresanaiforthat.com/@chaman-shah-8to9q/',
                     'https://linkedin.com/in/chaman-shah-elesium',
                     'https://x.com/chamanshah_ai',
                     'https://elesium.online/authors/chaman-shah/',
