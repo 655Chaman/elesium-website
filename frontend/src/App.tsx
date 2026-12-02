@@ -280,7 +280,7 @@ function App() {
                             <Route path="/about" element={<AuthorProfile />} />
                             <Route path="/about/" element={<AuthorProfile />} />
                             <Route path="/team/chaman-shah" element={<Navigate to="/authors/chaman-shah/" replace />} />
-                            <Route path="/team" element={<AuthorProfile />} />
+                            <Route path="/team" element={<Navigate to="/authors/chaman-shah/" replace />} />
                             <Route path="/author" element={<Navigate to="/authors/chaman-shah/" replace />} />
                             <Route path="/chaman-shah" element={<Navigate to="/authors/chaman-shah/" replace />} />
                             <Route path="/solutions" element={<SolutionsHub />} />

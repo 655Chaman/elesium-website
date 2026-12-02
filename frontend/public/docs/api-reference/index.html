@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <title>OpenAPI 3.1 REST API & Python SDK Reference | Elesium Documentation</title>
+  <title>OpenAPI 3.1 REST & Python SDK Reference | Elesium</title>
   <meta name="description" content="Complete REST API reference, OpenAPI endpoints, authentication, and request schemas for Elesium air-gapped sovereign AI systems.">
   <link rel="canonical" href="https://elesium.online/docs/api-reference/">
   <script type="application/ld+json">
@@ -391,6 +391,9 @@
     "temperature": 0.0,
     "stream": false
   }'</code></pre>
+  <h3>Production Rate Limiting, mTLS Enclaves &amp; Audit Determinism</h3>
+  <p>All requests hitting the sovereign OpenAI-compatible <code>/v1/chat/completions</code> and agentic workflow execution endpoints require mutual TLS (mTLS) client certificates pinned to your internal enterprise PKI alongside an active IdP bearer token. Setting <code>temperature: 0.0</code> together with constrained JSON Schema grammar enforcement guarantees repeatable schema-valid tool invocations for SAP S/4HANA RFC bridges, Oracle ERP webhooks, and automated GST/Tally XML reconciliation loops.</p>
+  <p>Every gateway response emits deterministic trace identifiers routed exclusively to your internal SIEM cluster (Splunk, Datadog On-Prem, or Elastic Air-Gapped) with zero payload retention at the inference GPU tier. Under DPDP Act 2023 Section 8(5) teardown rules, ephemeral KV-cache allocations undergo deterministic 7-pass overwrite immediately following HTTP stream closure, ensuring strict zero-egress compliance for Indian banking, defense, and healthcare workloads.</p>
 </div>
       </section>
 

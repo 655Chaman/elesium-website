@@ -113,7 +113,6 @@ def generate_sitemap():
         {"path": "/ae/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/InternationalRegionHub.tsx"},
         {"path": "/authors/chaman-shah/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/AuthorProfile.tsx"},
         {"path": "/about/", "priority": "0.85", "changefreq": "monthly", "file": "frontend/src/components/pages/AuthorProfile.tsx"},
-        {"path": "/team/", "priority": "0.8", "changefreq": "weekly", "file": "frontend/src/components/pages/AuthorProfile.tsx"},
         {"path": "/portfolio/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/Portfolio.tsx"},
         {"path": "/waitlist/", "priority": "0.8", "changefreq": "weekly", "file": "frontend/src/components/pages/Waitlist.tsx"},
         {"path": "/onboarding/", "priority": "0.9", "changefreq": "daily", "file": "frontend/src/components/pages/EnterpriseOnboarding.tsx"},
@@ -226,20 +225,47 @@ def generate_sitemap():
     else:
         print(f"Warning: {TS_PATH} not found.")
 
-    # Portfolio / My Diary essays & mind dumps
+    # Portfolio / My Diary essays & mind dumps (omit <280-word entries marked noindex by generate_ssg.py)
     diary_ts_path = WEBSITE_ROOT / "frontend" / "src" / "data" / "diaryEntries.ts"
     if diary_ts_path.exists():
         d_content = diary_ts_path.read_text(encoding="utf-8")
-        d_slugs = re.findall(r"slug:\s*'([^']+)'", d_content)
+        d_code = re.sub(r"export type[\s\S]*?(?=export const diaryEntries)", "", d_content)
+        d_code = re.sub(r"export const diaryEntries:\s*DiaryEntry\[\]\s*=", "const diaryEntries =", d_code)
+        d_code += "\nconsole.log(JSON.stringify(diaryEntries));\n"
+        try:
+            d_res = subprocess.run(["node", "-e", d_code], capture_output=True, text=True, check=True)
+            d_entries = json.loads(d_res.stdout)
+        except Exception as e:
+            print(f"Warning: diaryEntries parse error ({e}); falling back to regex slugs.")
+            d_entries = [{"slug": s} for s in re.findall(r"slug:\s*'([^']+)'", d_content)]
         d_file_date = date_map.get("frontend/src/data/diaryEntries.ts", fallback_date)
-        for d_slug in d_slugs:
+        indexed_diary_count = 0
+        for d_entry in d_entries:
+            d_slug = d_entry.get("slug", "")
+            if not d_slug:
+                continue
+            d_parts = [
+                d_entry.get("title", ""),
+                d_entry.get("category", ""),
+                d_entry.get("readTime", ""),
+                d_entry.get("date", ""),
+                d_entry.get("excerpt", ""),
+            ]
+            for blk in d_entry.get("blocks", []):
+                if blk.get("type") == "list":
+                    d_parts.extend(blk.get("items", []))
+                else:
+                    d_parts.append(blk.get("text", ""))
+            if d_entry.get("blocks") is not None and len(" ".join(d_parts).split()) < 280:
+                continue
+            indexed_diary_count += 1
             core_urls.append({
                 "loc": f"{BASE_URL}/portfolio/{d_slug}/",
                 "priority": "0.8",
                 "changefreq": "monthly",
                 "lastmod": d_file_date,
             })
-        print(f"Mapped {len(d_slugs)} portfolio diary entries to sitemap-core.xml.")
+        print(f"Mapped {indexed_diary_count} substantive portfolio diary entries to sitemap-core.xml (pruned {len(d_entries) - indexed_diary_count} thin entries).")
 
     # 75 Tool routes mapped to their component commit dates
     tool_map = get_tool_route_component_map(APP_TSX_PATH)

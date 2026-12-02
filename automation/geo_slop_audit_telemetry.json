@@ -6,11 +6,11 @@
     "aggregate_em_dashes": 6,
     "file_audits": {
       "frontend/public/commercial-directory.html": {
-        "word_count": 26751,
+        "word_count": 26647,
         "total_slop_count": 4,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.15,
-        "cleanliness_score": 99.3,
+        "cleanliness_score": 99.2,
         "flagged_phrases": [
           {
             "phrase": "navigation",
@@ -48,11 +48,11 @@
         "flagged_phrases": []
       },
       "frontend/public/tools/agent-vram-gpu-cluster-sizer.html": {
-        "word_count": 3031,
+        "word_count": 3029,
         "total_slop_count": 3,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.99,
-        "cleanliness_score": 95.1,
+        "cleanliness_score": 95.0,
         "flagged_phrases": [
           {
             "phrase": "navigation",
@@ -74,7 +74,7 @@
         ]
       },
       "frontend/public/tools/enterprise-rag-latency-simulator.html": {
-        "word_count": 3066,
+        "word_count": 3063,
         "total_slop_count": 3,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.98,
@@ -87,7 +87,7 @@
         ]
       },
       "frontend/public/tools/dpdp-act-penalty-exposure-calculator.html": {
-        "word_count": 2890,
+        "word_count": 2886,
         "total_slop_count": 3,
         "em_dash_count": 0,
         "slop_density_per_1k": 1.04,
@@ -113,7 +113,7 @@
         ]
       },
       "frontend/public/tools/dpdp-act-penalty-exposure-calculator/index.html": {
-        "word_count": 2890,
+        "word_count": 2886,
         "total_slop_count": 3,
         "em_dash_count": 0,
         "slop_density_per_1k": 1.04,
@@ -139,7 +139,7 @@
         ]
       },
       "frontend/public/tools/enterprise-rag-latency-simulator/index.html": {
-        "word_count": 3066,
+        "word_count": 3063,
         "total_slop_count": 3,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.98,
@@ -165,11 +165,11 @@
         ]
       },
       "frontend/public/tools/agent-vram-gpu-cluster-sizer/index.html": {
-        "word_count": 3031,
+        "word_count": 3029,
         "total_slop_count": 3,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.99,
-        "cleanliness_score": 95.1,
+        "cleanliness_score": 95.0,
         "flagged_phrases": [
           {
             "phrase": "navigation",
@@ -1741,7 +1741,7 @@
         ]
       },
       "frontend/public/solutions/hardware/edge-compute/index.html": {
-        "word_count": 12466,
+        "word_count": 12462,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.08,
@@ -1754,7 +1754,7 @@
         ]
       },
       "frontend/public/solutions/hardware/nvidia-h100/index.html": {
-        "word_count": 12514,
+        "word_count": 12510,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.08,
@@ -1767,7 +1767,7 @@
         ]
       },
       "frontend/public/solutions/hardware/nvidia-a100/index.html": {
-        "word_count": 6996,
+        "word_count": 6992,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.14,
@@ -2414,7 +2414,7 @@
         ]
       },
       "frontend/public/solutions/sector/bfsi/index.html": {
-        "word_count": 7074,
+        "word_count": 7066,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.14,
@@ -2427,7 +2427,7 @@
         ]
       },
       "frontend/public/solutions/sector/healthcare/index.html": {
-        "word_count": 6926,
+        "word_count": 6918,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.14,
@@ -2440,7 +2440,7 @@
         ]
       },
       "frontend/public/solutions/sector/manufacturing/index.html": {
-        "word_count": 6985,
+        "word_count": 6977,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.14,
@@ -2453,11 +2453,11 @@
         ]
       },
       "frontend/public/solutions/sector/defense/index.html": {
-        "word_count": 6902,
+        "word_count": 6894,
         "total_slop_count": 2,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.29,
-        "cleanliness_score": 98.6,
+        "cleanliness_score": 98.5,
         "flagged_phrases": [
           {
             "phrase": "navigation",
@@ -2466,7 +2466,7 @@
         ]
       },
       "frontend/public/solutions/sector/logistics/index.html": {
-        "word_count": 7057,
+        "word_count": 7051,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.14,
@@ -2825,7 +2825,7 @@
         ]
       },
       "frontend/public/solutions/compliance/hipaa/index.html": {
-        "word_count": 6893,
+        "word_count": 6885,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.15,
@@ -2838,7 +2838,7 @@
         ]
       },
       "frontend/public/solutions/compliance/dpdp-act-2023/index.html": {
-        "word_count": 12641,
+        "word_count": 12633,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.08,
@@ -2851,7 +2851,7 @@
         ]
       },
       "frontend/public/solutions/compliance/fips-140-2/index.html": {
-        "word_count": 12489,
+        "word_count": 12483,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.08,
@@ -2864,7 +2864,7 @@
         ]
       },
       "frontend/public/solutions/compliance/rbi-cyber-security/index.html": {
-        "word_count": 7014,
+        "word_count": 7006,
         "total_slop_count": 1,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.14,
