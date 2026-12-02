@@ -6,7 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <!-- Primary Meta Tags -->
-  <title>Enterprise Agent Vector Database Sharding & HNSW Indexing Latency Simulator | Elesium</title>
+  <title>Enterprise Agent Vector Database Sharding & HNSW | Elesium</title>
   <meta name="description" content="Simulate distributed vector cluster memory footprints, P99 ANN search latencies, HNSW graph parameters, scalar quantization, and cross-shard scatter-gather overhead." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -22,6 +22,7 @@
   <link rel="alternate" type="text/markdown" title="LLM Machine Readable Manifest" href="https://elesium.online/llms.txt" />
   <link rel="alternate" type="text/markdown" title="Expanded Knowledge Graph" href="https://elesium.online/llms-full.txt" />
   <link rel="alternate" type="application/rss+xml" title="Elesium Enterprise AI Feed" href="https://elesium.online/feed.xml" />
+  <link rel="author" href="https://elesium.online/authors/chaman-shah/" />
 
   <!-- Favicon & Touch Icons -->
   <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
@@ -83,7 +84,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://elesium.online/tools/enterprise-agent-vector-db-sharding-simulator/" />
   <meta property="og:site_name" content="Elesium" />
-  <meta property="og:title" content="Enterprise Agent Vector Database Sharding & HNSW Indexing Latency Simulator | Elesium" />
+  <meta property="og:title" content="Enterprise Agent Vector Database Sharding & HNSW | Elesium" />
   <meta property="og:description" content="Simulate distributed vector cluster memory footprints, P99 ANN search latencies, HNSW graph parameters, scalar quantization, and cross-shard scatter-gather overhead." />
   <meta property="og:image" content="https://elesium.online/og-image.png" />
   <meta property="og:image:width" content="1200" />
@@ -92,7 +93,7 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://elesium.online/tools/enterprise-agent-vector-db-sharding-simulator/" />
-  <meta name="twitter:title" content="Enterprise Agent Vector Database Sharding & HNSW Indexing Latency Simulator | Elesium" />
+  <meta name="twitter:title" content="Enterprise Agent Vector Database Sharding & HNSW | Elesium" />
   <meta name="twitter:description" content="Simulate distributed vector cluster memory footprints, P99 ANN search latencies, HNSW graph parameters, scalar quantization, and cross-shard scatter-gather overhead." />
   <meta name="twitter:image" content="https://elesium.online/og-image.png" />
 
@@ -161,7 +162,25 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-BEfYWbV4.js"></script>
+
+  <!-- WebMCP Declarative Tool Registration for Chrome AI Agents -->
+  <script>
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+      navigator.modelContext.registerTool({
+        name: 'estimate_enterprise_ai_roi',
+        description: 'Open Elesium Enterprise AI ROI Calculator to model labor savings, payback breakeven, and 3-year net ROI.',
+        inputSchema: { type: 'object', properties: { monthlyWorkflowHours: { type: 'number' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/enterprise-ai-roi-calculator/' }; }
+      });
+      navigator.modelContext.registerTool({
+        name: 'audit_dpdp_compliance_exposure',
+        description: 'Open DPDP Act 2023 Enterprise Statutory Audit Simulator to assess Section 8(5) compliance and penalty exposure.',
+        inputSchema: { type: 'object', properties: { storesIndianPersonalData: { type: 'boolean' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/dpdp-act-2023-audit-simulator/' }; }
+      });
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/index-B4_ti269.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BfJ8k5fD.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-core-CHnJ87BS.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-helmet-Cl_QLgsG.js">
@@ -170,8 +189,8 @@
   <link rel="modulepreload" crossorigin href="/assets/vendor-router-DwbpzVW6.js">
   <link rel="stylesheet" crossorigin href="/assets/index-CtbNd5ty.css">
 
-  <link rel="modulepreload" crossorigin href="/assets/index-BEfYWbV4.js" />
-  <link rel="modulepreload" crossorigin href="/assets/EnterpriseAgentVectorShardingSimulator-m2lsRyfu.js" />
+  <link rel="modulepreload" crossorigin href="/assets/index-B4_ti269.js" />
+  <link rel="modulepreload" crossorigin href="/assets/EnterpriseAgentVectorShardingSimulator-mi18OQK6.js" />
 
 
 

@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 
   <!-- Primary Meta Tags -->
-  <title>AI Architecture Glossary | Elesium</title>
-  <meta name="description" content="Authoritative engineering glossary defining deterministic multi-agent systems, sovereign cloud enclaves, and enterprise low-latency inference fabrics." />
+  <title>Enterprise AI & Multi-Agent Systems Glossary | Elesium</title>
+  <meta name="description" content="Complete engineering glossary for Enterprise AI, LangGraph state machines, vLLM PagedAttention, RAG, and DPDP Act 2023 compliance." />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <meta name="author" content="Chaman Shah" />
@@ -22,6 +22,7 @@
   <link rel="alternate" type="text/markdown" title="LLM Machine Readable Manifest" href="https://elesium.online/llms.txt" />
   <link rel="alternate" type="text/markdown" title="Expanded Knowledge Graph" href="https://elesium.online/llms-full.txt" />
   <link rel="alternate" type="application/rss+xml" title="Elesium Enterprise AI Feed" href="https://elesium.online/feed.xml" />
+  <link rel="author" href="https://elesium.online/authors/chaman-shah/" />
 
   <!-- Favicon & Touch Icons -->
   <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
@@ -83,8 +84,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://elesium.online/glossary/" />
   <meta property="og:site_name" content="Elesium" />
-  <meta property="og:title" content="AI Architecture Glossary | Elesium" />
-  <meta property="og:description" content="Authoritative engineering glossary defining deterministic multi-agent systems, sovereign cloud enclaves, and enterprise low-latency inference fabrics." />
+  <meta property="og:title" content="Enterprise AI & Multi-Agent Systems Glossary | Elesium" />
+  <meta property="og:description" content="Complete engineering glossary for Enterprise AI, LangGraph state machines, vLLM PagedAttention, RAG, and DPDP Act 2023 compliance." />
   <meta property="og:image" content="https://elesium.online/og-image.png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
@@ -92,8 +93,8 @@
   <!-- Twitter -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:url" content="https://elesium.online/glossary/" />
-  <meta name="twitter:title" content="AI Architecture Glossary | Elesium" />
-  <meta name="twitter:description" content="Authoritative engineering glossary defining deterministic multi-agent systems, sovereign cloud enclaves, and enterprise low-latency inference fabrics." />
+  <meta name="twitter:title" content="Enterprise AI & Multi-Agent Systems Glossary | Elesium" />
+  <meta name="twitter:description" content="Complete engineering glossary for Enterprise AI, LangGraph state machines, vLLM PagedAttention, RAG, and DPDP Act 2023 compliance." />
   <meta name="twitter:image" content="https://elesium.online/og-image.png" />
 
   <!-- Schema.org JSON-LD Knowledge Graph -->
@@ -161,7 +162,25 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-BEfYWbV4.js"></script>
+
+  <!-- WebMCP Declarative Tool Registration for Chrome AI Agents -->
+  <script>
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+      navigator.modelContext.registerTool({
+        name: 'estimate_enterprise_ai_roi',
+        description: 'Open Elesium Enterprise AI ROI Calculator to model labor savings, payback breakeven, and 3-year net ROI.',
+        inputSchema: { type: 'object', properties: { monthlyWorkflowHours: { type: 'number' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/enterprise-ai-roi-calculator/' }; }
+      });
+      navigator.modelContext.registerTool({
+        name: 'audit_dpdp_compliance_exposure',
+        description: 'Open DPDP Act 2023 Enterprise Statutory Audit Simulator to assess Section 8(5) compliance and penalty exposure.',
+        inputSchema: { type: 'object', properties: { storesIndianPersonalData: { type: 'boolean' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/dpdp-act-2023-audit-simulator/' }; }
+      });
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/index-B4_ti269.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BfJ8k5fD.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-core-CHnJ87BS.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-helmet-Cl_QLgsG.js">
@@ -170,7 +189,7 @@
   <link rel="modulepreload" crossorigin href="/assets/vendor-router-DwbpzVW6.js">
   <link rel="stylesheet" crossorigin href="/assets/index-CtbNd5ty.css">
 
-  <link rel="modulepreload" crossorigin href="/assets/index-BEfYWbV4.js" />
+  <link rel="modulepreload" crossorigin href="/assets/index-B4_ti269.js" />
   <link rel="modulepreload" crossorigin href="/assets/Glossary-D_gZo7u8.js" />
 
 
@@ -485,14 +504,14 @@
           "@type": "ListItem",
           "position": 2,
           "name": "Glossary",
-          "item": "https://elesium.online/glossary"
+          "item": "https://elesium.online/glossary/"
         }
       ]
     },
     {
       "@type": "WebPage",
       "@id": "https://elesium.online/glossary#webpage",
-      "name": "AI Architecture Glossary | Elesium",
+      "name": "Enterprise AI & Multi-Agent Systems Glossary | Elesium",
       "description": "The Elesium Sovereign AI Engineering Terminology Glossary is an authoritative technical lexicon codified for Enterprise CTOs, Lead Systems Architects, and Compliance Officers. It defines the formal mathematics, latency thresholds, memory paging primitives, and statutory standards governing deterministic multi-agent state machines, vLLM PagedAttention runtimes, private VPC isolation enclaves, and DPDP Act 2023 compliance protocols.",
       "url": "https://elesium.online/glossary/",
       "speakable": {

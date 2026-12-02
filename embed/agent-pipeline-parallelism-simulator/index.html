@@ -22,6 +22,7 @@
   <link rel="alternate" type="text/markdown" title="LLM Machine Readable Manifest" href="https://elesium.online/llms.txt" />
   <link rel="alternate" type="text/markdown" title="Expanded Knowledge Graph" href="https://elesium.online/llms-full.txt" />
   <link rel="alternate" type="application/rss+xml" title="Elesium Enterprise AI Feed" href="https://elesium.online/feed.xml" />
+  <link rel="author" href="https://elesium.online/authors/chaman-shah/" />
 
   <!-- Favicon & Touch Icons -->
   <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
@@ -460,7 +461,25 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-BEfYWbV4.js"></script>
+
+  <!-- WebMCP Declarative Tool Registration for Chrome AI Agents -->
+  <script>
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+      navigator.modelContext.registerTool({
+        name: 'estimate_enterprise_ai_roi',
+        description: 'Open Elesium Enterprise AI ROI Calculator to model labor savings, payback breakeven, and 3-year net ROI.',
+        inputSchema: { type: 'object', properties: { monthlyWorkflowHours: { type: 'number' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/enterprise-ai-roi-calculator/' }; }
+      });
+      navigator.modelContext.registerTool({
+        name: 'audit_dpdp_compliance_exposure',
+        description: 'Open DPDP Act 2023 Enterprise Statutory Audit Simulator to assess Section 8(5) compliance and penalty exposure.',
+        inputSchema: { type: 'object', properties: { storesIndianPersonalData: { type: 'boolean' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/dpdp-act-2023-audit-simulator/' }; }
+      });
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/index-B4_ti269.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BfJ8k5fD.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-core-CHnJ87BS.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-helmet-Cl_QLgsG.js">
@@ -469,7 +488,7 @@
   <link rel="modulepreload" crossorigin href="/assets/vendor-router-DwbpzVW6.js">
   <link rel="stylesheet" crossorigin href="/assets/index-CtbNd5ty.css">
 
-  <link rel="modulepreload" crossorigin href="/assets/index-BEfYWbV4.js" />
+  <link rel="modulepreload" crossorigin href="/assets/index-B4_ti269.js" />
   <link rel="modulepreload" crossorigin href="/assets/EmbedAgentPipelineParallelismSimulator-DYYbGbfP.js" />
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Pipeline Parallelism Simulator", "url": "https://elesium.online/tools/enterprise-agent-pipeline-parallelism-simulator/", "applicationCategory": "DeveloperApplication", "operatingSystem": "All modern browsers (HTML5/JavaScript)", "description": "Interactive embed widget modeling 1F1B micro-batch schedules, cross-node GPUDirect RDMA activation transport, and sub-10ms inter-stage latency.", "provider": {"@type": "LocalBusiness", "name": "Elesium - Enterprise AI Automation Agency", "url": "https://elesium.online"}}</script>
@@ -486,7 +505,7 @@
     <p>Model 1F1B micro-batch schedules, cross-node GPUDirect RDMA activation transport, and zero-bubble interleaving to eliminate GPU idle bubbles and achieve sub-10ms inter-stage latency.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#818cf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#818cf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 </div>

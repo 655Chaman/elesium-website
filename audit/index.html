@@ -22,6 +22,7 @@
   <link rel="alternate" type="text/markdown" title="LLM Machine Readable Manifest" href="https://elesium.online/llms.txt" />
   <link rel="alternate" type="text/markdown" title="Expanded Knowledge Graph" href="https://elesium.online/llms-full.txt" />
   <link rel="alternate" type="application/rss+xml" title="Elesium Enterprise AI Feed" href="https://elesium.online/feed.xml" />
+  <link rel="author" href="https://elesium.online/authors/chaman-shah/" />
 
   <!-- Favicon & Touch Icons -->
   <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
@@ -161,7 +162,25 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-BEfYWbV4.js"></script>
+
+  <!-- WebMCP Declarative Tool Registration for Chrome AI Agents -->
+  <script>
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+      navigator.modelContext.registerTool({
+        name: 'estimate_enterprise_ai_roi',
+        description: 'Open Elesium Enterprise AI ROI Calculator to model labor savings, payback breakeven, and 3-year net ROI.',
+        inputSchema: { type: 'object', properties: { monthlyWorkflowHours: { type: 'number' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/enterprise-ai-roi-calculator/' }; }
+      });
+      navigator.modelContext.registerTool({
+        name: 'audit_dpdp_compliance_exposure',
+        description: 'Open DPDP Act 2023 Enterprise Statutory Audit Simulator to assess Section 8(5) compliance and penalty exposure.',
+        inputSchema: { type: 'object', properties: { storesIndianPersonalData: { type: 'boolean' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/dpdp-act-2023-audit-simulator/' }; }
+      });
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/index-B4_ti269.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BfJ8k5fD.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-core-CHnJ87BS.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-helmet-Cl_QLgsG.js">
@@ -170,9 +189,9 @@
   <link rel="modulepreload" crossorigin href="/assets/vendor-router-DwbpzVW6.js">
   <link rel="stylesheet" crossorigin href="/assets/index-CtbNd5ty.css">
 
-  <link rel="modulepreload" crossorigin href="/assets/index-BEfYWbV4.js" />
-  <link rel="modulepreload" crossorigin href="/assets/Waitlist-rYcC1T5Y.js" />
-  <link rel="modulepreload" crossorigin href="/assets/Waitlist-rYcC1T5Y.js" />
+  <link rel="modulepreload" crossorigin href="/assets/index-B4_ti269.js" />
+  <link rel="modulepreload" crossorigin href="/assets/Waitlist-roNUWujd.js" />
+  <link rel="modulepreload" crossorigin href="/assets/Waitlist-roNUWujd.js" />
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -548,34 +567,34 @@
 
       <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;">
         <div style="font-size:0.8rem;font-weight:700;color:#111827;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.05em;">Direct Architect WhatsApp Desk</div>
-        <p style="font-size:0.85rem;color:#6b7280;margin:0 0 0.75rem 0;">Immediate technical inquiries and emergency architecture scheduling via direct encrypted channel.</p>
+        <p style="font-size:0.85rem;color:#6b7280;margin:0 0 0.75rem 0;">Immediate technical inquiries and emergency architecture scheduling via direct encrypted channel. Includes 14-day pilot scoping, private VPC sizing, and contractual 90-day ROI baseline modeling.</p>
         <a href="https://wa.me/918317329312" style="display:inline-block;background:#059669;color:#ffffff;padding:0.6rem 1.2rem;border-radius:0.5rem;text-decoration:none;font-weight:600;font-size:0.85rem;">Chat on WhatsApp (+91 83173 29312) &rarr;</a>
       </div>
     </div>
 
     <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:1rem;padding:2rem;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);">
       <h2 style="font-size:1.35rem;font-weight:700;color:#111827;margin:0 0 0.5rem 0;">Executive Architecture Audit Intake</h2>
-      <p style="font-size:0.85rem;color:#6b7280;margin:0 0 1.5rem 0;">Governed under mutual Non-Disclosure Agreement (NDA). All telemetry isolated.</p>
+      <p style="font-size:0.85rem;color:#6b7280;margin:0 0 1.5rem 0;">Governed under mutual Non-Disclosure Agreement (NDA). All telemetry isolated inside client-controlled Indian or regional VPCs.</p>
 
-      <form action="#" method="POST" style="display:flex;flex-direction:column;gap:1.25rem;">
+      <form action="#" method="POST" aria-label="Enterprise AI Architecture Audit Intake Form" toolname="request_architecture_audit" tooldescription="Submit enterprise workflow domain and VPC hosting preference to schedule a confidential 90-minute architecture audit." style="display:flex;flex-direction:column;gap:1.25rem;">
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Full Name &amp; Executive Title *</label>
-          <input type="text" name="name" placeholder="e.g. Vikram Seth, VP Engineering" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
+          <label for="audit-name" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Full Name &amp; Executive Title *</label>
+          <input id="audit-name" type="text" name="name" aria-label="Full Name and Executive Title" placeholder="e.g. Vikram Seth, VP Engineering" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
         </div>
 
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Corporate Work Email *</label>
-          <input type="email" name="email" placeholder="v.seth@company.com" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
+          <label for="audit-email" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Corporate Work Email *</label>
+          <input id="audit-email" type="email" name="email" aria-label="Corporate Work Email" placeholder="v.seth@company.com" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
         </div>
 
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Company / Enterprise Entity *</label>
-          <input type="text" name="company" placeholder="e.g. Acme Logistics India Ltd." style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
+          <label for="audit-company" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Company / Enterprise Entity *</label>
+          <input id="audit-company" type="text" name="company" aria-label="Company or Enterprise Entity" placeholder="e.g. Acme Logistics India Ltd." style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
         </div>
 
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Target Workflow Domain *</label>
-          <select name="workflow" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;">
+          <label for="audit-workflow" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Target Workflow Domain *</label>
+          <select id="audit-workflow" name="workflow" aria-label="Target Workflow Domain" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;">
             <option>Logistics ERP &amp; Autonomous Fleet Dispatch</option>
             <option>BFSI Loan Underwriting &amp; CAM Generation</option>
             <option>Sub-200ms Ledger Reconciliation &amp; Surveillance</option>
@@ -587,8 +606,8 @@
         </div>
 
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Hosting &amp; Deployment Preference</label>
-          <select name="hosting" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;">
+          <label for="audit-hosting" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Hosting &amp; Deployment Preference</label>
+          <select id="audit-hosting" name="hosting" aria-label="Hosting and Deployment Preference" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;">
             <option>Private VPC (AWS / Azure / GCP Dedicated Enclave)</option>
             <option>Air-Gapped On-Premise GPU Cluster (CtrlS / Yotta)</option>
             <option>Elesium Sovereign Cloud (DPDP 2023 Compliant Datacenters)</option>

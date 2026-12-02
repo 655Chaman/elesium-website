@@ -22,6 +22,7 @@
   <link rel="alternate" type="text/markdown" title="LLM Machine Readable Manifest" href="https://elesium.online/llms.txt" />
   <link rel="alternate" type="text/markdown" title="Expanded Knowledge Graph" href="https://elesium.online/llms-full.txt" />
   <link rel="alternate" type="application/rss+xml" title="Elesium Enterprise AI Feed" href="https://elesium.online/feed.xml" />
+  <link rel="author" href="https://elesium.online/authors/chaman-shah/" />
 
   <!-- Favicon & Touch Icons -->
   <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
@@ -161,7 +162,25 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-BEfYWbV4.js"></script>
+
+  <!-- WebMCP Declarative Tool Registration for Chrome AI Agents -->
+  <script>
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+      navigator.modelContext.registerTool({
+        name: 'estimate_enterprise_ai_roi',
+        description: 'Open Elesium Enterprise AI ROI Calculator to model labor savings, payback breakeven, and 3-year net ROI.',
+        inputSchema: { type: 'object', properties: { monthlyWorkflowHours: { type: 'number' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/enterprise-ai-roi-calculator/' }; }
+      });
+      navigator.modelContext.registerTool({
+        name: 'audit_dpdp_compliance_exposure',
+        description: 'Open DPDP Act 2023 Enterprise Statutory Audit Simulator to assess Section 8(5) compliance and penalty exposure.',
+        inputSchema: { type: 'object', properties: { storesIndianPersonalData: { type: 'boolean' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/dpdp-act-2023-audit-simulator/' }; }
+      });
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/index-B4_ti269.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BfJ8k5fD.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-core-CHnJ87BS.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-helmet-Cl_QLgsG.js">
@@ -170,7 +189,7 @@
   <link rel="modulepreload" crossorigin href="/assets/vendor-router-DwbpzVW6.js">
   <link rel="stylesheet" crossorigin href="/assets/index-CtbNd5ty.css">
 
-  <link rel="modulepreload" crossorigin href="/assets/index-BEfYWbV4.js" />
+  <link rel="modulepreload" crossorigin href="/assets/index-B4_ti269.js" />
   <link rel="modulepreload" crossorigin href="/assets/AuthorProfile-OBc1wwhz.js" />
   <link rel="modulepreload" crossorigin href="/assets/AuthorProfile-OBc1wwhz.js" />
 
@@ -580,6 +599,15 @@
         <li><a href="/signals/ai-driven-document-processing-india/" style="color:#2563eb;font-weight:600;text-decoration:none;">• Enterprise AI-Driven Document Processing in India: Multimodal OCR &amp; GST Rule 36(4) &rarr;</a></li>
         <li><a href="/signals/sub-200ms-ledger-reconciliation-agents-for-fintechs/" style="color:#2563eb;font-weight:600;text-decoration:none;">• Sub-200ms Ledger Reconciliation: Python LangGraph State Machines for Core Banking &rarr;</a></li>
       </ul>
+    </section>
+    <section style="margin-bottom:2.5rem;padding:1.5rem;border:1px solid #e5e7eb;border-radius:0.75rem;background:#f9fafb;">
+      <h2 style="font-size:1.35rem;font-weight:700;color:#111827;margin:0 0 0.75rem 0;">Institutional Delivery &amp; Governance Record</h2>
+      <p style="font-size:0.95rem;color:#374151;line-height:1.65;margin:0 0 0.75rem 0;">
+        Elesium (Elesium Online) operates from our remote engineering base in Shivamogga, Karnataka (577205), serving regulated enterprises across Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, and global jurisdictions including the US, UK, and UAE. Every architecture engagement is backed by mutual NDA, 100% source code ownership, and zero external model retention.
+      </p>
+      <p style="font-size:0.95rem;color:#374151;line-height:1.65;margin:0;">
+        Direct architectural consultation is available via <a href="/audit/" style="color:#2563eb;font-weight:600;">Schedule Architecture Audit</a>, <a href="/solutions/" style="color:#2563eb;font-weight:600;">Enterprise Solutions Hub</a>, <a href="/docs/" style="color:#2563eb;font-weight:600;">Engineering Documentation</a>, and <a href="/compare/" style="color:#2563eb;font-weight:600;">Architecture Battlecards</a>.
+      </p>
     </section>
   </div>
 </div>

@@ -22,6 +22,7 @@
   <link rel="alternate" type="text/markdown" title="LLM Machine Readable Manifest" href="https://elesium.online/llms.txt" />
   <link rel="alternate" type="text/markdown" title="Expanded Knowledge Graph" href="https://elesium.online/llms-full.txt" />
   <link rel="alternate" type="application/rss+xml" title="Elesium Enterprise AI Feed" href="https://elesium.online/feed.xml" />
+  <link rel="author" href="https://elesium.online/authors/chaman-shah/" />
 
   <!-- Favicon & Touch Icons -->
   <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
@@ -161,7 +162,25 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-BEfYWbV4.js"></script>
+
+  <!-- WebMCP Declarative Tool Registration for Chrome AI Agents -->
+  <script>
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+      navigator.modelContext.registerTool({
+        name: 'estimate_enterprise_ai_roi',
+        description: 'Open Elesium Enterprise AI ROI Calculator to model labor savings, payback breakeven, and 3-year net ROI.',
+        inputSchema: { type: 'object', properties: { monthlyWorkflowHours: { type: 'number' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/enterprise-ai-roi-calculator/' }; }
+      });
+      navigator.modelContext.registerTool({
+        name: 'audit_dpdp_compliance_exposure',
+        description: 'Open DPDP Act 2023 Enterprise Statutory Audit Simulator to assess Section 8(5) compliance and penalty exposure.',
+        inputSchema: { type: 'object', properties: { storesIndianPersonalData: { type: 'boolean' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/dpdp-act-2023-audit-simulator/' }; }
+      });
+    }
+  </script>
+  <script type="module" crossorigin src="/assets/index-B4_ti269.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BfJ8k5fD.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-core-CHnJ87BS.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-helmet-Cl_QLgsG.js">
@@ -170,7 +189,7 @@
   <link rel="modulepreload" crossorigin href="/assets/vendor-router-DwbpzVW6.js">
   <link rel="stylesheet" crossorigin href="/assets/index-CtbNd5ty.css">
 
-  <link rel="modulepreload" crossorigin href="/assets/index-BEfYWbV4.js" />
+  <link rel="modulepreload" crossorigin href="/assets/index-B4_ti269.js" />
   <link rel="modulepreload" crossorigin href="/assets/Industries-BE6Bea_x.js" />
 
 
@@ -613,8 +632,11 @@
   </section>
   <section style="margin-bottom:2rem;">
     <h2 style="font-size:1.4rem;font-weight:700;color:#111827;margin-bottom:0.75rem;">Statutory Compliance &amp; Dedicated Hardware Blueprints</h2>
-    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;">
+    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0 0 0.75rem 0;">
       Explore compliant architectures for <a href="/solutions/compliance/dpdp-act-2023/" style="color:#2563eb;">DPDP Act 2023</a>, <a href="/solutions/compliance/rbi-cyber-security/" style="color:#2563eb;">RBI Cyber Security Framework</a>, <a href="/solutions/compliance/hipaa/" style="color:#2563eb;">HIPAA</a>, and <a href="/solutions/compliance/fips-140-2/" style="color:#2563eb;">FIPS 140-2</a> across <a href="/solutions/hardware/nvidia-h100/" style="color:#2563eb;">NVIDIA H100</a>, <a href="/solutions/hardware/nvidia-a100/" style="color:#2563eb;">NVIDIA A100</a>, and <a href="/solutions/hardware/edge-compute/" style="color:#2563eb;">Edge Compute</a> deployments.
+    </p>
+    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0;">
+      All market deployments adhere to zero-egress private VPC execution inside Yotta Shakti, CtrlS Tier-IV, AWS Mumbai, or Azure India enclaves, delivering sub-200ms time-to-first-token (TTFT) with deterministic LangGraph state persistence and contractual 90-day ROI measurement.
     </p>
   </section>
 </div>

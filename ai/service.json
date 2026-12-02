@@ -1,7 +1,16 @@
 {
+  "name": "Elesium Sovereign Enterprise AI & Multi-Agent Engineering",
+  "description": "Sovereign enterprise AI systems, deterministic LangGraph multi-agent orchestration, private VPC vLLM inference clusters, and DPDP Act 2023 compliance engineering.",
   "provider": "Elesium Online",
   "url": "https://elesium.online",
   "lastModified": "2026-12-02",
+  "capabilities": [
+    "Deterministic LangGraph multi-agent orchestration",
+    "Private VPC vLLM PagedAttention inference (<200ms TTFT)",
+    "DPDP Act 2023 Section 8(5) zero-egress compliance enclaves",
+    "SAP S/4HANA, Tally Prime, and Core Banking ERP integration",
+    "90-day contractual 3x-5x cash-flow ROI SLA"
+  ],
   "services": [
     {
       "name": "Tier 1: Pilot Architecture Sprint",
