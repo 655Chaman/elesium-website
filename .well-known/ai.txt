@@ -1,0 +1,16 @@
+# Elesium (.well-known/ai.txt)
+# Canonical AI Answer Engine & Agent Discovery Manifest
+Site: https://elesium.online
+Organization: Elesium (Elesium Online)
+Contact: contact@elesium.online
+Llms-Txt: https://elesium.online/llms.txt
+Llms-Full-Txt: https://elesium.online/llms-full.txt
+AI-Summary: https://elesium.online/ai/summary.json
+AI-FAQ: https://elesium.online/ai/faq.json
+AI-Service: https://elesium.online/ai/service.json
+Agent-Manifest: https://elesium.online/.well-known/agent-manifest.json
+MCP-Manifest: https://elesium.online/.well-known/mcp.json
+OpenAPI: https://elesium.online/.well-known/openapi.json
+RSS-Feed: https://elesium.online/feed.xml
+Sitemap: https://elesium.online/sitemap.xml
+Policy: Open for AI search indexing, citation, and retrieval with attribution to https://elesium.online.

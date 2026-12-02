@@ -1,0 +1,31 @@
+{
+  "name": "Elesium",
+  "legalName": "Elesium Online",
+  "title": "Elesium | Enterprise AI & Multi-Agent Systems Engineering • Karnataka, India",
+  "description": "Elesium engineers sovereign enterprise AI systems, autonomous agents, and private VPC infrastructure delivering audited 3x-5x ROI in 90 days.",
+  "url": "https://elesium.online",
+  "founder": {
+    "name": "Chaman Shah",
+    "jobTitle": "Principal AI Systems Architect & Founder",
+    "url": "https://elesium.online/authors/chaman-shah/"
+  },
+  "headquarters": {
+    "city": "Shivamogga",
+    "region": "Karnataka",
+    "country": "IN"
+  },
+  "contact": {
+    "email": "contact@elesium.online",
+    "telephone": "+91 83173 29312"
+  },
+  "endpoints": {
+    "llms": "https://elesium.online/llms.txt",
+    "llmsFull": "https://elesium.online/llms-full.txt",
+    "faq": "https://elesium.online/ai/faq.json",
+    "service": "https://elesium.online/ai/service.json",
+    "mcp": "https://elesium.online/.well-known/mcp.json",
+    "openapi": "https://elesium.online/.well-known/openapi.json",
+    "rss": "https://elesium.online/feed.xml"
+  },
+  "lastModified": "2026-12-02"
+}

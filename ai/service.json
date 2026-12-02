@@ -1,0 +1,27 @@
+{
+  "provider": "Elesium Online",
+  "url": "https://elesium.online",
+  "lastModified": "2026-12-02",
+  "services": [
+    {
+      "name": "Tier 1: Pilot Architecture Sprint",
+      "priceRange": "INR 1,50,000 - 3,50,000",
+      "deliveryWindow": "14 days",
+      "description": "Single-process deterministic enterprise AI agent deployed inside a client-controlled VPC."
+    },
+    {
+      "name": "Tier 2: Enterprise Multi-Agent Suite",
+      "priceRange": "INR 6,00,000 - 15,00,000",
+      "deliveryWindow": "30-45 days",
+      "description": "Collaborative 3-agent LangGraph triad with SAP S/4HANA, Oracle, or core banking integration and 90-day ROI SLA."
+    },
+    {
+      "name": "Tier 3: Autonomous AI Engineering Pod",
+      "priceRange": "INR 4,50,000/month",
+      "deliveryWindow": "Ongoing",
+      "description": "Dedicated pod of 3 AI engineers and 1 principal systems architect with continuous fine-tuning and 1-hour critical SLA."
+    }
+  ],
+  "compliance": ["DPDP Act 2023 Section 8(5)", "RBI/SEBI Data Residency", "Private VPC Zero-Retention"],
+  "regionsServed": ["India (Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai)", "United States", "United Kingdom", "United Arab Emirates"]
+}

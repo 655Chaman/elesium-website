@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Elesium | Enterprise AI &amp; Multi-Agent Systems Engineering</title>
+    <link>https://elesium.online/</link>
+    <description>Sovereign enterprise AI systems, autonomous multi-agent architectures, vLLM inference benchmarks, and DPDP Act 2023 compliance engineering.</description>
+    <language>en-in</language>
+    <lastBuildDate>Wed, 02 Dec 2026 08:50:00 +0530</lastBuildDate>
+    <atom:link href="https://elesium.online/feed.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>Sovereign Enterprise AI &amp; Multi-Agent Systems Engineering</title>
+      <link>https://elesium.online/solutions/</link>
+      <guid>https://elesium.online/solutions/</guid>
+      <pubDate>Wed, 02 Dec 2026 08:50:00 +0530</pubDate>
+      <description>Explore 100+ sovereign multi-agent workflows for SAP S/4HANA, BFSI underwriting, healthcare, defense, and DPDP-compliant private VPC deployments.</description>
+    </item>
+    <item>
+      <title>Enterprise AI Engineering in Bengaluru &amp; Karnataka</title>
+      <link>https://elesium.online/enterprise-ai-bangalore/</link>
+      <guid>https://elesium.online/enterprise-ai-bangalore/</guid>
+      <pubDate>Wed, 02 Dec 2026 08:50:00 +0530</pubDate>
+      <description>Sub-200ms TTFT vLLM clusters and LangGraph state machines delivering audited 3x-5x ROI in 90 days.</description>
+    </item>
+    <item>
+      <title>Sovereign AI Benchmarks &amp; Architecture Telemetry</title>
+      <link>https://elesium.online/sovereign-ai-benchmarks.json</link>
+      <guid>https://elesium.online/sovereign-ai-benchmarks.json</guid>
+      <pubDate>Wed, 02 Dec 2026 08:50:00 +0530</pubDate>
+      <description>Empirical performance and compliance benchmarks for private VPC multi-agent deployments.</description>
+    </item>
+  </channel>
+</rss>
