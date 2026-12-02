@@ -1,12 +1,12 @@
 {
   "frontend/public": {
-    "total_files_audited": 304,
+    "total_files_audited": 305,
     "flagged_files_count": 254,
     "aggregate_slop_tokens": 360,
     "aggregate_em_dashes": 6,
     "file_audits": {
       "frontend/public/commercial-directory.html": {
-        "word_count": 26589,
+        "word_count": 26635,
         "total_slop_count": 4,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.15,

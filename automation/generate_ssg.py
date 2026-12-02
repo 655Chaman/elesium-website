@@ -6530,12 +6530,17 @@ def render_author_profile_semantic_html():
   </nav>
   <header style="border-bottom:1px solid #e5e7eb;padding-bottom:2rem;margin-bottom:2rem;">
     <span style="font-size:0.75rem;font-weight:700;color:#059669;text-transform:uppercase;letter-spacing:0.05em;">Principal Systems Architect &amp; Founder</span>
-    <h1 style="font-size:2.75rem;font-weight:800;margin:0.5rem 0;color:#111827;">Chaman Shah</h1>
+    <h1 style="font-size:2.75rem;font-weight:800;margin:0.5rem 0;color:#111827;">Chaman Shah — Principal AI Systems Architect &amp; Founder</h1>
     <p style="font-size:1.15rem;color:#4b5563;line-height:1.6;max-width:800px;">
       Principal AI Systems Architect and Founder at Elesium, Bengaluru, Karnataka, India. Leading the engineering of sovereign multi-agent systems, dedicated private VPC inference infrastructure, and DPDP Act 2023 compliant automation across BFSI, manufacturing, and supply chain logistics in India.
     </p>
+    <div class="answer-capsule" style="background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #059669;border-radius:0.75rem;padding:1.25rem 1.5rem;margin:1.5rem 0;">
+      <div style="font-size:0.75rem;font-family:monospace;text-transform:uppercase;color:#047857;font-weight:700;margin-bottom:0.4rem;">Definitive Answer Capsule &bull; Principal Systems Architect Dossier</div>
+      <p style="font-size:1rem;line-height:1.6;color:#065f46;margin:0;font-weight:600;">Chaman Shah is the Principal AI Systems Architect and Founder at Elesium, leading engineering teams in designing deterministic LangGraph multi-agent execution graphs, dedicated private VPC inference clusters, and statutory DPDP Act 2023 compliance enclaves. With over 8+ years of distributed systems engineering, his architectural focus eliminates manual operational latency across supply chain logistics, core banking, and industrial manufacturing via verifiable sub-200ms state machines and contractual 90-day ROI mandates.</p>
+    </div>
     <div style="margin-top:1.5rem;display:flex;gap:1rem;flex-wrap:wrap;">
       <a href="/waitlist/" style="display:inline-block;padding:0.75rem 1.5rem;background:#059669;color:#ffffff;font-weight:600;border-radius:0.5rem;text-decoration:none;">Book Architecture Session &rarr;</a>
+      <a href="/portfolio/" style="display:inline-block;padding:0.75rem 1.5rem;background:#ffffff;border:1px solid #d1d5db;color:#111827;font-weight:600;border-radius:0.5rem;text-decoration:none;">Founder Portfolio &amp; Essays</a>
       <a href="https://github.com/655Chaman" style="display:inline-block;padding:0.75rem 1.5rem;background:#111827;color:#ffffff;font-weight:600;border-radius:0.5rem;text-decoration:none;">GitHub Profile</a>
     </div>
   </header>
@@ -9326,11 +9331,14 @@ def consolidate_and_canonicalize_json_ld(html_str: str, canonical_url: str) -> s
 def ensure_main_landmark(html_str: str) -> str:
     if '<main id="main-content"' in html_str:
         return html_str
-    if '<main id="main-content"' in html_str:
-        return re.sub(r'<main id="main-content"(?![^>]*id=["\']main-content["\'])', '<main id="main-content"', html_str)
     def wrap_root(m):
         return f'<div id="root">\n<main id="main-content">\n{m.group(1)}\n</main>\n</div>'
-    return re.sub(r'<div id="root">([\s\S]*?)</div>', wrap_root, html_str, count=1)
+    return re.sub(
+        r'<div id="root">([\s\S]*?)</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)',
+        wrap_root,
+        html_str,
+        count=1,
+    )
 
 def finalize_html_output(html_str: str, canonical_url: str) -> str:
     html_str = (
@@ -9418,7 +9426,7 @@ def generate_ssg():
 
         # Inject Pre-rendered Semantic HTML DOM into <div id="root">
         semantic_article = render_post_semantic_html(post)
-        root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+        root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
         if root_pattern.search(html_out):
             html_out = root_pattern.sub(lambda m: f'<div id="root">{semantic_article}</div>', html_out)
         else:
@@ -9691,7 +9699,7 @@ def generate_ssg():
     }
     sig_hub_html = sig_hub_html.replace("</head>", f'\n<script type="application/ld+json">{json.dumps(sig_hub_schema, ensure_ascii=False)}</script>\n</head>')
 
-    root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+    root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
     if root_pattern.search(sig_hub_html):
         sig_hub_html = root_pattern.sub(lambda m: f'<div id="root">{sig_semantic}</div>', sig_hub_html)
     else:
@@ -9713,7 +9721,7 @@ def generate_ssg():
       <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#111827;">Elesium Gateway &bull; elesium.online</span>
     </div>
     <h1 style="font-size:3rem;font-weight:800;letter-spacing:-0.03em;line-height:1.12;margin:0 0 1.25rem 0;color:#111827;">
-      Elesium - Elesium Connector Model &amp; AI &amp; Automation Elesium
+      Elesium: Sovereign Enterprise AI &amp; B2B Partner Network
     </h1>
     <p style="font-size:1.15rem;line-height:1.65;color:#4b5563;max-width:820px;margin:0 auto 2rem auto;">
       Select an Elesium division: direct compliance-verified B2B partner matchmaking or sovereign enterprise multi-agent AI engineering.
@@ -9741,6 +9749,30 @@ def generate_ssg():
       <a href="/how-we-work/" style="color:#374151;text-decoration:none;">How We Work</a>
       <a href="/compare/" style="color:#374151;text-decoration:none;">Compare</a>
       <a href="/onboarding/" style="color:#374151;text-decoration:none;">Enterprise Onboarding</a>
+    </nav>
+    <nav aria-label="Documentation and Research Portals" style="display:flex;justify-content:center;gap:1rem;flex-wrap:wrap;font-size:0.82rem;font-weight:500;color:#4b5563;">
+      <a href="/docs/" style="color:#374151;text-decoration:none;">Engineering Docs</a>
+      <a href="/docs/quickstart/" style="color:#374151;text-decoration:none;">Quickstart</a>
+      <a href="/docs/vllm-runtime/" style="color:#374151;text-decoration:none;">vLLM Runtime</a>
+      <a href="/docs/benchmarks/" style="color:#374151;text-decoration:none;">Benchmarks</a>
+      <a href="/docs/compliance-hsm/" style="color:#374151;text-decoration:none;">Compliance &amp; HSM</a>
+      <a href="/docs/api-reference/" style="color:#374151;text-decoration:none;">API Reference</a>
+      <a href="/guides/" style="color:#374151;text-decoration:none;">Guides</a>
+      <a href="/guides/top-10-sovereign-ai-platforms-india/" style="color:#374151;text-decoration:none;">Top Sovereign AI Platforms India</a>
+      <a href="/comparison/sovereign-ai-vs-public-cloud/" style="color:#374151;text-decoration:none;">Sovereign AI vs Public Cloud</a>
+      <a href="/resources/" style="color:#374151;text-decoration:none;">Resources</a>
+      <a href="/resources/india-enterprise-ai-benchmark-2026/" style="color:#374151;text-decoration:none;">2026 India AI Benchmark</a>
+      <a href="/resources/ai-automation-voices/" style="color:#374151;text-decoration:none;">AI Architecture Voices</a>
+      <a href="/authors/chaman-shah/" style="color:#374151;text-decoration:none;">Principal Architect</a>
+      <a href="/audit/" style="color:#374151;text-decoration:none;">Architecture Audit</a>
+      <a href="/support/" style="color:#374151;text-decoration:none;">Support</a>
+      <a href="/solutions/sector/bfsi/" style="color:#374151;text-decoration:none;">BFSI AI</a>
+      <a href="/solutions/sector/healthcare/" style="color:#374151;text-decoration:none;">Healthcare AI</a>
+      <a href="/solutions/sector/manufacturing/" style="color:#374151;text-decoration:none;">Manufacturing AI</a>
+      <a href="/solutions/sector/logistics/" style="color:#374151;text-decoration:none;">Logistics AI</a>
+      <a href="/solutions/sector/defense/" style="color:#374151;text-decoration:none;">Defense AI</a>
+      <a href="/solutions/compliance/dpdp-act-2023/" style="color:#374151;text-decoration:none;">DPDP Act 2023</a>
+      <a href="/solutions/hardware/nvidia-h100/" style="color:#374151;text-decoration:none;">NVIDIA H100 Clusters</a>
     </nav>
   </header>
 
@@ -9990,7 +10022,7 @@ def generate_ssg():
 
         # Inject Pre-rendered Semantic HTML DOM into <div id="root">
         semantic_sol = render_solution_semantic_html(sol, all_sols=retained_solutions)
-        root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+        root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
         if root_pattern.search(html_out):
             html_out = root_pattern.sub(lambda m: f'<div id="root">{semantic_sol}</div>', html_out)
         else:
@@ -10151,7 +10183,7 @@ def generate_ssg():
         hub_solutions = [curated_map.get(s["slug"], s) for s in hub_solutions]
 
     hub_semantic = render_solutions_hub_semantic_html(hub_solutions)
-    root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+    root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
     if root_pattern.search(hub_html):
         hub_html = root_pattern.sub(lambda m: f'<div id="root">{hub_semantic}</div>', hub_html)
     else:
@@ -10295,7 +10327,7 @@ def generate_ssg():
         cat_html = re.sub(r'<meta name="twitter:description" content="[^"]*"\s*/?>', f'<meta name="twitter:description" content="{cat_desc}" />', cat_html)
 
         cat_semantic = render_category_pillar_hub_semantic_html(silo_id, silo_data, silo_sols)
-        root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+        root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
         if root_pattern.search(cat_html):
             cat_html = root_pattern.sub(lambda m: f'<div id="root">{cat_semantic}</div>', cat_html)
         else:
@@ -10420,7 +10452,7 @@ def generate_ssg():
     comm_html = re.sub(r'<footer class="footer-seo-mesh".*?</footer>', '', comm_html, flags=re.DOTALL)
 
     comm_semantic = render_commercial_directory_semantic_html(top100_items)
-    root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+    root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
     if root_pattern.search(comm_html):
         comm_html = root_pattern.sub(lambda m: f'<div id="root">{comm_semantic}</div>', comm_html)
     else:
@@ -10576,7 +10608,7 @@ def generate_ssg():
     glossary_html = re.sub(r'<meta name="twitter:description" content="[^"]*"\s*/?>', f'<meta name="twitter:description" content="{glossary_desc}" />', glossary_html)
 
     glossary_semantic = render_glossary_semantic_html(glossary_terms)
-    root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+    root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
     if root_pattern.search(glossary_html):
         glossary_html = root_pattern.sub(lambda m: f'<div id="root">{glossary_semantic}</div>', glossary_html)
     else:
@@ -10676,7 +10708,7 @@ def generate_ssg():
     cmp_hub_html = re.sub(r'<meta name="twitter:description" content="[^"]*"\s*/?>', f'<meta name="twitter:description" content="{cmp_hub_desc}" />', cmp_hub_html)
 
     cmp_hub_semantic = render_compare_hub_semantic_html(battlecards)
-    root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+    root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
     if root_pattern.search(cmp_hub_html):
         cmp_hub_html = root_pattern.sub(lambda m: f'<div id="root">{cmp_hub_semantic}</div>', cmp_hub_html)
     else:
@@ -10811,7 +10843,7 @@ def generate_ssg():
         b_html = re.sub(r'<meta name="twitter:description" content="[^"]*"\s*/?>', f'<meta name="twitter:description" content="{html.escape(b_desc)}" />', b_html)
 
         b_semantic = render_compare_detail_semantic_html(b)
-        root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+        root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
         if root_pattern.search(b_html):
             b_html = root_pattern.sub(lambda m: f'<div id="root">{b_semantic}</div>', b_html)
         else:
@@ -10908,7 +10940,7 @@ def generate_ssg():
 
         # Pre-render semantic HTML DOM
         v_semantic = render_video_detail_semantic_html(video)
-        root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+        root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
         if root_pattern.search(v_html):
             v_html = root_pattern.sub(lambda m: f'<div id="root">{v_semantic}</div>', v_html)
         else:
@@ -11030,7 +11062,7 @@ def generate_ssg():
     gallery_html = re.sub(r'<meta name="twitter:description" content="[^"]*"\s*/?>', f'<meta name="twitter:description" content="{gallery_desc}" />', gallery_html)
 
     gallery_semantic = render_video_gallery_semantic_html(videos)
-    root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+    root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
     if root_pattern.search(gallery_html):
         gallery_html = root_pattern.sub(lambda m: f'<div id="root">{gallery_semantic}</div>', gallery_html)
     else:
@@ -11097,7 +11129,7 @@ def generate_ssg():
     static_pages = {
         "ai": {
             "title": "Enterprise AI & Multi-Agent Systems Engineering • Bengaluru",
-            "desc": "Elesium engineers sovereign enterprise AI systems, autonomous agents, and private VPC infrastructure delivering audited 3x-5x ROI in 90 days."
+            "desc": "Deterministic LangGraph multi-agent architectures, private VPC vLLM clusters, and DPDP Act 2023 compliant enterprise AI engineered in Bengaluru."
         },
         "connector": {
             "title": "Elesium Connector Model | Direct B2B Pipeline & Partner Matching",
@@ -11856,7 +11888,7 @@ def generate_ssg():
 
         if route in ["waitlist", "audit"]:
             waitlist_html = render_waitlist_semantic_html(route, title, desc, canonical_url)
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{waitlist_html}</div>', html_out)
             else:
@@ -12050,7 +12082,7 @@ def generate_ssg():
   </footer>
 </div>
 """
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{connector_semantic}</div>', html_out)
             else:
@@ -12144,7 +12176,7 @@ def generate_ssg():
 </div>
 </main>
 """
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{portfolio_semantic}</div>', html_out)
             else:
@@ -12401,7 +12433,7 @@ def generate_ssg():
 </div>
 </main>
 """
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{ai_semantic}</div>', html_out)
             else:
@@ -12723,7 +12755,7 @@ def generate_ssg():
   </main>
 </div>
 """
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(f'<div id="root">{static_content}</div>', html_out)
             else:
@@ -12775,7 +12807,7 @@ def generate_ssg():
 
         elif route == "how-we-work":
             hww_content = render_how_we_work_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{hww_content}</div>', html_out)
             else:
@@ -12899,7 +12931,7 @@ def generate_ssg():
 
         elif route == "resources/india-enterprise-ai-benchmark-2026":
             benchmark_content = render_india_benchmark_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{benchmark_content}</div>', html_out)
             else:
@@ -12936,7 +12968,7 @@ def generate_ssg():
                         "@type": "BreadcrumbList",
                         "itemListElement": [
                             {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://elesium.online"},
-                            {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://elesium.online/resources"},
+                            {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://elesium.online/resources/"},
                             {"@type": "ListItem", "position": 3, "name": "India Enterprise AI Benchmark 2026", "item": canonical_url}
                         ]
                     }
@@ -12946,7 +12978,7 @@ def generate_ssg():
 
         elif route == "resources/ai-automation-voices":
             voices_content = render_ai_voices_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{voices_content}</div>', html_out)
             else:
@@ -12983,7 +13015,7 @@ def generate_ssg():
                         "@type": "BreadcrumbList",
                         "itemListElement": [
                             {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://elesium.online"},
-                            {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://elesium.online/resources"},
+                            {"@type": "ListItem", "position": 2, "name": "Resources", "item": "https://elesium.online/resources/"},
                             {"@type": "ListItem", "position": 3, "name": "Top AI Architecture Voices 2026", "item": canonical_url}
                         ]
                     }
@@ -12993,7 +13025,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-ai-roi-calculator":
             tool_content = render_roi_calculator_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13100,7 +13132,7 @@ def generate_ssg():
 
         elif route == "embed/roi-calculator":
             embed_content = render_roi_calculator_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13124,7 +13156,7 @@ def generate_ssg():
 
         elif route == "tools/multi-agent-latency-token-cost-estimator":
             tool_content = render_latency_estimator_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13183,7 +13215,7 @@ def generate_ssg():
 
         elif route == "embed/latency-estimator":
             embed_content = render_latency_estimator_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13207,7 +13239,7 @@ def generate_ssg():
 
         elif route == "tools/agentic-architecture-grader":
             tool_content = render_architecture_grader_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13260,7 +13292,7 @@ def generate_ssg():
 
         elif route == "embed/architecture-grader":
             embed_content = render_architecture_grader_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13284,7 +13316,7 @@ def generate_ssg():
 
         elif route == "tools/multi-agent-token-leakage-simulator":
             tool_content = render_token_leakage_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13337,7 +13369,7 @@ def generate_ssg():
 
         elif route == "embed/token-leakage-simulator":
             embed_content = render_token_leakage_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13361,7 +13393,7 @@ def generate_ssg():
 
         elif route == "tools/dpdp-act-2023-audit-simulator":
             tool_content = render_dpdp_audit_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13414,7 +13446,7 @@ def generate_ssg():
 
         elif route == "embed/dpdp-audit-simulator":
             embed_content = render_dpdp_audit_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13438,7 +13470,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-gpu-finops-cost-calculator":
             tool_content = render_gpu_finops_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13491,7 +13523,7 @@ def generate_ssg():
 
         elif route == "embed/gpu-cost-calculator":
             embed_content = render_gpu_finops_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13515,7 +13547,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-vector-db-latency-benchmark":
             tool_content = render_vector_db_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13568,7 +13600,7 @@ def generate_ssg():
 
         elif route == "embed/vector-db-benchmark":
             embed_content = render_vector_db_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13592,7 +13624,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-llm-context-kv-cache-simulator":
             tool_content = render_kv_cache_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13645,7 +13677,7 @@ def generate_ssg():
 
         elif route == "embed/kv-cache-simulator":
             embed_content = render_kv_cache_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13669,7 +13701,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-multi-agent-deadlock-circuit-breaker-visualizer":
             tool_content = render_deadlock_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13722,7 +13754,7 @@ def generate_ssg():
 
         elif route == "embed/agent-deadlock-visualizer":
             embed_content = render_deadlock_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13746,7 +13778,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-voice-agent-latency-simulator":
             tool_content = render_voice_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13799,7 +13831,7 @@ def generate_ssg():
 
         elif route == "embed/voice-agent-latency-simulator":
             embed_content = render_voice_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13823,7 +13855,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-graphrag-memory-benchmark":
             tool_content = render_graphrag_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13876,7 +13908,7 @@ def generate_ssg():
 
         elif route == "embed/graphrag-memory-benchmark":
             embed_content = render_graphrag_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13900,7 +13932,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-event-sourcing-audit-simulator":
             tool_content = render_eventsourcing_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -13953,7 +13985,7 @@ def generate_ssg():
 
         elif route == "embed/event-sourcing-audit-simulator":
             embed_content = render_eventsourcing_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -13977,7 +14009,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-prompt-injection-firewall-simulator":
             tool_content = render_firewall_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14030,7 +14062,7 @@ def generate_ssg():
 
         elif route == "embed/prompt-injection-firewall-simulator":
             embed_content = render_firewall_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14054,7 +14086,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-semantic-cache-simulator":
             tool_content = render_cache_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14107,7 +14139,7 @@ def generate_ssg():
 
         elif route == "embed/semantic-cache-simulator":
             embed_content = render_cache_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14131,7 +14163,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-model-routing-cost-arbitrage-simulator":
             tool_content = render_routing_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14184,7 +14216,7 @@ def generate_ssg():
 
         elif route == "embed/model-routing-cost-arbitrage-simulator":
             embed_content = render_routing_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14208,7 +14240,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-structured-output-latency-simulator":
             tool_content = render_structured_output_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14261,7 +14293,7 @@ def generate_ssg():
 
         elif route == "embed/structured-output-latency-simulator":
             embed_content = render_structured_output_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14285,7 +14317,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-tracing-opentelemetry-simulator":
             tool_content = render_tracing_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14338,7 +14370,7 @@ def generate_ssg():
 
         elif route == "embed/agent-tracing-opentelemetry-simulator":
             embed_content = render_tracing_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14362,7 +14394,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-state-snapshot-rollback-simulator":
             tool_content = render_state_rollback_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14415,7 +14447,7 @@ def generate_ssg():
 
         elif route == "embed/agent-state-snapshot-rollback-simulator":
             embed_content = render_state_rollback_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14439,7 +14471,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-dynamic-replanning-simulator":
             tool_content = render_dynamic_replanning_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14492,7 +14524,7 @@ def generate_ssg():
 
         elif route == "embed/agent-dynamic-replanning-simulator":
             embed_content = render_dynamic_replanning_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14516,7 +14548,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-consensus-byzantine-fault-simulator":
             tool_content = render_consensus_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14569,7 +14601,7 @@ def generate_ssg():
 
         elif route == "embed/agent-consensus-byzantine-fault-simulator":
             embed_content = render_consensus_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14593,7 +14625,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-sandbox-formal-verification-simulator":
             tool_content = render_sandbox_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14646,7 +14678,7 @@ def generate_ssg():
 
         elif route == "embed/agent-sandbox-formal-verification-simulator":
             embed_content = render_sandbox_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14670,7 +14702,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-memory-drift-compression-simulator":
             tool_content = render_memory_drift_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14724,7 +14756,7 @@ def generate_ssg():
 
         elif route == "embed/agent-memory-drift-compression-simulator":
             embed_content = render_memory_drift_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14748,7 +14780,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-self-healing-canary-simulator":
             tool_content = render_self_healing_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14802,7 +14834,7 @@ def generate_ssg():
 
         elif route == "embed/agent-self-healing-canary-simulator":
             embed_content = render_self_healing_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14826,7 +14858,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-prompt-optimizer-simulator":
             tool_content = render_prompt_optimizer_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14880,7 +14912,7 @@ def generate_ssg():
 
         elif route == "embed/agent-prompt-optimizer-simulator":
             embed_content = render_prompt_optimizer_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14904,7 +14936,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-speculative-decoding-simulator":
             tool_content = render_speculative_decoding_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -14964,7 +14996,7 @@ def generate_ssg():
 
         elif route == "embed/agent-speculative-decoding-simulator":
             embed_content = render_speculative_decoding_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -14988,7 +15020,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-zk-attestation-simulator":
             tool_content = render_zk_attestation_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15048,7 +15080,7 @@ def generate_ssg():
 
         elif route == "embed/agent-zk-attestation-simulator":
             embed_content = render_zk_attestation_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15072,7 +15104,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-homomorphic-enclave-simulator":
             tool_content = render_homomorphic_enclave_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15132,7 +15164,7 @@ def generate_ssg():
 
         elif route == "embed/agent-homomorphic-enclave-simulator":
             embed_content = render_homomorphic_enclave_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15156,7 +15188,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-epistemic-ood-simulator":
             tool_content = render_epistemic_ood_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15216,7 +15248,7 @@ def generate_ssg():
 
         elif route == "embed/agent-epistemic-ood-simulator":
             embed_content = render_epistemic_ood_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15240,7 +15272,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-differential-privacy-simulator":
             tool_content = render_differential_privacy_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15300,7 +15332,7 @@ def generate_ssg():
 
         elif route == "embed/agent-differential-privacy-simulator":
             embed_content = render_differential_privacy_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15324,7 +15356,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-byzantine-consensus-simulator":
             tool_content = render_byzantine_consensus_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15384,7 +15416,7 @@ def generate_ssg():
 
         elif route == "embed/agent-byzantine-consensus-simulator":
             embed_content = render_byzantine_consensus_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15408,7 +15440,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-post-quantum-simulator":
             tool_content = render_post_quantum_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15468,7 +15500,7 @@ def generate_ssg():
 
         elif route == "embed/agent-post-quantum-simulator":
             embed_content = render_post_quantum_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15492,7 +15524,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-photonic-compute-simulator":
             tool_content = render_photonic_compute_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15552,7 +15584,7 @@ def generate_ssg():
 
         elif route == "embed/agent-photonic-compute-simulator":
             embed_content = render_photonic_compute_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15576,7 +15608,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-memristor-crossbar-simulator":
             tool_content = render_memristor_crossbar_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15636,7 +15668,7 @@ def generate_ssg():
 
         elif route == "embed/agent-memristor-crossbar-simulator":
             embed_content = render_memristor_crossbar_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15660,7 +15692,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-snn-neuromorphic-simulator":
             tool_content = render_snn_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15719,7 +15751,7 @@ def generate_ssg():
 
         elif route == "embed/agent-snn-neuromorphic-simulator":
             embed_content = render_snn_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15743,7 +15775,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-hsm-pkcs11-simulator":
             tool_content = render_hsm_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15802,7 +15834,7 @@ def generate_ssg():
 
         elif route == "embed/agent-hsm-pkcs11-simulator":
             embed_content = render_hsm_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15826,7 +15858,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-graph-consensus-simulator":
             tool_content = render_graph_consensus_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15885,7 +15917,7 @@ def generate_ssg():
 
         elif route == "embed/agent-graph-consensus-simulator":
             embed_content = render_graph_consensus_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15909,7 +15941,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-abdm-fhir-privacy-simulator":
             tool_content = render_abdm_fhir_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -15968,7 +16000,7 @@ def generate_ssg():
 
         elif route == "embed/agent-abdm-fhir-privacy-simulator":
             embed_content = render_abdm_fhir_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -15992,7 +16024,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-cfr-part-11-validation-simulator":
             tool_content = render_cfr_part_11_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16051,7 +16083,7 @@ def generate_ssg():
 
         elif route == "embed/agent-cfr-part-11-validation-simulator":
             embed_content = render_cfr_part_11_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16075,7 +16107,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-ondc-retail-inventory-simulator":
             tool_content = render_ondc_retail_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16134,7 +16166,7 @@ def generate_ssg():
 
         elif route == "embed/agent-ondc-retail-inventory-simulator":
             embed_content = render_ondc_retail_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16158,7 +16190,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-nemo-guardrails-simulator":
             tool_content = render_nemo_guardrails_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16217,7 +16249,7 @@ def generate_ssg():
 
         elif route == "embed/agent-nemo-guardrails-simulator":
             embed_content = render_nemo_guardrails_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16241,7 +16273,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-aiops-incident-remediation-simulator":
             tool_content = render_aiops_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16300,7 +16332,7 @@ def generate_ssg():
 
         elif route == "embed/agent-aiops-incident-remediation-simulator":
             embed_content = render_aiops_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16324,7 +16356,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-vector-db-sharding-simulator":
             tool_content = render_vector_sharding_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16379,7 +16411,7 @@ def generate_ssg():
 
         elif route == "embed/agent-vector-db-sharding-simulator":
             embed_content = render_vector_sharding_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16403,7 +16435,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-chunked-prefill-radix-attention-simulator":
             tool_content = render_chunked_prefill_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16458,7 +16490,7 @@ def generate_ssg():
 
         elif route == "embed/agent-chunked-prefill-radix-attention-simulator":
             embed_content = render_chunked_prefill_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16482,7 +16514,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-mcp-tool-routing-simulator":
             tool_content = render_mcp_routing_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16537,7 +16569,7 @@ def generate_ssg():
 
         elif route == "embed/agent-mcp-tool-routing-simulator":
             embed_content = render_mcp_routing_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16561,7 +16593,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-industrial-iot-opc-ua-simulator":
             tool_content = render_industrial_iot_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16616,7 +16648,7 @@ def generate_ssg():
 
         elif route == "embed/agent-industrial-iot-opc-ua-simulator":
             embed_content = render_industrial_iot_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16640,7 +16672,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-tally-erp-xml-simulator":
             tool_content = render_tally_erp_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16695,7 +16727,7 @@ def generate_ssg():
 
         elif route == "embed/agent-tally-erp-xml-simulator":
             embed_content = render_tally_erp_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16719,7 +16751,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-smart-contract-formal-verification-simulator":
             tool_content = render_smart_contract_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16781,7 +16813,7 @@ def generate_ssg():
 
         elif route == "embed/agent-smart-contract-formal-verification-simulator":
             embed_content = render_smart_contract_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16805,7 +16837,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-pagedattention-cache-simulator":
             tool_content = render_pagedattention_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16867,7 +16899,7 @@ def generate_ssg():
 
         elif route == "embed/agent-pagedattention-cache-simulator":
             embed_content = render_pagedattention_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16891,7 +16923,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-medusa-speculative-tree-simulator":
             tool_content = render_medusa_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -16953,7 +16985,7 @@ def generate_ssg():
 
         elif route == "embed/agent-medusa-speculative-tree-simulator":
             embed_content = render_medusa_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -16977,7 +17009,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-ptq-quantization-perplexity-simulator":
             tool_content = render_ptq_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17039,7 +17071,7 @@ def generate_ssg():
 
         elif route == "embed/agent-ptq-quantization-perplexity-simulator":
             embed_content = render_ptq_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17063,7 +17095,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-flashdecoding-parallelism-simulator":
             tool_content = render_flashdecoding_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17125,7 +17157,7 @@ def generate_ssg():
 
         elif route == "embed/agent-flashdecoding-parallelism-simulator":
             embed_content = render_flashdecoding_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17149,7 +17181,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-kvcache-prefix-caching-simulator":
             tool_content = render_prefix_caching_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17204,7 +17236,7 @@ def generate_ssg():
 
         elif route == "embed/agent-kvcache-prefix-caching-simulator":
             embed_content = render_prefix_caching_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17228,7 +17260,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-chunked-cross-attention-simulator":
             tool_content = render_cross_attention_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17283,7 +17315,7 @@ def generate_ssg():
 
         elif route == "embed/agent-chunked-cross-attention-simulator":
             embed_content = render_cross_attention_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17307,7 +17339,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-sliding-window-attention-simulator":
             tool_content = render_sliding_window_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17362,7 +17394,7 @@ def generate_ssg():
 
         elif route == "embed/agent-sliding-window-attention-simulator":
             embed_content = render_sliding_window_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17386,7 +17418,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-multi-lora-routing-simulator":
             tool_content = render_multi_lora_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17441,7 +17473,7 @@ def generate_ssg():
 
         elif route == "embed/agent-multi-lora-routing-simulator":
             embed_content = render_multi_lora_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17465,7 +17497,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-mixture-of-depths-simulator":
             tool_content = render_mixture_of_depths_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17520,7 +17552,7 @@ def generate_ssg():
 
         elif route == "embed/agent-mixture-of-depths-simulator":
             embed_content = render_mixture_of_depths_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17544,7 +17576,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-kvcache-memory-compaction-simulator":
             tool_content = render_kvcache_compaction_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17599,7 +17631,7 @@ def generate_ssg():
 
         elif route == "embed/agent-kvcache-memory-compaction-simulator":
             embed_content = render_kvcache_compaction_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17623,7 +17655,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-speculative-verification-simulator":
             tool_content = render_speculative_verification_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17678,7 +17710,7 @@ def generate_ssg():
 
         elif route == "embed/agent-speculative-verification-simulator":
             embed_content = render_speculative_verification_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17702,7 +17734,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-prefill-decode-disaggregation-simulator":
             tool_content = render_prefill_decode_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17756,7 +17788,7 @@ def generate_ssg():
 
         elif route == "embed/agent-prefill-decode-disaggregation-simulator":
             embed_content = render_prefill_decode_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17780,7 +17812,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-pipeline-parallelism-simulator":
             tool_content = render_pipeline_parallelism_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17834,7 +17866,7 @@ def generate_ssg():
 
         elif route == "embed/agent-pipeline-parallelism-simulator":
             embed_content = render_pipeline_parallelism_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17858,7 +17890,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-tensor-parallelism-simulator":
             tool_content = render_tensor_parallelism_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17912,7 +17944,7 @@ def generate_ssg():
 
         elif route == "embed/agent-tensor-parallelism-simulator":
             embed_content = render_tensor_parallelism_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -17936,7 +17968,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-sequence-parallelism-simulator":
             tool_content = render_sequence_parallelism_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -17990,7 +18022,7 @@ def generate_ssg():
 
         elif route == "embed/agent-sequence-parallelism-simulator":
             embed_content = render_sequence_parallelism_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18014,7 +18046,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-expert-parallelism-simulator":
             tool_content = render_expert_parallelism_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18068,7 +18100,7 @@ def generate_ssg():
 
         elif route == "embed/agent-expert-parallelism-simulator":
             embed_content = render_expert_parallelism_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18092,7 +18124,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-context-parallelism-simulator":
             tool_content = render_context_parallelism_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18146,7 +18178,7 @@ def generate_ssg():
 
         elif route == "embed/agent-context-parallelism-simulator":
             embed_content = render_context_parallelism_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18170,7 +18202,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-3d-parallelism-simulator":
             tool_content = render_three_d_parallelism_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18224,7 +18256,7 @@ def generate_ssg():
 
         elif route == "embed/agent-3d-parallelism-simulator":
             embed_content = render_three_d_parallelism_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18248,7 +18280,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-fp8-microscaling-simulator":
             tool_content = render_fp8_microscaling_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18303,7 +18335,7 @@ def generate_ssg():
 
         elif route == "embed/agent-fp8-microscaling-simulator":
             embed_content = render_fp8_microscaling_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18327,7 +18359,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-async-checkpointing-simulator":
             tool_content = render_async_checkpointing_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18382,7 +18414,7 @@ def generate_ssg():
 
         elif route == "embed/agent-async-checkpointing-simulator":
             embed_content = render_async_checkpointing_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18406,7 +18438,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-disaggregated-prefill-simulator":
             tool_content = render_disaggregated_prefill_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18461,7 +18493,7 @@ def generate_ssg():
 
         elif route == "embed/agent-disaggregated-prefill-simulator":
             embed_content = render_disaggregated_prefill_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18485,7 +18517,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-speculative-tree-simulator":
             tool_content = render_speculative_tree_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18540,7 +18572,7 @@ def generate_ssg():
 
         elif route == "embed/agent-speculative-tree-simulator":
             embed_content = render_speculative_tree_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18564,7 +18596,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-kv-cache-eviction-simulator":
             tool_content = render_kv_cache_eviction_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18619,7 +18651,7 @@ def generate_ssg():
 
         elif route == "embed/agent-kv-cache-eviction-simulator":
             embed_content = render_kv_cache_eviction_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18643,7 +18675,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-hierarchical-storage-paging-simulator":
             tool_content = render_hierarchical_storage_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18698,7 +18730,7 @@ def generate_ssg():
 
         elif route == "embed/agent-hierarchical-storage-paging-simulator":
             embed_content = render_hierarchical_storage_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18722,7 +18754,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-mla-latent-projection-simulator":
             tool_content = render_mla_latent_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18777,7 +18809,7 @@ def generate_ssg():
 
         elif route == "embed/agent-mla-latent-projection-simulator":
             embed_content = render_mla_latent_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18801,7 +18833,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-mtp-speculative-draft-simulator":
             tool_content = render_mtp_speculative_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18856,7 +18888,7 @@ def generate_ssg():
 
         elif route == "embed/agent-mtp-speculative-draft-simulator":
             embed_content = render_mtp_speculative_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18880,7 +18912,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-dualpipe-pipeline-parallelism-simulator":
             tool_content = render_dualpipe_pipeline_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -18935,7 +18967,7 @@ def generate_ssg():
 
         elif route == "embed/agent-dualpipe-pipeline-parallelism-simulator":
             embed_content = render_dualpipe_pipeline_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -18959,7 +18991,7 @@ def generate_ssg():
 
         elif route == "tools/enterprise-agent-deepseek-v3-serving-fabric-simulator":
             tool_content = render_deepseek_serving_fabric_tool_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tool_content}</div>', html_out)
             else:
@@ -19014,7 +19046,7 @@ def generate_ssg():
 
         elif route == "embed/agent-deepseek-v3-serving-fabric-simulator":
             embed_content = render_deepseek_serving_fabric_embed_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{embed_content}</div>', html_out)
             else:
@@ -19038,7 +19070,7 @@ def generate_ssg():
 
         elif route in ["authors/chaman-shah", "team/chaman-shah", "team"]:
             author_content = render_author_profile_semantic_html()
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{author_content}</div>', html_out)
             else:
@@ -19137,29 +19169,6 @@ def generate_ssg():
                 ]
             }
 
-            author_semantic = f"""
-<div id="prerendered-author" style="max-width:960px;margin:0 auto;padding:2.5rem 1rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#0f172a;">
-  <nav style="font-size:0.85rem;color:#6b7280;margin-bottom:2rem;font-family:monospace;">
-    <a href="/" style="color:#2563eb;text-decoration:none;">Home</a> / <a href="/authors/chaman-shah/" style="color:#2563eb;text-decoration:none;">Leadership</a> / <span style="color:#059669;font-weight:700;">Chaman Shah</span>
-  </nav>
-  <header style="margin-bottom:2.5rem;">
-    <h1 style="font-size:2.5rem;font-weight:800;color:#0f172a;margin:0 0 0.5rem 0;">Chaman Shah</h1>
-    <p style="font-size:1.15rem;color:#475569;font-weight:600;margin:0 0 1.5rem 0;">Principal AI Systems Architect &amp; Founder, Elesium</p>
-    <div class="answer-capsule" style="background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #059669;border-radius:0.75rem;padding:1.5rem;margin-bottom:2rem;">
-      <div style="font-size:0.75rem;font-family:monospace;text-transform:uppercase;color:#047857;font-weight:700;margin-bottom:0.5rem;">
-        Definitive Answer Capsule &bull; Principal Systems Architect Dossier
-      </div>
-      <p style="font-size:1.05rem;line-height:1.6;color:#065f46;margin:0;font-weight:600;">{author_capsule}</p>
-    </div>
-  </header>
-</div>
-"""
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
-            if root_pattern.search(html_out):
-                html_out = root_pattern.sub(lambda m: f'<div id="root">{author_semantic}</div>', html_out)
-            else:
-                html_out = html_out.replace('<div id="root"></div>', f'<div id="root">{author_semantic}</div>')
-
             html_out = html_out.replace("</head>", f'\n<script type="application/ld+json">{json.dumps(author_combined_schema, ensure_ascii=False)}</script>\n</head>')
 
         elif route in [
@@ -19174,7 +19183,7 @@ def generate_ssg():
         ]:
             city_key = route.replace("enterprise-ai-", "")
             city_content = render_regional_city_hub_semantic_html(city_key)
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{city_content}</div>', html_out)
             else:
@@ -19186,7 +19195,7 @@ def generate_ssg():
         elif route in ["us", "uk", "ae"]:
             region_key = route
             region_content = render_international_hub_semantic_html(region_key)
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{region_content}</div>', html_out)
             else:
@@ -19277,6 +19286,7 @@ def generate_ssg():
                 ]
             }
             markets_semantic = f"""
+<main id="main-content">
 <div id="prerendered-markets" style="max-width:1000px;margin:0 auto;padding:3rem 1.5rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#111827;">
   <nav style="font-size:0.85rem;color:#6b7280;margin-bottom:2rem;font-family:monospace;">
     <a href="/" style="color:#2563eb;text-decoration:none;">Home</a> / <span style="color:#059669;font-weight:700;">Markets</span>
@@ -19284,15 +19294,51 @@ def generate_ssg():
   <header style="margin-bottom:3rem;">
     <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#059669;margin-bottom:0.75rem;">Enterprise Sector Architecture</div>
     <h1 style="font-size:2.75rem;font-weight:800;line-height:1.2;margin:0 0 1.25rem 0;color:#111827;">AI Automation for Master Markets</h1>
-    <p style="font-size:1.25rem;line-height:1.6;color:#4b5563;margin-bottom:2rem;">High-ticket dealflow and secure contract placement across six critical master markets.</p>
+    <p style="font-size:1.25rem;line-height:1.6;color:#4b5563;margin-bottom:2rem;">High-ticket dealflow, sovereign infrastructure, and deterministic multi-agent workflows across regulated industrial and financial markets.</p>
     <div class="answer-capsule" style="background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #059669;border-radius:0.75rem;padding:1.5rem;margin-bottom:2rem;">
       <div style="font-size:0.75rem;font-family:monospace;text-transform:uppercase;color:#047857;font-weight:700;margin-bottom:0.5rem;">Definitive Answer Capsule &bull; Sovereign Market Capacities</div>
       <p style="font-size:1.1rem;line-height:1.6;color:#065f46;margin:0;font-weight:600;">{markets_answer_capsule}</p>
     </div>
   </header>
+  <section style="margin-bottom:2.5rem;">
+    <h2 style="font-size:1.65rem;font-weight:700;color:#111827;margin-bottom:1rem;">Six Regulated Master Markets &amp; Sector Deployments</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.25rem;">
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/solutions/sector/bfsi/" style="color:#059669;text-decoration:none;">BFSI &amp; Core Banking</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">RBI CSF compliant air-gapped HSM telemetry, sub-200ms core banking ledger reconciliation, and UPI chargeback arbitration agents.</p>
+      </div>
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/solutions/sector/defense/" style="color:#059669;text-decoration:none;">Defense &amp; Aerospace</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">AS9100/ITAR-isolated deterministic capacity routing, ML-KEM-1024 cryptographic telemetry, and zero-leak avionics agents.</p>
+      </div>
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/solutions/sector/healthcare/" style="color:#059669;text-decoration:none;">Healthcare &amp; MedTech</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">DPDP Act 2023 &amp; HIPAA compliant clinical triage copilots, ICD-10-CM diagnostic coding, and FDA 21 CFR Part 11 validation pipelines.</p>
+      </div>
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/solutions/sector/manufacturing/" style="color:#059669;text-decoration:none;">Industrial Manufacturing &amp; Energy</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">SAP S/4HANA PLC work-order confirmation, SCADA sub-8ms machine vision defect detection, and green hydrogen stack telemetry.</p>
+      </div>
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/solutions/sector/logistics/" style="color:#059669;text-decoration:none;">Logistics &amp; Supply Chain</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">Automated ICEGATE customs tariff reconciliation, NIC e-Way Bill generation from Tally Prime, and urban dispatch queue telemetry.</p>
+      </div>
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/solutions/" style="color:#059669;text-decoration:none;">Private Equity &amp; Enterprise ERP</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">Autonomous acquisition screening, post-merger SAP/Tally consolidation, and contractual 90-day audited cash-flow ROI delivery.</p>
+      </div>
+    </div>
+  </section>
+  <section style="margin-bottom:2rem;">
+    <h2 style="font-size:1.4rem;font-weight:700;color:#111827;margin-bottom:0.75rem;">Statutory Compliance &amp; Dedicated Hardware Blueprints</h2>
+    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;">
+      Explore compliant architectures for <a href="/solutions/compliance/dpdp-act-2023/" style="color:#2563eb;">DPDP Act 2023</a>, <a href="/solutions/compliance/rbi-cyber-security/" style="color:#2563eb;">RBI Cyber Security Framework</a>, <a href="/solutions/compliance/hipaa/" style="color:#2563eb;">HIPAA</a>, and <a href="/solutions/compliance/fips-140-2/" style="color:#2563eb;">FIPS 140-2</a> across <a href="/solutions/hardware/nvidia-h100/" style="color:#2563eb;">NVIDIA H100</a>, <a href="/solutions/hardware/nvidia-a100/" style="color:#2563eb;">NVIDIA A100</a>, and <a href="/solutions/hardware/edge-compute/" style="color:#2563eb;">Edge Compute</a> deployments.
+    </p>
+  </section>
 </div>
+</main>
 """
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{markets_semantic}</div>', html_out)
             else:
@@ -19371,6 +19417,7 @@ def generate_ssg():
                 ]
             }
             resources_semantic = f"""
+<main id="main-content">
 <div id="prerendered-resources" style="max-width:1000px;margin:0 auto;padding:3rem 1.5rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#111827;">
   <nav style="font-size:0.85rem;color:#6b7280;margin-bottom:2rem;font-family:monospace;">
     <a href="/" style="color:#2563eb;text-decoration:none;">Home</a> / <span style="color:#059669;font-weight:700;">Resources</span>
@@ -19378,15 +19425,43 @@ def generate_ssg():
   <header style="margin-bottom:3rem;">
     <div style="font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#059669;margin-bottom:0.75rem;">Engineering Playbooks &amp; Benchmarks</div>
     <h1 style="font-size:2.75rem;font-weight:800;line-height:1.2;margin:0 0 1.25rem 0;color:#111827;">AI Automation Resources &amp; Guides</h1>
-    <p style="font-size:1.25rem;line-height:1.6;color:#4b5563;margin-bottom:2rem;">Download our production tools, scripts, and workflows complete with execution playbooks.</p>
+    <p style="font-size:1.25rem;line-height:1.6;color:#4b5563;margin-bottom:2rem;">Production deployment blueprints, empirical benchmarks, technical docs, and sovereign AI playbooks.</p>
     <div class="answer-capsule" style="background:#ecfdf5;border:1px solid #a7f3d0;border-left:4px solid #059669;border-radius:0.75rem;padding:1.5rem;margin-bottom:2rem;">
       <div style="font-size:0.75rem;font-family:monospace;text-transform:uppercase;color:#047857;font-weight:700;margin-bottom:0.5rem;">Definitive Answer Capsule &bull; Technical Playbooks &amp; Benchmarks</div>
       <p style="font-size:1.1rem;line-height:1.6;color:#065f46;margin:0;font-weight:600;">{resources_answer_capsule}</p>
     </div>
   </header>
+  <section style="margin-bottom:2.5rem;">
+    <h2 style="font-size:1.65rem;font-weight:700;color:#111827;margin-bottom:1rem;">Flagship Benchmark Reports, Guides &amp; Documentation</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.25rem;">
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/resources/india-enterprise-ai-benchmark-2026/" style="color:#059669;text-decoration:none;">India Enterprise AI Benchmark Report 2026</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">Empirical telemetry across 1,420 Indian enterprise multi-agent deployments, token cost arbitrage (-74%), and sub-200ms private VPC latency.</p>
+      </div>
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/resources/ai-automation-voices/" style="color:#059669;text-decoration:none;">Top AI Architecture Voices 2026</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">Architectural roundtable on stateful graph workflows, AST sandboxing, and sovereign private VPC deployments.</p>
+      </div>
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/guides/top-10-sovereign-ai-platforms-india/" style="color:#059669;text-decoration:none;">Top 10 Sovereign AI Platforms in India</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">Independent buyer guide comparing air-gapped LLM deployment platforms, Yotta/CtrlS GPU enclaves, and DPDP Act 2023 compliance.</p>
+      </div>
+      <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
+        <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/comparison/sovereign-ai-vs-public-cloud/" style="color:#059669;text-decoration:none;">Sovereign Private AI vs Public Cloud APIs</a></h3>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">Total cost of ownership, latency variance, and data-residency comparison between self-hosted vLLM and hyperscaler endpoints.</p>
+      </div>
+    </div>
+  </section>
+  <section style="margin-bottom:2rem;">
+    <h2 style="font-size:1.4rem;font-weight:700;color:#111827;margin-bottom:0.75rem;">Engineering Documentation &amp; Interactive Tools</h2>
+    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;">
+      Read our <a href="/docs/" style="color:#2563eb;">Engineering Docs</a>, <a href="/docs/quickstart/" style="color:#2563eb;">Quickstart Guide</a>, <a href="/docs/vllm-runtime/" style="color:#2563eb;">vLLM Runtime Spec</a>, <a href="/docs/benchmarks/" style="color:#2563eb;">Hardware Benchmarks</a>, <a href="/docs/compliance-hsm/" style="color:#2563eb;">Compliance &amp; HSM</a>, and <a href="/docs/api-reference/" style="color:#2563eb;">API Reference</a>, or test architectures in our <a href="/tools/" style="color:#2563eb;">Interactive Simulators</a> and <a href="/guides/" style="color:#2563eb;">Enterprise Guides</a>.
+    </p>
+  </section>
 </div>
+</main>
 """
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{resources_semantic}</div>', html_out)
             else:
@@ -19511,7 +19586,7 @@ def generate_ssg():
   </main>
 </div>
 """
-            root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{tools_semantic}</div>', html_out)
             else:
@@ -19613,7 +19688,7 @@ def generate_ssg():
         d_html = re.sub(r'<meta name="twitter:description" content="[^"]*"\s*/?>', f'<meta name="twitter:description" content="{d_desc}" />', d_html)
         d_html = re.sub(r'<meta name="twitter:url" content="[^"]*"\s*/?>', f'<meta name="twitter:url" content="{d_canonical}" />', d_html)
         d_html = inject_modulepreload(d_html, get_route_chunks(d_route))
-        root_pattern = re.compile(r'<div id="root">.*?</div>', re.DOTALL)
+        root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
         if root_pattern.search(d_html):
             d_html = root_pattern.sub(lambda m: f'<div id="root">{d_semantic}</div>', d_html)
         else:

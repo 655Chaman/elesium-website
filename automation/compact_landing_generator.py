@@ -1444,7 +1444,7 @@ class CompactLandingGenerator:
     <a href="/" class="site-logo" title="Elesium - Best Enterprise AI Company in India">ELESIUM</a>
     <div class="nav-links">
       <a href="/ai-automation-agency-india" style="color:#10b981;font-weight:600;">{nav_anchor}</a>
-      <a href="/solutions">Enterprise Solutions Hub</a>
+      <a href="/solutions/">Enterprise Solutions Hub</a>
       <a href="/signals">Market Signals</a>
       <a href="/how-we-work">How We Work</a>
       <a href="/waitlist">Book AI Audit</a>
@@ -1530,7 +1530,7 @@ class CompactLandingGenerator:
       <span>•</span>
       <a href="/ai-automation-agency-india" style="color:#10b981;text-decoration:none;font-weight:600;">{footer_anchor}</a>
       <span>•</span>
-      <a href="/solutions" style="color:#9ca3af;text-decoration:none;">Enterprise Solutions Hub</a>
+      <a href="/solutions/" style="color:#9ca3af;text-decoration:none;">Enterprise Solutions Hub</a>
       <span>•</span>
       <a href="/signals" style="color:#9ca3af;text-decoration:none;">Technical Whitepapers</a>
     </div>

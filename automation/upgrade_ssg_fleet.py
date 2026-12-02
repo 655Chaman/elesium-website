@@ -114,7 +114,7 @@ def apply_upgrades():
     <div style="display:flex;gap:1rem;flex-wrap:wrap;font-size:0.875rem;">
       <a href="/tools/agentic-architecture-grader" style="color:#2563eb;text-decoration:none;font-weight:600;">Architecture Readiness Grader &rarr;</a>
       <a href="/tools/enterprise-ai-roi-calculator" style="color:#2563eb;text-decoration:none;font-weight:600;">AI ROI &amp; Payback Calculator &rarr;</a>
-      <a href="/solutions" style="color:#059669;text-decoration:none;font-weight:600;">Browse All Enterprise Solutions &rarr;</a>
+      <a href="/solutions/" style="color:#059669;text-decoration:none;font-weight:600;">Browse All Enterprise Solutions &rarr;</a>
       <a href="/commercial-directory.html" style="color:#0284c7;text-decoration:none;font-weight:600;">Commercial Directory &rarr;</a>
     </div>
   </section>

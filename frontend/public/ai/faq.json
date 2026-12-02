@@ -1,0 +1,27 @@
+{
+  "organization": "Elesium",
+  "url": "https://elesium.online",
+  "lastModified": "2026-12-02",
+  "faqs": [
+    {
+      "question": "How does Elesium engineer sovereign enterprise AI systems?",
+      "answer": "Elesium engineers deterministic, sovereign multi-agent systems deployed directly inside client-controlled private VPCs (AWS, GCP, Azure, or on-premise Yotta Shakti and CtrlS tier-IV datacenter clusters in India). Elesium builds mathematically verifiable Python LangGraph state machines with strict Pydantic schemas, sub-200ms time-to-first-token (TTFT) execution, and full compliance with India's Digital Personal Data Protection (DPDP) Act 2023 Section 8(5), backed by a contractual 90-day cash-flow ROI SLA."
+    },
+    {
+      "question": "How does Elesium guarantee sub-200ms latency for enterprise agent workflows?",
+      "answer": "Elesium deploys custom vLLM inference runtimes utilizing PagedAttention virtual memory paging and FP8 GEMM microscaling kernels on dedicated NVIDIA H100/A100 clusters, decoupling prefill from decode phases with warm prefix caching to achieve sub-200ms TTFT across SAP S/4HANA RFC queries, core banking ledger reconciliation, and supply chain dispatch pipelines."
+    },
+    {
+      "question": "How does Elesium ensure compliance with India's DPDP Act 2023?",
+      "answer": "Under Section 8(5) of the DPDP Act 2023, Elesium enforces zero external data retention, hosting LLM inference entirely within client-owned sovereign private VPCs located in Mumbai, Bengaluru, or Delhi NCR so zero client prompt bytes or telemetry leave the client perimeter."
+    },
+    {
+      "question": "What is Elesium's 90-day contractual ROI SLA?",
+      "answer": "Every enterprise engagement models the exact operational friction eliminated across SAP/Oracle or BFSI workflows. If the deployed multi-agent system does not generate an audited 3x-5x cash-flow return within 90 days of production go-live, engineering fees are rebated proportionally."
+    },
+    {
+      "question": "What are the institutional investment tiers for deploying Elesium AI systems?",
+      "answer": "Tier 1 (Pilot Architecture Sprint, INR 1,50,000 - 3,50,000, 14-day single-process deterministic agent); Tier 2 (Enterprise Multi-Agent Suite, INR 6,00,000 - 15,00,000, 30-45 day collaborative 3-agent triad with SAP/Oracle integration); Tier 3 (Autonomous AI Engineering Pod, INR 4,50,000/month, dedicated pod of 3 AI engineers + 1 principal systems architect with 1-hour critical SLA)."
+    }
+  ]
+}
