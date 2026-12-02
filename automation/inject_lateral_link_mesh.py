@@ -391,7 +391,8 @@ def inject_solution_lateral_mesh():
         # Build lateral cards HTML (top 3 bridges)
         cards_html = []
         for b in bridges[:3]:
-            t_url = b.get("target_url", "")
+            raw_t_url = b.get("target_url", "")
+            t_url = (raw_t_url.rstrip("/") + "/") if raw_t_url and not raw_t_url.endswith((".html", "/")) else raw_t_url
             t_anchor = html.escape(b.get("anchor_text", ""))
             t_h1 = html.escape(b.get("target_h1", t_anchor))
             t_silo = html.escape(b.get("silo_name", "Enterprise AI"))
@@ -433,7 +434,9 @@ def inject_solution_lateral_mesh():
 
         # Contextual in-content link for top peer (Reasonable Surfer in-content weight = 1.0)
         top_peer = bridges[0]
-        contextual_link_snippet = f' For related enterprise workflows, inspect <a href="{top_peer["target_url"]}" style="color:#0284c7;font-weight:600;text-decoration:underline;">{html.escape(top_peer["anchor_text"])}</a>.'
+        raw_top_url = top_peer["target_url"]
+        top_url = (raw_top_url.rstrip("/") + "/") if raw_top_url and not raw_top_url.endswith((".html", "/")) else raw_top_url
+        contextual_link_snippet = f' For related enterprise workflows, inspect <a href="{top_url}" style="color:#0284c7;font-weight:600;text-decoration:underline;">{html.escape(top_peer["anchor_text"])}</a>.'
 
         for target_file in targets:
             try:

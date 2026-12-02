@@ -1,7 +1,7 @@
 {
   "name": "Elesium",
   "legalName": "Elesium Online",
-  "title": "Elesium | Enterprise AI & Multi-Agent Systems Engineering • Karnataka, India",
+  "title": "Elesium | Enterprise AI & Multi-Agent Systems India",
   "description": "Elesium engineers sovereign enterprise AI systems, autonomous agents, and private VPC infrastructure delivering audited 3x-5x ROI in 90 days.",
   "url": "https://elesium.online",
   "founder": {
@@ -19,6 +19,7 @@
     "telephone": "+91 83173 29312"
   },
   "endpoints": {
+    "about": "https://elesium.online/about/",
     "llms": "https://elesium.online/llms.txt",
     "llmsFull": "https://elesium.online/llms-full.txt",
     "faq": "https://elesium.online/ai/faq.json",
@@ -26,6 +27,26 @@
     "mcp": "https://elesium.online/.well-known/mcp.json",
     "openapi": "https://elesium.online/.well-known/openapi.json",
     "rss": "https://elesium.online/feed.xml"
+  },
+  "webmcp": {
+    "available": true,
+    "tools": [
+      {
+        "name": "estimate_enterprise_ai_roi",
+        "description": "Model labor savings, payback breakeven, and 3-year ROI for sovereign multi-agent deployment.",
+        "url": "https://elesium.online/tools/enterprise-ai-roi-calculator/"
+      },
+      {
+        "name": "audit_dpdp_compliance_exposure",
+        "description": "Evaluate DPDP Act 2023 statutory penalty exposure and private VPC safe-harbor readiness.",
+        "url": "https://elesium.online/tools/dpdp-act-2023-audit-simulator/"
+      },
+      {
+        "name": "estimate_multi_agent_latency",
+        "description": "Calculate P50/P99 latency and token cost crossover between public APIs and private vLLM.",
+        "url": "https://elesium.online/tools/multi-agent-latency-token-cost-estimator/"
+      }
+    ]
   },
   "lastModified": "2026-12-02"
 }

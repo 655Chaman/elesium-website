@@ -779,6 +779,15 @@ def render_solution_semantic_html(sol, all_sols=None):
   </div>
 </div>
 </main>
+<footer style="max-width:960px;margin:0 auto;padding:1.5rem 1rem 3rem 1rem;border-top:1px solid #e5e7eb;font-size:0.8rem;color:#6b7280;display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;">
+  <span>Elesium Online &bull; Sovereign Enterprise AI Engineering &bull; Bengaluru &amp; Shivamogga, India</span>
+  <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+    <a href="/solutions/" style="color:#2563eb;text-decoration:none;">Solutions Hub</a>
+    <a href="/about/" style="color:#2563eb;text-decoration:none;">About Elesium</a>
+    <a href="/authors/chaman-shah/" style="color:#2563eb;text-decoration:none;">Principal Architect</a>
+    <a href="/audit/" style="color:#2563eb;text-decoration:none;">Architecture Audit</a>
+  </div>
+</footer>
 """
     return rendered_html.replace("—", " - ")
 
@@ -2191,7 +2200,7 @@ def render_latency_estimator_embed_semantic_html():
     </div>
   </main>
   <footer style="border-top:1px solid rgba(255,255,255,0.1);padding-top:1rem;text-align:center;font-size:0.75rem;font-family:monospace;color:#6b7280;">
-    Powered by <a href="https://elesium.online/solutions" target="_blank" style="color:#60a5fa;text-decoration:none;font-weight:700;">Elesium Enterprise AI Solutions</a>
+    Powered by <a href="https://elesium.online/solutions/" target="_blank" style="color:#60a5fa;text-decoration:none;font-weight:700;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -3010,6 +3019,18 @@ def render_architecture_grader_tool_semantic_html():
         </div>
       </div>
     </section>
+    <section style="background:#0f172a;border:1px solid #1e293b;border-radius:1rem;padding:1.5rem;">
+      <h2 style="font-size:1.35rem;font-weight:700;color:#ffffff;margin:0 0 0.75rem 0;">Why Stochastic Agent Loops Fail Production SLAs</h2>
+      <p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;margin:0 0 0.75rem 0;">
+        Across 1,420 benchmarked Indian enterprise deployments, unconstrained ReAct tool-calling loops experience 40% to 85% cascade failure rates under concurrent ERP or core banking load due to quadratic context growth, silent schema drift, and public API tail latency spikes above 8,400ms. Deterministic LangGraph finite state machines isolate per-node Pydantic schemas, enforce bounded retry budgets, and checkpoint every state transition in PostgreSQL.
+      </p>
+      <p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;margin:0 0 0.75rem 0;">
+        How the Fragility Score is computed: each architecture receives a weighted score across deterministic state transitions (25%), schema-validated tool boundaries (20%), private VPC inference isolation (20%), durable crash-recovery checkpointing (20%), and DPDP Act 2023 Section 8(5) zero-retention guardrails (15%). Systems scoring below 65 face immediate SLA breach risk under peak BFSI, healthcare, or logistics transaction concurrency.
+      </p>
+      <p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;margin:0;">
+        Continue evaluating with our <a href="/tools/dpdp-act-2023-audit-simulator/" style="color:#60a5fa;">DPDP Act 2023 Statutory Audit Simulator</a>, <a href="/tools/multi-agent-latency-token-cost-estimator/" style="color:#60a5fa;">Multi-Agent Latency Estimator</a>, and <a href="/compare/deterministic-state-machines-vs-react-agents/" style="color:#60a5fa;">FSM vs ReAct Battlecard</a>.
+      </p>
+    </section>
   </main>
 </div>
 """
@@ -3028,7 +3049,7 @@ def render_architecture_grader_embed_semantic_html():
     <p>Audit your enterprise agent stack across concurrency, topology, inference boundaries, state persistence, and DPDP Act 2023 compliance.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Evaluated via <a href="https://elesium.online/compare" target="_blank" style="color:#3b82f6;text-decoration:underline;">Elesium Architecture Battlecards</a>
+    Evaluated via <a href="https://elesium.online/compare/" target="_blank" style="color:#3b82f6;text-decoration:underline;">Elesium Architecture Battlecards</a>
   </footer>
 </div>
 """
@@ -3078,7 +3099,7 @@ def render_token_leakage_embed_semantic_html():
     <p>Model silent token leakage, quadratic context bloat, and runaway cloud spend in unconstrained ReAct loops vs deterministic FSM circuit breakers.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/compare" target="_blank" style="color:#f43f5e;text-decoration:underline;">Elesium Agent Architecture Matrix</a>
+    Calculated via <a href="https://elesium.online/compare/" target="_blank" style="color:#f43f5e;text-decoration:underline;">Elesium Agent Architecture Matrix</a>
   </footer>
 </div>
 """
@@ -3110,6 +3131,15 @@ def render_dpdp_audit_tool_semantic_html():
         </div>
       </div>
     </section>
+    <section style="background:#0f172a;border:1px solid #1e293b;border-radius:1rem;padding:1.5rem;">
+      <h2 style="font-size:1.35rem;font-weight:700;color:#ffffff;margin:0 0 0.75rem 0;">Section 8(5) Technical Controls &amp; Audit Checklist</h2>
+      <p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;margin:0 0 0.75rem 0;">
+        To qualify for DPDP Act 2023 safe harbor in BFSI, healthcare, and ERP workflows, Data Fiduciaries must enforce zero third-party prompt retention, deterministic Aadhaar/PAN NER masking before inference, regional VPC residency in Mumbai or Bengaluru, and immutable Merkle audit logs proving purpose-bound erasure. Compare sovereign compliance architectures in our <a href="/solutions/compliance/dpdp-act-2023/" style="color:#f59e0b;">DPDP Act 2023 Solutions Hub</a> and <a href="/docs/compliance-hsm/" style="color:#f59e0b;">Compliance &amp; HSM Documentation</a>.
+      </p>
+      <p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;margin:0;">
+        Under Section 33 of the DPDP Act 2023, the Data Protection Board of India evaluates whether automated decision pipelines implemented reasonable security safeguards prior to any personal data incident. Running open-weight models inside private VPC subnets with hardware-backed TLS 1.3 and local Presidio PII scrubbing eliminates cross-border transfer risk, drops compliance audit preparation time by 80%, and satisfies RBI/SEBI inspection mandates.
+      </p>
+    </section>
   </main>
 </div>
 """
@@ -3128,7 +3158,7 @@ def render_dpdp_audit_embed_semantic_html():
     <p>Audit your enterprise AI stack against the Digital Personal Data Protection Act 2023 and evaluate sovereign local VPC deployment checklists.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#f59e0b;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#f59e0b;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3160,6 +3190,15 @@ def render_gpu_finops_tool_semantic_html():
         </div>
       </div>
     </section>
+    <section style="background:#0f172a;border:1px solid #1e293b;border-radius:1rem;padding:1.5rem;">
+      <h2 style="font-size:1.35rem;font-weight:700;color:#ffffff;margin:0 0 0.75rem 0;">VRAM Sizing, FP8 Quantization &amp; 3-Year TCO Methodology</h2>
+      <p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;margin:0 0 0.75rem 0;">
+        Enterprise FinOps sizing accounts for model weight footprint (e.g., 70B FP8 requires ~70 GB weights plus KV-cache headroom per concurrent session), PagedAttention block efficiency, and Tensor Parallelism across NVLink domains. Above 40M monthly tokens, private NVIDIA H100/H200 clusters reduce 3-year TCO by 65% to 84% while guaranteeing deterministic sub-200ms TTFT. Inspect hardware hubs for <a href="/solutions/hardware/nvidia-h100/" style="color:#38bdf8;">NVIDIA H100</a> and <a href="/compare/private-vpc-vllm-vs-azure-openai/" style="color:#38bdf8;">Private VPC vLLM vs Azure OpenAI</a>.
+      </p>
+      <p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;margin:0;">
+        Our FinOps model incorporates continuous batching memory saturation, Automatic Prefix Caching (APC) hit ratios for long enterprise system prompts, and Yotta Shakti / CtrlS Tier-IV Indian colocation power economics. Engineering leaders use this calculator to justify CapEx/OpEx migration from metered hyperscaler APIs to dedicated sovereign inference pods with fixed monthly predictability.
+      </p>
+    </section>
   </main>
 </div>
 """
@@ -3178,7 +3217,7 @@ def render_gpu_finops_embed_semantic_html():
     <p>Calculate VRAM sizing, memory bandwidth roofline throughput, and 3-year TCO for sovereign enterprise AI infrastructure.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3228,7 +3267,7 @@ def render_vector_db_embed_semantic_html():
     <p>Simulate indexing memory footprints, p99 query latency, and 3-year TCO for sovereign enterprise RAG infrastructure.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3278,7 +3317,7 @@ def render_kv_cache_embed_semantic_html():
     <p>Benchmark VRAM allocation, RadixAttention hit ratios, and monthly cloud cost for enterprise LLM agent deployments.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3328,7 +3367,7 @@ def render_deadlock_embed_semantic_html():
     <p>Detect directed cycles with Tarjan DFS algorithms and test sliding-window circuit breakers against upstream LLM rate limits.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#f43f5e;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#f43f5e;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3378,7 +3417,7 @@ def render_voice_embed_semantic_html():
     <p>Benchmark turn-taking latency, Silero VAD thresholds, and monthly telephony cloud opex vs sovereign GPU clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#c084fc;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#c084fc;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3428,7 +3467,7 @@ def render_graphrag_embed_semantic_html():
     <p>Benchmark Dense Vector RAG, Hybrid BM25+Dense, and GraphRAG across enterprise document sizes and query complexity.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3478,7 +3517,7 @@ def render_eventsourcing_embed_semantic_html():
     <p>Benchmark immutable event streams vs mutable database overwrites under agent hallucinations and network partition failures.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3533,7 +3572,7 @@ def render_routing_embed_semantic_html():
     <p>Benchmark cascading multi-model dynamic routing vs naive single-model ingestion under varying prompt distributions and traffic volumes.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#c084fc;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#c084fc;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3588,7 +3627,7 @@ def render_firewall_embed_semantic_html():
     <p>Benchmark deterministic AST syntax firewalls vs secondary guardrail models under indirect prompt injections, tool parameter SQLi, and token smuggling attacks.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#f43f5e;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#f43f5e;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3643,7 +3682,7 @@ def render_cache_embed_semantic_html():
     <p>Benchmark in-memory semantic vector caching vs uncached LLM calls under varying cosine similarity thresholds and query volumes.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3698,7 +3737,7 @@ def render_routing_embed_semantic_html():
     <p>Benchmark cascading multi-model dynamic routing vs naive single-model ingestion under varying prompt distributions and traffic volumes.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#c084fc;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#c084fc;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3753,7 +3792,7 @@ def render_structured_output_embed_semantic_html():
     <p>Benchmark deterministic context-free grammar decoding (Outlines / XGrammar) vs unconstrained generation and Pydantic retries under varying schema depths and query volumes.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3808,7 +3847,7 @@ def render_tracing_embed_semantic_html():
     <p>Benchmark non-blocking RingBuffer OpenTelemetry batching vs blocking cloud APM exporters across varying agent workflow depths and sampling strategies.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3863,7 +3902,7 @@ def render_state_rollback_embed_semantic_html():
     <p>Benchmark append-only Delta WAL state persistence vs blocking relational JSONB commits and volatile uncheckpointed agent execution meshes.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3918,7 +3957,7 @@ def render_dynamic_replanning_embed_semantic_html():
     <p>Benchmark bounded DAG re-planning vs unconstrained Reflexion prompt loops and static retry counter circuit breakers.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -3973,7 +4012,7 @@ def render_consensus_embed_semantic_html():
     <p>Benchmark sovereign BFT state-machine quorum vs naive N-way LLM majority voting and single-agent execution.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4028,7 +4067,7 @@ def render_sandbox_embed_semantic_html():
     <p>Benchmark sovereign KVM microVMs with eBPF syscall filtering vs naive Docker container spawning and unconstrained host execution.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4083,7 +4122,7 @@ def render_memory_drift_embed_semantic_html():
     <p>Benchmark sovereign hierarchical semantic memory against sliding window truncation and uncompressed raw FIFO context bloat.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4138,7 +4177,7 @@ def render_self_healing_embed_semantic_html():
     <p>Benchmark sovereign shadow canary pipelines with sub-320ms automated rollback against naive retry death loops and unmonitored monolithic agent rollouts.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4181,7 +4220,7 @@ def render_prompt_optimizer_embed_semantic_html():
     <p>Benchmark sovereign Bayesian prompt compilation against ad-hoc manual prompting and brute-force grid search with multi-objective Pareto frontier analysis.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4224,7 +4263,7 @@ def render_speculative_decoding_embed_semantic_html():
     <p>Benchmark sovereign speculative decoding against standard autoregressive decoding with dynamic tree sampling for sub-17ms token latency.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#fbbf24;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#fbbf24;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4267,7 +4306,7 @@ def render_zk_attestation_embed_semantic_html():
     <p>Benchmark sovereign ZK-SNARK state proofs against full state logging and Merkle hash rollups for zero-disclosure enterprise compliance.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4310,7 +4349,7 @@ def render_homomorphic_enclave_embed_semantic_html():
     <p>Benchmark sovereign AMD SEV-SNP confidential enclaves against software FHE and unencrypted virtualization for real-time zero-knowledge agent execution.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4353,7 +4392,7 @@ def render_epistemic_ood_embed_semantic_html():
     <p>Benchmark Expected Calibration Error (ECE) and out-of-distribution rejection to eliminate enterprise hallucination liabilities.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4396,7 +4435,7 @@ def render_differential_privacy_embed_semantic_html():
     <p>Benchmark gradient inversion reconstruction resistance and downstream task utility retention across enterprise agent fine-tuning pipelines.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" target="_blank" style="color:#a855f7;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#a855f7;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4440,7 +4479,7 @@ def render_byzantine_consensus_embed_semantic_html():
     <p>Benchmark gradient poisoning defense, convergence degradation, and statutory privacy compliance across distributed autonomous agent networks.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4483,7 +4522,7 @@ def render_post_quantum_embed_semantic_html():
     <p>Benchmark post-quantum key encapsulation (ML-KEM) and digital signatures (ML-DSA) across enterprise autonomous agent architectures.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4526,7 +4565,7 @@ def render_photonic_compute_embed_semantic_html():
     <p>Benchmark in-flight optical matrix multiplication and electro-optic conversion latencies across enterprise autonomous agent architectures.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4569,7 +4608,7 @@ def render_memristor_crossbar_embed_semantic_html():
     <p>Benchmark analog Kirchhoff bitline current summation and memristive conductance retention across enterprise autonomous agent architectures.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4612,7 +4651,7 @@ def render_snn_embed_semantic_html():
     <p>Benchmark asynchronous biological membrane potential integration and synaptic energy scaling across enterprise autonomous agent architectures.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4655,7 +4694,7 @@ def render_hsm_embed_semantic_html():
     <p>Benchmark air-gapped cryptographic coprocessor throughput and physical security boundaries across sovereign enterprise AI agent deployments.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4698,7 +4737,7 @@ def render_graph_consensus_embed_semantic_html():
     <p>Benchmark distributed state verification and Byzantine fault tolerance across sovereign enterprise AI agent clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#10b981;text-decoration:underline;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Solutions</a>
   </footer>
 </div>
 """
@@ -4741,7 +4780,7 @@ def render_abdm_fhir_embed_semantic_html():
     <p>Benchmark healthcare data privacy and ABDM consent exchange telemetry across sovereign hospital private VPC clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign Healthcare AI</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign Healthcare AI</a>
   </footer>
 </div>
 """
@@ -4784,7 +4823,7 @@ def render_cfr_part_11_embed_semantic_html():
     <p>Simulate pharmaceutical computerized system validation (CSV) and cryptographic audit trail integrity across sovereign life sciences manufacturing clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign Life Sciences AI</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Sovereign Life Sciences AI</a>
   </footer>
 </div>
 """
@@ -4827,7 +4866,7 @@ def render_ondc_retail_embed_semantic_html():
     <p>Simulate ONDC multi-buyer network catalog synchronization and dynamic algorithmic pricing across sovereign retail distribution centers.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#f97316;text-decoration:underline;">Elesium Sovereign Retail AI</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#f97316;text-decoration:underline;">Elesium Sovereign Retail AI</a>
   </footer>
 </div>
 """
@@ -4870,7 +4909,7 @@ def render_nemo_guardrails_embed_semantic_html():
     <p>Simulate enterprise LLM safety guardrails, adversarial jailbreak classification, and statutory data fiduciary protection across sovereign private VPCs.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Security</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign AI Security</a>
   </footer>
 </div>
 """
@@ -4913,7 +4952,7 @@ def render_aiops_embed_semantic_html():
     <p>Simulate autonomous SRE runbook execution and chaos fault injection across hybrid enterprise Kubernetes clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AIOps</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Sovereign AIOps</a>
   </footer>
 </div>
 """
@@ -4961,7 +5000,7 @@ def render_vector_sharding_embed_semantic_html():
     <p>Simulate vector database cluster sharding, RAM memory footprint, HNSW graph traversal parameters, scalar quantization, and P99 query latency for enterprise AI agents.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign Vector Sharding</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Sovereign Vector Sharding</a>
   </footer>
 </div>
 """
@@ -5009,7 +5048,7 @@ def render_chunked_prefill_embed_semantic_html():
     <p>Simulate LLM serving Time-to-First-Token (TTFT), RadixAttention prefix caching, chunked prefill head-of-line blocking mitigation, and GPU VRAM savings.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#6366f1;text-decoration:underline;">Elesium Sovereign Serving</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#6366f1;text-decoration:underline;">Elesium Sovereign Serving</a>
   </footer>
 </div>
 """
@@ -5057,7 +5096,7 @@ def render_mcp_routing_embed_semantic_html():
     <p>Simulate Model Context Protocol (MCP) multi-server tool routing, semantic tool discovery latency, prompt token pruning, and VRAM memory conservation for production agent swarms.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#6366f1;text-decoration:underline;">Elesium Sovereign Serving</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#6366f1;text-decoration:underline;">Elesium Sovereign Serving</a>
   </footer>
 </div>
 """
@@ -5105,7 +5144,7 @@ def render_industrial_iot_embed_semantic_html():
     <p>Simulate deterministic OPC-UA, Profinet, and EtherCAT fieldbus translation, sub-10ms edge neural anomaly detection, and closed-loop SAP ERP shopfloor dispatch.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Smart Manufacturing AI</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Smart Manufacturing AI</a>
   </footer>
 </div>
 """
@@ -5153,7 +5192,7 @@ def render_tally_erp_embed_semantic_html():
     <p>Simulate TDL XML-over-HTTP port 9000 voucher ingestion, layout-aware invoice OCR, straight-through processing (STP) rates, and statutory GST Rule 36(4) Input Tax Credit reconciliation.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5201,7 +5240,7 @@ def render_smart_contract_embed_semantic_html():
     <p>Simulate automated SMT theorem proving, AST constraint solving, zero-knowledge proof generation, and Value-at-Risk mitigation across decentralized finance protocols.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#0ea5e9;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#0ea5e9;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5249,7 +5288,7 @@ def render_pagedattention_embed_semantic_html():
     <p>Simulate non-contiguous virtual memory allocation, chunked prefill batching, and GPU VRAM fragmentation elimination for enterprise multi-agent swarms.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5297,7 +5336,7 @@ def render_medusa_embed_semantic_html():
     <p>Simulate candidate token tree generation, parallel verification kernels, rejection sampling acceptance rates, and sub-15ms per-token latencies across enterprise GPU clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#f59e0b;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#f59e0b;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5325,7 +5364,7 @@ def render_ptq_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5344,7 +5383,7 @@ def render_ptq_embed_semantic_html():
     <p>Simulate activation-aware weight quantization (AWQ), SmoothQuant W8A8 outlier migration, FP8 KV cache memory compression, and annual GPU cluster FinOps savings.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5372,7 +5411,7 @@ def render_flashdecoding_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5391,7 +5430,7 @@ def render_flashdecoding_embed_semantic_html():
     <p>Simulate FlashDecoding sequence parallelism, partial log-sum-exp reduction kernels, SM occupancy saturation, and long-context generation throughput.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5419,7 +5458,7 @@ def render_prefix_caching_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5438,7 +5477,7 @@ def render_prefix_caching_embed_semantic_html():
     <p>Simulate Radix tree KV reuse, zero-copy memory page sharing, prefill compute elimination, and TTFT latency acceleration for multi-tenant agent clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5466,7 +5505,7 @@ def render_cross_attention_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5485,7 +5524,7 @@ def render_cross_attention_embed_semantic_html():
     <p>Simulate distributed chunked cross-attention, tensor-parallel document memory sharding, fused NVLink log-sum-exp reduction, and sub-second RAG latency.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5513,7 +5552,7 @@ def render_sliding_window_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5532,7 +5571,7 @@ def render_sliding_window_embed_semantic_html():
     <p>Simulate hierarchical sliding-window attention, attention sink preservation, ring KV buffer eviction, and sub-5ms continuous streaming LLM generation.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5560,7 +5599,7 @@ def render_multi_lora_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5579,7 +5618,7 @@ def render_multi_lora_embed_semantic_html():
     <p>Simulate multi-LoRA dynamic adapter switching, zero-copy weight swapping, paged GPU memory slicing, and sub-10ms task multiplexing on shared foundation model clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5607,7 +5646,7 @@ def render_mixture_of_depths_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5626,7 +5665,7 @@ def render_mixture_of_depths_embed_semantic_html():
     <p>Simulate conditional capacity allocation, learned top-k token routing, static-shape residual bypass streams, and sub-50% FLOP reduction across enterprise AI clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5654,7 +5693,7 @@ def render_kvcache_compaction_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5673,7 +5712,7 @@ def render_kvcache_compaction_embed_semantic_html():
     <p>Simulate paged block compaction, zero-copy virtual memory re-allocation, HBM defragmentation, and 3.4x serving concurrency expansion across enterprise AI clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5701,7 +5740,7 @@ def render_speculative_verification_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5720,7 +5759,7 @@ def render_speculative_verification_embed_semantic_html():
     <p>Simulate tree-based candidate draft generation, non-uniform branch pruning, and single-pass CUDA verification kernels. Accelerate decode throughput by up to 2.8x with sub-8ms verification latency.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#38bdf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5748,7 +5787,7 @@ def render_prefill_decode_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5767,7 +5806,7 @@ def render_prefill_decode_embed_semantic_html():
     <p>Model distributed chunked prompt prefilling, zero-copy RDMA KV-cache network transport, and dedicated decode pools to eliminate head-of-line blocking and guarantee sub-15ms TTFT SLAs.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5795,7 +5834,7 @@ def render_pipeline_parallelism_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#818cf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#818cf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5814,7 +5853,7 @@ def render_pipeline_parallelism_embed_semantic_html():
     <p>Model 1F1B micro-batch schedules, cross-node GPUDirect RDMA activation transport, and zero-bubble interleaving to eliminate GPU idle bubbles and achieve sub-10ms inter-stage latency.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#818cf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#818cf8;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5842,7 +5881,7 @@ def render_tensor_parallelism_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#06b6d4;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#06b6d4;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5861,7 +5900,7 @@ def render_tensor_parallelism_embed_semantic_html():
     <p>Model Megatron column and row linear weight partitioning, asynchronous ring all-reduce communication overlapping, and NVLink 4 900 GB/s bus saturation to achieve sub-5ms intra-node collective reduction latency.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5889,7 +5928,7 @@ def render_sequence_parallelism_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#14b8a6;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#14b8a6;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5908,7 +5947,7 @@ def render_sequence_parallelism_embed_semantic_html():
     <p>Model Ring Self-Attention, chunked QKV sequence sharding, non-blocking peer-to-peer KV-shift overlapping, and 1M+ context token inference on sovereign multi-GPU clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#14b8a6;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#14b8a6;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5936,7 +5975,7 @@ def render_expert_parallelism_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#6366f1;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#6366f1;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5955,7 +5994,7 @@ def render_expert_parallelism_embed_semantic_html():
     <p>Model top-k dynamic token routing, cross-GPU all-to-all collective communication overlapping, sparse expert GEMM compute, and sub-8ms forward step latency on sovereign multi-GPU clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#6366f1;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#6366f1;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -5983,7 +6022,7 @@ def render_context_parallelism_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#06b6d4;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#06b6d4;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6002,7 +6041,7 @@ def render_context_parallelism_embed_semantic_html():
     <p>Model distributed attention head sharding, peer-to-peer Ring KV communication overlapping, causal block-triangular masking, and 2M+ token inference on sovereign multi-GPU clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#06b6d4;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6030,7 +6069,7 @@ def render_three_d_parallelism_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6049,7 +6088,7 @@ def render_three_d_parallelism_embed_semantic_html():
     <p>Model multi-dimensional distributed GPU clusters: calibrate Tensor Parallelism, Pipeline Parallelism, and ZeRO-3 memory partitioning to execute 100B+ autonomous agent swarms with zero-bubble schedules.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6077,7 +6116,7 @@ def render_fp8_microscaling_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6096,7 +6135,7 @@ def render_fp8_microscaling_embed_semantic_html():
     <p>Model dynamic 32-element block exponent shifting, OCP MXFP8/MXFP4 quantization, and WGMMA Tensor Core speedups. Eliminate low-precision outlier degradation while bounding perplexity loss below 0.08%.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6124,7 +6163,7 @@ def render_async_checkpointing_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6143,7 +6182,7 @@ def render_async_checkpointing_embed_semantic_html():
     <p>Model non-blocking host-to-device memory offloading, PCIe Gen5 DMA streaming, causal state tree serialization, and sub-120ms Slurm failovers across distributed sovereign GPU clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6171,7 +6210,7 @@ def render_disaggregated_prefill_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6190,7 +6229,7 @@ def render_disaggregated_prefill_embed_semantic_html():
     <p>Model compute-bound pre-fill decoupling from memory-bound decode nodes, RDMA RoCE v2 chunked KV transfer, sub-4ms TTFT, and heterogeneous GPU pod cost optimization.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6218,7 +6257,7 @@ def render_speculative_tree_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6237,7 +6276,7 @@ def render_speculative_tree_embed_semantic_html():
     <p>Model dynamic multi-candidate speculative draft trees, Medusa &amp; Eagle-2 verification heads, custom Triton tree-attention masks, GPU warp divergence elimination, and sub-8ms token generation on sovereign AI clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6265,7 +6304,7 @@ def render_kv_cache_eviction_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6284,7 +6323,7 @@ def render_kv_cache_eviction_embed_semantic_html():
     <p>Simulate dynamic heavy-hitter token retention (H2O), attention sink preservation (StreamingLLM), 4x memory compression on 2M context windows, and sub-1% perplexity degradation across enterprise GPU clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6312,7 +6351,7 @@ def render_hierarchical_storage_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#6366f1;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#6366f1;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6331,7 +6370,7 @@ def render_hierarchical_storage_embed_semantic_html():
     <p>Simulate multi-tiered KV-cache paging hierarchies across GPU HBM3e, CXL 3.0 shared DRAM pools, and high-throughput PCIe Gen5 NVMe arrays. Model asynchronous DMA prefetching, sub-10ms page faults, and multi-stream concurrency.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#6366f1;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#6366f1;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6359,7 +6398,7 @@ def render_mla_latent_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#14b8a6;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#14b8a6;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6378,7 +6417,7 @@ def render_mla_latent_embed_semantic_html():
     <p>Simulate Multi-Head Latent Attention (MLA) low-rank KV-cache compression, decoupled RoPE vector isolation, and 90% VRAM reduction across DeepSeek-V3 and DeepSeek-R1 clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#14b8a6;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#14b8a6;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6406,7 +6445,7 @@ def render_mtp_speculative_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6425,7 +6464,7 @@ def render_mtp_speculative_embed_semantic_html():
     <p>Simulate Multi-Token Prediction (MTP) acceptance ratios, speculative tree verification, sequential draft modules, and 2.8x decoding speedup across DeepSeek-V3 and DeepSeek-R1 clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6453,7 +6492,7 @@ def render_dualpipe_pipeline_tool_semantic_html():
     </section>
   </main>
   <footer style="margin-top:2rem;padding-top:1rem;border-top:1px solid #1e293b;font-size:0.85rem;color:#64748b;text-align:right;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#0284c7;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#0284c7;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6472,7 +6511,7 @@ def render_dualpipe_pipeline_embed_semantic_html():
     <p>Simulate DualPipe bidirectional pipeline parallelism, zero-bubble micro-batch scheduling, All-to-All communication overlap, and MFU maximization on DeepSeek-V3 clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#0284c7;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#0284c7;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6490,9 +6529,16 @@ def render_deepseek_serving_fabric_tool_semantic_html():
   </header>
   <main id="main-content" style="font-size:0.95rem;color:#cbd5e1;line-height:1.7;">
     <p>The Grand Unified DeepSeek-V3 Serving Fabric co-designs low-rank KV joint compression, sequential speculative drafting daemons, and bidirectional forward-backward computation-communication overlap to deliver 3.2x inference speedups and sub-12ms TTFT.</p>
+    <section style="margin-top:1.5rem;background:#0f172a;border:1px solid #1e293b;border-radius:0.75rem;padding:1.5rem;">
+      <h2 style="font-size:1.25rem;font-weight:700;color:#ffffff;margin:0 0 0.75rem 0;">Architectural Pillars: MLA, MTP &amp; DualPipe Zero-Bubble Scheduling</h2>
+      <p style="margin:0 0 0.75rem 0;">Multi-Head Latent Attention (MLA) compresses key-value caches into a low-rank latent vector, cutting HBM3 memory bandwidth pressure by over 85% compared to standard Grouped-Query Attention (GQA). Combined with Multi-Token Prediction (MTP) speculative heads, enterprise multi-agent batches sustain high token acceptance rates without sacrificing output determinism.</p>
+      <p style="margin:0 0 0.75rem 0;">DualPipe bidirectional pipeline parallelism overlaps All-to-All Mixture-of-Experts (MoE) dispatch communication with Tensor Core GEMM compute, eliminating pipeline bubbles across 671B-parameter sovereign deployments on multi-node NVIDIA H100/H200 InfiniBand fabrics.</p>
+      <p style="margin:0 0 0.75rem 0;">By replacing traditional cross-entropy routing penalty terms with dynamic bias-driven load balancing, auxiliary-loss-free MoE routing preserves expert specialization across multi-domain enterprise tasks (SQL generation, SAP RFC validation, and legal clause extraction) while saturating NVLink and RDMA interconnects at over 82% Model FLOPs Utilization (MFU).</p>
+      <p style="margin:0;">Explore deeper telemetry in <a href="/docs/vllm-runtime/" style="color:#10b981;">vLLM Runtime Docs</a>, <a href="/docs/benchmarks/" style="color:#10b981;">Hardware Benchmarks</a>, and <a href="/signals/deepseek-v3-grand-unified-serving-fabric/" style="color:#10b981;">DeepSeek-V3 Unified Fabric Signal</a>.</p>
+    </section>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:2rem;text-align:right;font-size:0.8rem;color:#64748b;">
-    Calculated via <a href="https://elesium.online/solutions" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Calculated via <a href="https://elesium.online/solutions/" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6511,7 +6557,7 @@ def render_deepseek_serving_fabric_embed_semantic_html():
     <p>Simulate Multi-Head Latent Attention (MLA), Multi-Token Prediction (MTP), DualPipe zero-bubble overlap, and auxiliary-loss-free routing on megawatt clusters.</p>
   </main>
   <footer style="border-top:1px solid #1e293b;padding-top:1rem;margin-top:1.5rem;text-align:right;font-size:0.75rem;color:#64748b;">
-    Simulated via <a href="https://elesium.online/solutions" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
+    Simulated via <a href="https://elesium.online/solutions/" target="_blank" style="color:#10b981;text-decoration:underline;">Elesium Enterprise AI Solutions</a>
   </footer>
 </div>
 """
@@ -6569,6 +6615,15 @@ def render_author_profile_semantic_html():
         <li><a href="/signals/ai-driven-document-processing-india/" style="color:#2563eb;font-weight:600;text-decoration:none;">• Enterprise AI-Driven Document Processing in India: Multimodal OCR &amp; GST Rule 36(4) &rarr;</a></li>
         <li><a href="/signals/sub-200ms-ledger-reconciliation-agents-for-fintechs/" style="color:#2563eb;font-weight:600;text-decoration:none;">• Sub-200ms Ledger Reconciliation: Python LangGraph State Machines for Core Banking &rarr;</a></li>
       </ul>
+    </section>
+    <section style="margin-bottom:2.5rem;padding:1.5rem;border:1px solid #e5e7eb;border-radius:0.75rem;background:#f9fafb;">
+      <h2 style="font-size:1.35rem;font-weight:700;color:#111827;margin:0 0 0.75rem 0;">Institutional Delivery &amp; Governance Record</h2>
+      <p style="font-size:0.95rem;color:#374151;line-height:1.65;margin:0 0 0.75rem 0;">
+        Elesium (Elesium Online) operates from our remote engineering base in Shivamogga, Karnataka (577205), serving regulated enterprises across Bengaluru, Mumbai, Delhi NCR, Hyderabad, Pune, Chennai, and global jurisdictions including the US, UK, and UAE. Every architecture engagement is backed by mutual NDA, 100% source code ownership, and zero external model retention.
+      </p>
+      <p style="font-size:0.95rem;color:#374151;line-height:1.65;margin:0;">
+        Direct architectural consultation is available via <a href="/audit/" style="color:#2563eb;font-weight:600;">Schedule Architecture Audit</a>, <a href="/solutions/" style="color:#2563eb;font-weight:600;">Enterprise Solutions Hub</a>, <a href="/docs/" style="color:#2563eb;font-weight:600;">Engineering Documentation</a>, and <a href="/compare/" style="color:#2563eb;font-weight:600;">Architecture Battlecards</a>.
+      </p>
     </section>
   </div>
 </div>
@@ -8659,34 +8714,34 @@ def render_waitlist_semantic_html(route: str, title: str, desc: str, canonical_u
 
       <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;">
         <div style="font-size:0.8rem;font-weight:700;color:#111827;margin-bottom:0.5rem;text-transform:uppercase;letter-spacing:0.05em;">Direct Architect WhatsApp Desk</div>
-        <p style="font-size:0.85rem;color:#6b7280;margin:0 0 0.75rem 0;">Immediate technical inquiries and emergency architecture scheduling via direct encrypted channel.</p>
+        <p style="font-size:0.85rem;color:#6b7280;margin:0 0 0.75rem 0;">Immediate technical inquiries and emergency architecture scheduling via direct encrypted channel. Includes 14-day pilot scoping, private VPC sizing, and contractual 90-day ROI baseline modeling.</p>
         <a href="https://wa.me/918317329312" style="display:inline-block;background:#059669;color:#ffffff;padding:0.6rem 1.2rem;border-radius:0.5rem;text-decoration:none;font-weight:600;font-size:0.85rem;">Chat on WhatsApp (+91 83173 29312) &rarr;</a>
       </div>
     </div>
 
     <div style="background:#ffffff;border:1px solid #e5e7eb;border-radius:1rem;padding:2rem;box-shadow:0 4px 6px -1px rgba(0,0,0,0.05);">
       <h2 style="font-size:1.35rem;font-weight:700;color:#111827;margin:0 0 0.5rem 0;">Executive Architecture Audit Intake</h2>
-      <p style="font-size:0.85rem;color:#6b7280;margin:0 0 1.5rem 0;">Governed under mutual Non-Disclosure Agreement (NDA). All telemetry isolated.</p>
+      <p style="font-size:0.85rem;color:#6b7280;margin:0 0 1.5rem 0;">Governed under mutual Non-Disclosure Agreement (NDA). All telemetry isolated inside client-controlled Indian or regional VPCs.</p>
 
-      <form action="#" method="POST" style="display:flex;flex-direction:column;gap:1.25rem;">
+      <form action="#" method="POST" aria-label="Enterprise AI Architecture Audit Intake Form" toolname="request_architecture_audit" tooldescription="Submit enterprise workflow domain and VPC hosting preference to schedule a confidential 90-minute architecture audit." style="display:flex;flex-direction:column;gap:1.25rem;">
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Full Name &amp; Executive Title *</label>
-          <input type="text" name="name" placeholder="e.g. Vikram Seth, VP Engineering" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
+          <label for="audit-name" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Full Name &amp; Executive Title *</label>
+          <input id="audit-name" type="text" name="name" aria-label="Full Name and Executive Title" placeholder="e.g. Vikram Seth, VP Engineering" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
         </div>
 
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Corporate Work Email *</label>
-          <input type="email" name="email" placeholder="v.seth@company.com" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
+          <label for="audit-email" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Corporate Work Email *</label>
+          <input id="audit-email" type="email" name="email" aria-label="Corporate Work Email" placeholder="v.seth@company.com" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
         </div>
 
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Company / Enterprise Entity *</label>
-          <input type="text" name="company" placeholder="e.g. Acme Logistics India Ltd." style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
+          <label for="audit-company" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Company / Enterprise Entity *</label>
+          <input id="audit-company" type="text" name="company" aria-label="Company or Enterprise Entity" placeholder="e.g. Acme Logistics India Ltd." style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;" required />
         </div>
 
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Target Workflow Domain *</label>
-          <select name="workflow" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;">
+          <label for="audit-workflow" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Target Workflow Domain *</label>
+          <select id="audit-workflow" name="workflow" aria-label="Target Workflow Domain" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;">
             <option>Logistics ERP &amp; Autonomous Fleet Dispatch</option>
             <option>BFSI Loan Underwriting &amp; CAM Generation</option>
             <option>Sub-200ms Ledger Reconciliation &amp; Surveillance</option>
@@ -8698,8 +8753,8 @@ def render_waitlist_semantic_html(route: str, title: str, desc: str, canonical_u
         </div>
 
         <div>
-          <label style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Hosting &amp; Deployment Preference</label>
-          <select name="hosting" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;">
+          <label for="audit-hosting" style="display:block;font-size:0.8rem;font-weight:600;color:#374151;margin-bottom:0.35rem;text-transform:uppercase;">Hosting &amp; Deployment Preference</label>
+          <select id="audit-hosting" name="hosting" aria-label="Hosting and Deployment Preference" style="width:100%;box-sizing:border-box;padding:0.75rem;border:1px solid #d1d5db;border-radius:0.5rem;font-size:0.95rem;">
             <option>Private VPC (AWS / Azure / GCP Dedicated Enclave)</option>
             <option>Air-Gapped On-Premise GPU Cluster (CtrlS / Yotta)</option>
             <option>Elesium Sovereign Cloud (DPDP 2023 Compliant Datacenters)</option>
@@ -9328,6 +9383,23 @@ def consolidate_and_canonicalize_json_ld(html_str: str, canonical_url: str) -> s
     new_script = f'<script type="application/ld+json">\n{json.dumps(monolithic_schema, indent=2, ensure_ascii=False)}\n</script>\n'
     return html_no_scripts.replace("</head>", f"{new_script}</head>")
 
+def compact_seo_title(raw_title: str, max_len: int = 60, suffix: str = " | Elesium") -> str:
+    """Keep <title> concise (<= 60 chars) to avoid SERP truncation while preserving full <h1>."""
+    clean = re.sub(r"\s+", " ", (raw_title or "").strip())
+    if clean.endswith(suffix):
+        clean = clean[: -len(suffix)].strip()
+    budget = max_len - len(suffix)
+    if len(clean) <= budget:
+        return f"{clean}{suffix}"
+    # Prefer cutting at colon or pipe before hard word truncation
+    for sep in (": ", " | ", " — ", " - "):
+        if sep in clean:
+            head = clean.split(sep, 1)[0].strip()
+            if 18 <= len(head) <= budget:
+                return f"{head}{suffix}"
+    cut = clean[:budget].rsplit(" ", 1)[0].rstrip(" ,:-–—|")
+    return f"{cut}{suffix}" if cut else f"{clean[:budget]}{suffix}"
+
 def ensure_main_landmark(html_str: str) -> str:
     if '<main id="main-content"' in html_str:
         return html_str
@@ -9520,7 +9592,6 @@ def generate_ssg():
         html_out = html_out.replace("</head>", "\n" + "\n".join(injections) + "\n</head>")
 
         out_file.write_text(finalize_html_output(html_out, canonical_url), encoding="utf-8")
-        direct_file.write_text(finalize_html_output(html_out, canonical_url), encoding="utf-8")
         print(f"Generated SSG for: /signals/{slug}")
 
     print("✅ SSG complete for signals.")
@@ -9764,6 +9835,7 @@ def generate_ssg():
       <a href="/resources/india-enterprise-ai-benchmark-2026/" style="color:#374151;text-decoration:none;">2026 India AI Benchmark</a>
       <a href="/resources/ai-automation-voices/" style="color:#374151;text-decoration:none;">AI Architecture Voices</a>
       <a href="/authors/chaman-shah/" style="color:#374151;text-decoration:none;">Principal Architect</a>
+      <a href="/about/" style="color:#374151;text-decoration:none;">About Elesium</a>
       <a href="/audit/" style="color:#374151;text-decoration:none;">Architecture Audit</a>
       <a href="/support/" style="color:#374151;text-decoration:none;">Support</a>
       <a href="/solutions/sector/bfsi/" style="color:#374151;text-decoration:none;">BFSI AI</a>
@@ -10587,8 +10659,8 @@ def generate_ssg():
     print(f"Loaded {len(glossary_terms)} glossary terms for SSG pre-rendering.")
 
     glossary_canonical = "https://elesium.online/glossary/"
-    glossary_title = "AI Architecture Glossary | Elesium"
-    glossary_desc = "Authoritative engineering glossary defining deterministic multi-agent systems, sovereign cloud enclaves, and enterprise low-latency inference fabrics."
+    glossary_title = "Enterprise AI & Multi-Agent Systems Glossary | Elesium"
+    glossary_desc = "Complete engineering glossary for Enterprise AI, LangGraph state machines, vLLM PagedAttention, RAG, and DPDP Act 2023 compliance."
 
     glossary_out_dir = DIST_DIR / "glossary"
     glossary_out_dir.mkdir(parents=True, exist_ok=True)
@@ -10658,7 +10730,7 @@ def generate_ssg():
                         "@type": "ListItem",
                         "position": 2,
                         "name": "Glossary",
-                        "item": "https://elesium.online/glossary"
+                        "item": "https://elesium.online/glossary/"
                     }
                 ]
             },
@@ -10677,7 +10749,6 @@ def generate_ssg():
     }
     glossary_html = glossary_html.replace("</head>", f'\n<script type="application/ld+json">{json.dumps(glossary_schema, ensure_ascii=False)}</script>\n</head>')
     glossary_out_file.write_text(finalize_html_output(glossary_html, glossary_canonical), encoding="utf-8")
-    glossary_direct_file.write_text(finalize_html_output(glossary_html, glossary_canonical), encoding="utf-8")
     print(f"Generated SSG for: /glossary ({len(glossary_terms)} terms, DefinedTermSet schema)")
 
     # Generate SSG for Architecture Comparisons (/compare and /compare/:slug)
@@ -10831,15 +10902,16 @@ def generate_ssg():
         b_direct_file = DIST_DIR / "compare" / f"{b_slug}.html"
 
         b_html = base_html
-        b_html = re.sub(r"<title>.*?</title>", f"<title>{b_title} | Elesium</title>", b_html)
+        b_seo_title = compact_seo_title(b_title)
+        b_html = re.sub(r"<title>.*?</title>", f"<title>{b_seo_title}</title>", b_html)
         b_html = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', f'<meta name="description" content="{html.escape(b_desc)}" />', b_html)
         b_html = replace_canonical(b_html, b_canonical)
         b_html = update_social_urls(b_html, b_canonical)
         b_html = inject_modulepreload(b_html, ["CompareDetail-*.js"])
-        b_html = re.sub(r'<meta property="og:title" content="[^"]*"\s*/?>', f'<meta property="og:title" content="{b_title} | Elesium" />', b_html)
+        b_html = re.sub(r'<meta property="og:title" content="[^"]*"\s*/?>', f'<meta property="og:title" content="{b_seo_title}" />', b_html)
         b_html = re.sub(r'<meta property="og:description" content="[^"]*"\s*/?>', f'<meta property="og:description" content="{html.escape(b_desc)}" />', b_html)
         b_html = re.sub(r'<meta property="og:url" content="[^"]*"\s*/?>', f'<meta property="og:url" content="{b_canonical}" />', b_html)
-        b_html = re.sub(r'<meta name="twitter:title" content="[^"]*"\s*/?>', f'<meta name="twitter:title" content="{b_title} | Elesium" />', b_html)
+        b_html = re.sub(r'<meta name="twitter:title" content="[^"]*"\s*/?>', f'<meta name="twitter:title" content="{b_seo_title}" />', b_html)
         b_html = re.sub(r'<meta name="twitter:description" content="[^"]*"\s*/?>', f'<meta name="twitter:description" content="{html.escape(b_desc)}" />', b_html)
 
         b_semantic = render_compare_detail_semantic_html(b)
@@ -10902,7 +10974,6 @@ def generate_ssg():
         b_html = b_html.replace("</head>", f'\n<script type="application/ld+json">{json.dumps(b_schema, ensure_ascii=False)}</script>\n</head>')
 
         b_out_file.write_text(finalize_html_output(b_html, b_canonical), encoding="utf-8")
-        b_direct_file.write_text(finalize_html_output(b_html, b_canonical), encoding="utf-8")
         print(f"Generated SSG for: /compare/{b_slug}")
     print("✅ SSG complete for architecture battlecards.")
 
@@ -11128,11 +11199,15 @@ def generate_ssg():
     print("Starting SSG Generation for static pages...")
     static_pages = {
         "ai": {
-            "title": "Enterprise AI & Multi-Agent Systems Engineering • Bengaluru",
+            "title": "AI & Automation Systems Bengaluru",
             "desc": "Deterministic LangGraph multi-agent architectures, private VPC vLLM clusters, and DPDP Act 2023 compliant enterprise AI engineered in Bengaluru."
         },
+        "about": {
+            "title": "About Elesium | Enterprise AI Engineering",
+            "desc": "About Elesium Online: Shivamogga-based sovereign enterprise AI firm serving Bengaluru and India with LangGraph multi-agent systems and private VPC vLLM."
+        },
         "connector": {
-            "title": "Elesium Connector Model | Direct B2B Pipeline & Partner Matching",
+            "title": "Elesium Connector Model | Direct B2B Pipeline",
             "desc": "Find the right partners faster with context, qualification, and trust. Elesium Connector Model connects verified enterprise buyers and suppliers directly."
         },
         "portfolio": {
@@ -11168,8 +11243,8 @@ def generate_ssg():
             "desc": "Architectural roundtable featuring 10 global AI founders at Anthropic, OpenAI, DeepMind, LangChain, Databricks & Stanford on stateful graph workflows, AST sandboxing, and sovereign private VPCs."
         },
         "ai-automation-agency-india": {
-            "title": "Enterprise AI & Automation Engineering in India",
-            "desc": "Enterprise AI automation engineering in India. Custom LangGraph multi-agent workflows, sub-200ms ERP synchronization, and guaranteed enterprise 90-day ROI."
+            "title": "AI Automation Agency & Company in India",
+            "desc": "Leading AI automation agency and enterprise AI company in India. Custom LangGraph multi-agent systems, private VPC LLMs, DPDP compliance, and 90-day 3x-5x ROI."
         },
         "enterprise-ai-bangalore": {
             "title": "Best AI & Automation Company & Agency in Bangalore, Karnataka",
@@ -11240,8 +11315,8 @@ def generate_ssg():
             "desc": "Embeddable interactive multi-agent latency, token generation speed, and private VPC infrastructure cost calculator."
         },
         "tools/agentic-architecture-grader": {
-            "title": "Enterprise Agentic Architecture Fragility & Readiness Grader",
-            "desc": "Interactive architectural diagnostic assessment evaluating enterprise AI agent deployments across workflow concurrency, orchestration topologies, inference boundaries, state persistence, and DPDP Act 2023 compliance."
+            "title": "Enterprise Agentic Architecture Fragility Grader",
+            "desc": "Evaluate enterprise AI agents across concurrency, orchestration topology, inference boundaries, state persistence, and DPDP Act 2023 compliance."
         },
         "embed/architecture-grader": {
             "title": "Enterprise Agentic Architecture Fragility Grader (Embed Widget)",
@@ -11879,7 +11954,7 @@ def generate_ssg():
         if route.startswith("embed/"):
             html_out = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', html_out)
 
-        full_title = title if "| Elesium" in title else f"{title} | Elesium"
+        full_title = compact_seo_title(title)
         html_out = re.sub(r"<title>.*?</title>", f"<title>{full_title}</title>", html_out)
         html_out = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', f'<meta name="description" content="{desc}" />', html_out)
         html_out = replace_canonical(html_out, canonical_url)
@@ -12067,6 +12142,16 @@ def generate_ssg():
           </div>
         </div>
       </div>
+    </section>
+
+    <section style="margin-bottom:4rem;padding:2rem;border:1px solid rgba(255,255,255,0.12);border-radius:1.25rem;background:#0a0a0a;">
+      <h2 style="font-size:1.5rem;font-weight:600;color:#ffffff;margin:0 0 0.75rem 0;">Why High-Ticket B2B Deals Require Active Context Qualification</h2>
+      <p style="font-size:0.95rem;line-height:1.7;color:#d1d5db;margin:0 0 0.75rem 0;">
+        Traditional B2B directories and outbound blast agencies optimize for raw lead volume rather than verified purchasing authority, statutory compliance readiness, and technical fit. Elesium Connector Model combines multi-signal market telemetry with principal-level qualification across Defense &amp; Aerospace, Private Equity, Industrial Manufacturing, Enterprise ERP, and Applied AI.
+      </p>
+      <p style="font-size:0.95rem;line-height:1.7;color:#9ca3af;margin:0;">
+        Every introduction includes pre-validated commercial scope, budget alignment, delivery capacity verification, and mutual confidentiality. Explore our engineering capabilities at <a href="/ai/" style="color:#ffffff;text-decoration:underline;">AI &amp; Automation Elesium</a>, <a href="/markets/" style="color:#ffffff;text-decoration:underline;">Master Markets</a>, and <a href="/solutions/" style="color:#ffffff;text-decoration:underline;">Enterprise Solutions Hub</a>.
+      </p>
     </section>
 
   </main>
@@ -19068,8 +19153,16 @@ def generate_ssg():
             }
             html_out = html_out.replace("</head>", f'\n<script type="application/ld+json">{json.dumps(serving_fabric_embed_schema, ensure_ascii=False)}</script>\n</head>')
 
-        elif route in ["authors/chaman-shah", "team/chaman-shah", "team"]:
+        elif route in ["authors/chaman-shah", "team/chaman-shah", "team", "about"]:
             author_content = render_author_profile_semantic_html()
+            if route == "about":
+                author_content = author_content.replace(
+                    "Chaman Shah — Principal AI Systems Architect &amp; Founder",
+                    "About Elesium | Sovereign Enterprise AI Engineering",
+                ).replace(
+                    "Principal Systems Architect &amp; Founder",
+                    "About Elesium Online &bull; Shivamogga &amp; Bengaluru, India",
+                )
             root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{author_content}</div>', html_out)
@@ -19331,8 +19424,11 @@ def generate_ssg():
   </section>
   <section style="margin-bottom:2rem;">
     <h2 style="font-size:1.4rem;font-weight:700;color:#111827;margin-bottom:0.75rem;">Statutory Compliance &amp; Dedicated Hardware Blueprints</h2>
-    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;">
+    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0 0 0.75rem 0;">
       Explore compliant architectures for <a href="/solutions/compliance/dpdp-act-2023/" style="color:#2563eb;">DPDP Act 2023</a>, <a href="/solutions/compliance/rbi-cyber-security/" style="color:#2563eb;">RBI Cyber Security Framework</a>, <a href="/solutions/compliance/hipaa/" style="color:#2563eb;">HIPAA</a>, and <a href="/solutions/compliance/fips-140-2/" style="color:#2563eb;">FIPS 140-2</a> across <a href="/solutions/hardware/nvidia-h100/" style="color:#2563eb;">NVIDIA H100</a>, <a href="/solutions/hardware/nvidia-a100/" style="color:#2563eb;">NVIDIA A100</a>, and <a href="/solutions/hardware/edge-compute/" style="color:#2563eb;">Edge Compute</a> deployments.
+    </p>
+    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0;">
+      All market deployments adhere to zero-egress private VPC execution inside Yotta Shakti, CtrlS Tier-IV, AWS Mumbai, or Azure India enclaves, delivering sub-200ms time-to-first-token (TTFT) with deterministic LangGraph state persistence and contractual 90-day ROI measurement.
     </p>
   </section>
 </div>
@@ -19454,8 +19550,11 @@ def generate_ssg():
   </section>
   <section style="margin-bottom:2rem;">
     <h2 style="font-size:1.4rem;font-weight:700;color:#111827;margin-bottom:0.75rem;">Engineering Documentation &amp; Interactive Tools</h2>
-    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;">
+    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0 0 0.75rem 0;">
       Read our <a href="/docs/" style="color:#2563eb;">Engineering Docs</a>, <a href="/docs/quickstart/" style="color:#2563eb;">Quickstart Guide</a>, <a href="/docs/vllm-runtime/" style="color:#2563eb;">vLLM Runtime Spec</a>, <a href="/docs/benchmarks/" style="color:#2563eb;">Hardware Benchmarks</a>, <a href="/docs/compliance-hsm/" style="color:#2563eb;">Compliance &amp; HSM</a>, and <a href="/docs/api-reference/" style="color:#2563eb;">API Reference</a>, or test architectures in our <a href="/tools/" style="color:#2563eb;">Interactive Simulators</a> and <a href="/guides/" style="color:#2563eb;">Enterprise Guides</a>.
+    </p>
+    <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0;">
+      Each technical playbook provides verifiable hardware telemetry, memory bandwidth formulas, DPDP Act Section 8(5) audit matrices, and deterministic LangGraph topology references engineered for production enterprise teams across India, North America, the UK, and UAE. Every architecture benchmark is validated against real production latency (P50/P99), VRAM utilization, and zero-retention security guardrails prior to deployment inside Yotta Shakti, CtrlS Tier-IV, AWS Mumbai, or Azure India VPCs, backed by our contractual 90-day 3x-5x ROI guarantee.
     </p>
   </section>
 </div>
@@ -19631,9 +19730,10 @@ def generate_ssg():
                 }
                 html_out = html_out.replace("</head>", f'\n<script type="application/ld+json">{json.dumps(tool_speakable, ensure_ascii=False)}</script>\n</head>')
 
-        direct_file.parent.mkdir(parents=True, exist_ok=True)
         out_file.write_text(finalize_html_output(html_out, canonical_url), encoding="utf-8")
-        direct_file.write_text(finalize_html_output(html_out, canonical_url), encoding="utf-8")
+        if route in ("onboarding", "ai-automation-agency-india"):
+            direct_file.parent.mkdir(parents=True, exist_ok=True)
+            direct_file.write_text(finalize_html_output(html_out, canonical_url), encoding="utf-8")
         print(f"Generated SSG for: /{route}")
 
     # Generate SSG pages for all My Diary / Portfolio essays & mind dumps
@@ -19728,7 +19828,6 @@ def generate_ssg():
         d_direct = DIST_DIR / "portfolio" / f"{d_slug}.html"
         final_d = finalize_html_output(d_html, d_canonical)
         d_out.write_text(final_d, encoding="utf-8")
-        d_direct.write_text(final_d, encoding="utf-8")
     print(f"Generated SSG for {len(diary_entries)} /portfolio/<slug>/ entries.")
 
     # Generate static redirect pages for all 78+ alias routes from App.tsx

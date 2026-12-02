@@ -6,11 +6,11 @@
     "aggregate_em_dashes": 6,
     "file_audits": {
       "frontend/public/commercial-directory.html": {
-        "word_count": 26635,
+        "word_count": 26751,
         "total_slop_count": 4,
         "em_dash_count": 0,
         "slop_density_per_1k": 0.15,
-        "cleanliness_score": 99.2,
+        "cleanliness_score": 99.3,
         "flagged_phrases": [
           {
             "phrase": "navigation",

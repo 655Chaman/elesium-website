@@ -12,6 +12,7 @@ export default function DownloadFooter() {
         { name: 'Solutions Hub', path: '/solutions/' },
         { name: 'Engineering Tools', path: '/tools/' },
         { name: 'Principal Architect', path: '/authors/chaman-shah/' },
+        { name: 'About Elesium', path: '/about/' },
         { name: 'Commercial Directory', path: '/commercial-directory.html' },
         { name: 'Technical Research', path: '/signals/' },
         { name: 'Architecture Comparisons', path: '/compare/' },

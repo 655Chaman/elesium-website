@@ -25,6 +25,7 @@
   <link rel="alternate" type="text/markdown" title="LLM Machine Readable Manifest" href="https://elesium.online/llms.txt" />
   <link rel="alternate" type="text/markdown" title="Expanded Knowledge Graph" href="https://elesium.online/llms-full.txt" />
   <link rel="alternate" type="application/rss+xml" title="Elesium Enterprise AI Feed" href="https://elesium.online/feed.xml" />
+  <link rel="author" href="https://elesium.online/authors/chaman-shah/" />
 
   <!-- Favicon & Touch Icons -->
   <link rel="icon" href="/favicon.ico?v=2" sizes="any" />
@@ -530,6 +531,24 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
+
+  <!-- WebMCP Declarative Tool Registration for Chrome AI Agents -->
+  <script>
+    if (typeof navigator !== 'undefined' && navigator.modelContext && typeof navigator.modelContext.registerTool === 'function') {
+      navigator.modelContext.registerTool({
+        name: 'estimate_enterprise_ai_roi',
+        description: 'Open Elesium Enterprise AI ROI Calculator to model labor savings, payback breakeven, and 3-year net ROI.',
+        inputSchema: { type: 'object', properties: { monthlyWorkflowHours: { type: 'number' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/enterprise-ai-roi-calculator/' }; }
+      });
+      navigator.modelContext.registerTool({
+        name: 'audit_dpdp_compliance_exposure',
+        description: 'Open DPDP Act 2023 Enterprise Statutory Audit Simulator to assess Section 8(5) compliance and penalty exposure.',
+        inputSchema: { type: 'object', properties: { storesIndianPersonalData: { type: 'boolean' } } },
+        execute: function() { return { url: 'https://elesium.online/tools/dpdp-act-2023-audit-simulator/' }; }
+      });
+    }
+  </script>
 </head>
 
 <body>

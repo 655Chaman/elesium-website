@@ -277,6 +277,8 @@ function App() {
                             <Route path="/audit" element={<Waitlist />} />
                             <Route path="/book-audit" element={<Navigate to="/audit/" replace />} />
                             <Route path="/authors/chaman-shah" element={<AuthorProfile />} />
+                            <Route path="/about" element={<AuthorProfile />} />
+                            <Route path="/about/" element={<AuthorProfile />} />
                             <Route path="/team/chaman-shah" element={<Navigate to="/authors/chaman-shah/" replace />} />
                             <Route path="/team" element={<AuthorProfile />} />
                             <Route path="/author" element={<Navigate to="/authors/chaman-shah/" replace />} />

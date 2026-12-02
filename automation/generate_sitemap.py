@@ -112,6 +112,7 @@ def generate_sitemap():
         {"path": "/uk/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/InternationalRegionHub.tsx"},
         {"path": "/ae/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/InternationalRegionHub.tsx"},
         {"path": "/authors/chaman-shah/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/AuthorProfile.tsx"},
+        {"path": "/about/", "priority": "0.85", "changefreq": "monthly", "file": "frontend/src/components/pages/AuthorProfile.tsx"},
         {"path": "/team/", "priority": "0.8", "changefreq": "weekly", "file": "frontend/src/components/pages/AuthorProfile.tsx"},
         {"path": "/portfolio/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/Portfolio.tsx"},
         {"path": "/waitlist/", "priority": "0.8", "changefreq": "weekly", "file": "frontend/src/components/pages/Waitlist.tsx"},
