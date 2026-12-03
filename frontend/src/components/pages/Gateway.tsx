@@ -26,6 +26,7 @@ export default function Gateway() {
     const [medallionHovered, setMedallionHovered] = useState(false)
     const [isZoomingToPortfolio, setIsZoomingToPortfolio] = useState(false)
     const [isMobileOrTouch, setIsMobileOrTouch] = useState(false)
+    const [showMetallic, setShowMetallic] = useState(false)
     const mainRef = useRef<HTMLElement>(null)
     const navigatedRef = useRef(false)
 
@@ -39,7 +40,9 @@ export default function Gateway() {
         update()
         mobileMq.addEventListener?.('change', update)
         coarseMq.addEventListener?.('change', update)
+        const timer = window.setTimeout(() => setShowMetallic(true), 120)
         return () => {
+            window.clearTimeout(timer)
             mobileMq.removeEventListener?.('change', update)
             coarseMq.removeEventListener?.('change', update)
         }
@@ -266,10 +269,13 @@ export default function Gateway() {
                         className="pointer-events-none absolute inset-1.5 rounded-full border border-white/[0.07] transition-colors duration-300 group-hover:border-white/20"
                     />
                     <div aria-hidden="true" className="pointer-events-none h-12 w-12 sm:h-14 sm:w-14">
-                        {prefersReducedMotion ? (
+                        {prefersReducedMotion || !showMetallic ? (
                             <img
                                 src={emblem}
                                 alt="Elesium"
+                                width={56}
+                                height={56}
+                                fetchPriority="high"
                                 className="h-full w-full object-contain"
                             />
                         ) : (

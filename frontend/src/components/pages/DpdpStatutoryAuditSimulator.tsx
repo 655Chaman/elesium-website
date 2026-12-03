@@ -343,6 +343,8 @@ export default function DpdpStatutoryAuditSimulator() {
                           >
                             <input
                               type="checkbox"
+                              name={`dpdp-pipeline-${p.id}`}
+                              aria-label={p.name}
                               checked={isSelected}
                               onChange={() => {}}
                               className="accent-white mt-0.5 rounded cursor-pointer"
@@ -385,6 +387,8 @@ export default function DpdpStatutoryAuditSimulator() {
                             <span className="text-[11px] font-medium">{item.label}</span>
                             <input
                               type="checkbox"
+                              name={`dpdp-safeguard-${item.key}`}
+                              aria-label={item.label}
                               checked={isChecked}
                               onChange={() => {}}
                               className="accent-white rounded cursor-pointer"

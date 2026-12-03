@@ -1054,7 +1054,7 @@ export default function AIAutomationIndia() {
                             {/* Parameter 3: Weekly Manual Hours */}
                             <div>
                                 <div className="flex justify-between items-center mb-3">
-                                    <label className="text-sm font-mono text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
+                                    <label htmlFor="intake-weekly-hours" className="text-sm font-mono text-neutral-700 dark:text-neutral-300 uppercase tracking-wider">
                                         3. Human Labor Dedicated to Manual Workflow
                                     </label>
                                     <span className="text-base font-bold text-black dark:text-white font-mono">
@@ -1062,6 +1062,9 @@ export default function AIAutomationIndia() {
                                     </span>
                                 </div>
                                 <input
+                                    id="intake-weekly-hours"
+                                    name="intakeHours"
+                                    aria-label="Human Labor Dedicated to Manual Workflow (Hours per Week)"
                                     type="range"
                                     min="20"
                                     max="300"

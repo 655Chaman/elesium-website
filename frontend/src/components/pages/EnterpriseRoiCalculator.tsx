@@ -358,12 +358,15 @@ export default function EnterpriseRoiCalculator() {
                             {/* Team Size Slider */}
                             <div className="bg-neutral-50/60 dark:bg-neutral-900/70 border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-4 space-y-2">
                                 <div className="flex justify-between items-center text-xs">
-                                    <span className="text-neutral-800 dark:text-neutral-200 font-medium">Team Footprint (Knowledge Workers)</span>
+                                    <label htmlFor="roi-team-size" className="text-neutral-800 dark:text-neutral-200 font-medium">Team Footprint (Knowledge Workers)</label>
                                     <span className="font-mono text-black dark:text-white font-bold text-sm bg-neutral-100 dark:bg-white/10 border border-neutral-300 dark:border-white/20 px-2.5 py-0.5 rounded-full">
                                         {teamSize} {teamSize === 1 ? 'employee' : 'employees'}
                                     </span>
                                 </div>
                                 <input
+                                    id="roi-team-size"
+                                    name="teamSize"
+                                    aria-label="Team Footprint (Knowledge Workers)"
                                     type="range"
                                     min="1"
                                     max="500"
@@ -383,12 +386,15 @@ export default function EnterpriseRoiCalculator() {
                             {/* Monthly Salary Slider */}
                             <div className="bg-neutral-50/60 dark:bg-neutral-900/70 border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-4 space-y-2">
                                 <div className="flex justify-between items-center text-xs">
-                                    <span className="text-neutral-800 dark:text-neutral-200 font-medium">Avg Monthly Fully Loaded Salary / FTE</span>
+                                    <label htmlFor="roi-monthly-salary" className="text-neutral-800 dark:text-neutral-200 font-medium">Avg Monthly Fully Loaded Salary / FTE</label>
                                     <span className="font-mono text-black dark:text-white font-bold text-sm bg-neutral-100 dark:bg-white/10 border border-neutral-300 dark:border-white/20 px-2.5 py-0.5 rounded-full">
                                         {formatCurrency(monthlySalary, currency)}
                                     </span>
                                 </div>
                                 <input
+                                    id="roi-monthly-salary"
+                                    name="monthlySalary"
+                                    aria-label="Avg Monthly Fully Loaded Salary per FTE"
                                     type="range"
                                     min={currency === 'INR' ? 25000 : 500}
                                     max={currency === 'INR' ? 500000 : 10000}
@@ -407,12 +413,15 @@ export default function EnterpriseRoiCalculator() {
                             {/* Error & Re-work Rate Slider */}
                             <div className="bg-neutral-50/60 dark:bg-neutral-900/70 border border-neutral-200/80 dark:border-neutral-800 rounded-2xl p-4 space-y-2">
                                 <div className="flex justify-between items-center text-xs">
-                                    <span className="text-neutral-800 dark:text-neutral-200 font-medium">Manual Operational Error Rate</span>
+                                    <label htmlFor="roi-error-rate" className="text-neutral-800 dark:text-neutral-200 font-medium">Manual Operational Error Rate</label>
                                     <span className="font-mono text-neutral-700 dark:text-neutral-300 font-bold text-sm bg-neutral-100 dark:bg-white/10 border border-neutral-300 dark:border-white/20 px-2.5 py-0.5 rounded-full">
                                         {errorRate}%
                                     </span>
                                 </div>
                                 <input
+                                    id="roi-error-rate"
+                                    name="errorRate"
+                                    aria-label="Manual Operational Error Rate"
                                     type="range"
                                     min="1"
                                     max="25"

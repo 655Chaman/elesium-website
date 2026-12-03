@@ -178,12 +178,19 @@ def optimize_html_content(content: str, is_root: bool = False) -> str:
         content
     )
 
-    # 5. Add fetchpriority="high" and loading="eager" to hero images/SVGs if present
+    # 5. Add fetchpriority="high" and loading="eager" to hero / author LCP images if present
     content = re.sub(
-        r'(<div\s+class=["\']hero-graphic["\'][^>]*>\s*<img\s+)(src=[^>]+)>',
+        r'(<div\s+class=["\']hero-graphic["\'][^>]*>\s*<img\s+)(?!.*fetchpriority)(src=[^>]+)>',
         r'\1fetchpriority="high" loading="eager" \2>',
         content
     )
+    if 'fetchpriority="high"' not in content and '/chaman-shah.png' in content:
+        content = re.sub(
+            r'(<img\b[^>]*src=["\']/chaman-shah\.png["\'])',
+            r'\1 fetchpriority="high" loading="eager"',
+            content,
+            count=1,
+        )
 
     return content
 
@@ -193,59 +200,13 @@ def run_cwv_optimization():
     print(" 🔱 ELESIUM CORE WEB VITALS (INP/LCP/CLS) & ASSET HARDENING ENGINE 🔱")
     print("=" * 80)
 
-    # List of high-priority flagship HTML entry points to optimize
+    # Optimize ALL non-redirect HTML templates in dist/ plus source public/index.html
     target_files = [
-        DIST_DIR / "index.html",
-        DIST_DIR / "us" / "index.html",
-        DIST_DIR / "uk" / "index.html",
-        DIST_DIR / "ae" / "index.html",
-        DIST_DIR / "us.html",
-        DIST_DIR / "uk.html",
-        DIST_DIR / "ae.html",
-        DIST_DIR / "commercial-directory.html",
-        DIST_DIR / "tools" / "index.html",
-        PUBLIC_DIR / "index.html"
+        p for p in sorted(DIST_DIR.rglob("*.html"))
+        if 'http-equiv="refresh"' not in p.read_text(encoding="utf-8", errors="ignore")[:1000].lower()
     ]
-
-    # Add 13 Category Pillar Hubs
-    silos_dir = DIST_DIR / "solutions" / "category"
-    if silos_dir.exists():
-        for hub_dir in silos_dir.iterdir():
-            if hub_dir.is_dir():
-                idx = hub_dir / "index.html"
-                if idx.exists():
-                    target_files.append(idx)
-
-    # Add Regional City Moats
-    for city in ["bangalore", "mumbai", "delhi-ncr", "pune", "hyderabad", "chennai", "ahmedabad", "kolkata"]:
-        city_file = DIST_DIR / f"enterprise-ai-{city}" / "index.html"
-        if city_file.exists():
-            target_files.append(city_file)
-
-    # Add Interactive Micro-SaaS Simulators
-    tools_dir = DIST_DIR / "tools"
-    if tools_dir.exists():
-        for tf in tools_dir.glob("*.html"):
-            target_files.append(tf)
-
-    # Optimize the 100 retained programmatic solutions from retained_solution_slugs.json
-    solutions_dir = DIST_DIR / "solutions"
-    retained_path = ROOT_DIR / "automation" / "retained_solution_slugs.json"
-    if solutions_dir.exists() and retained_path.exists():
-        try:
-            retained_items = json.loads(retained_path.read_text(encoding="utf-8"))
-            for item in retained_items:
-                slug = item.get("slug") if isinstance(item, dict) else str(item)
-                if not slug:
-                    continue
-                idx = solutions_dir / slug / "index.html"
-                if idx.exists():
-                    target_files.append(idx)
-                direct = solutions_dir / f"{slug}.html"
-                if direct.exists():
-                    target_files.append(direct)
-        except Exception as e:
-            print(f"[WARN] Failed to load retained_solution_slugs.json: {e}", file=sys.stderr)
+    if (PUBLIC_DIR / "index.html").exists():
+        target_files.append(PUBLIC_DIR / "index.html")
 
     optimized_count = 0
     for target in target_files:

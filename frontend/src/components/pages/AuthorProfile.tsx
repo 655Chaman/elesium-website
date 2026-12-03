@@ -146,6 +146,7 @@ export default function AuthorProfile() {
               alt="Chaman Shah"
               width="112"
               height="112"
+              fetchPriority="high"
               className="w-24 h-24 sm:w-28 sm:h-28 rounded-[24px] object-cover border border-neutral-200 dark:border-white/10 grayscale shrink-0"
             />
 
