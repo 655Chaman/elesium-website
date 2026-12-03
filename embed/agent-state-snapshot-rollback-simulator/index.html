@@ -452,19 +452,126 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-D94S4-ZN.js"></script>
+  <script type="module" crossorigin src="/assets/index-3VOQxu0I.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BfJ8k5fD.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-core-CHnJ87BS.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-helmet-Cl_QLgsG.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-motion-BrBuEcqC.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-lucide-Bm3wYOml.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-router-DwbpzVW6.js">
-  <link rel="stylesheet" crossorigin href="/assets/index-CtbNd5ty.css">
+  <link rel="preload" as="style" href="/assets/index-CtbNd5ty.css" onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href="/assets/index-CtbNd5ty.css"></noscript>
 
-  <link rel="modulepreload" crossorigin href="/assets/index-D94S4-ZN.js" />
+  <link rel="modulepreload" crossorigin href="/assets/index-3VOQxu0I.js" />
   <link rel="modulepreload" crossorigin href="/assets/EmbedAgentStateRollbackSimulator-DgX5nLR-.js" />
 
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "Agent State Machine Snapshot & Rollback Simulator Sandbox", "url": "https://elesium.online/tools/enterprise-agent-state-snapshot-rollback-simulator/", "applicationCategory": "DeveloperApplication", "operatingSystem": "All modern browsers (HTML5/JavaScript)", "description": "Embeddable interactive widget calculating async delta checkpoint overhead, microsecond rollback speedup, and elimination of failed rerun token waste.", "provider": {"@type": "LocalBusiness", "name": "Elesium - Enterprise AI Automation Agency", "url": "https://elesium.online"}}</script>
+<style id="critical-cwv-css">/* ==========================================================================
+     ELESIUM CRITICAL CSS - SUB-50ms FIRST CONTENTFUL PAINT & 0 CLS ENGINE
+     ========================================================================== */
+  :root {
+    --bg-primary: #0a0a0c;
+    --text-primary: #f8fafc;
+    --text-muted: #94a3b8;
+    --accent-emerald: #059669;
+    --accent-cyan: #0284c7;
+    --border-subtle: rgba(255, 255, 255, 0.08);
+  }
+  html.dark, html {
+    background-color: #0a0a0c !important;
+    color: #f8fafc;
+    color-scheme: dark;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    margin: 0;
+    padding: 0;
+  }
+  body {
+    margin: 0;
+    padding: 0;
+    background-color: #0a0a0c !important;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
+  }
+  #root {
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  /* Zero CLS Geometric Reservations for Banners and Nav */
+  .international-geo-banner, [data-geo-banner] {
+    min-height: 48px;
+    contain-intrinsic-size: 1px 48px;
+  }
+  .global-nav-container, header.site-header {
+    min-height: 64px;
+    contain-intrinsic-size: 1px 64px;
+  }
+  img, svg {
+    max-width: 100%;
+    height: auto;
+    font-style: italic;
+    vertical-align: middle;
+  }
+  /* Font Fallback Metric Overrides to Eliminate Layout Shift during Font Swap */
+  @font-face {
+    font-family: 'Inter-Fallback';
+    src: local('Arial');
+    ascent-override: 90%;
+    descent-override: 22.5%;
+    line-gap-override: 0%;
+    size-adjust: 107.5%;
+  }
+  /* Below-the-fold Content Visibility for 60fps Scrolling */
+  .footer-seo-mesh, .thematic-cluster-peers, .related-solutions-grid {
+    content-visibility: auto;
+    contain-intrinsic-size: 1px 400px;
+  }</style>
+<script id="inp-scheduler-engine">/* ==========================================================================
+     ELESIUM SUB-50ms INP SCHEDULER (MODULE 03)
+     ========================================================================== */
+  (function() {
+    'use strict';
+    // 1. Microtask slicing and yielding for sub-50ms main thread interactions
+    window.yieldToMain = function() {
+      if ('scheduler' in window && 'yield' in window.scheduler) {
+        return window.scheduler.yield();
+      }
+      return new Promise(function(resolve) {
+        var channel = new MessageChannel();
+        channel.port1.onmessage = resolve;
+        channel.port2.postMessage(null);
+      });
+    };
+
+    // 2. Real-Time INP & Interaction Observer
+    if ('PerformanceObserver' in window) {
+      try {
+        var inpObserver = new PerformanceObserver(function(list) {
+          var entries = list.getEntries();
+          for (var i = 0; i < entries.length; i++) {
+            var entry = entries[i];
+            if (entry.duration > 50) {
+              // Log slow interaction if duration > 50ms for CrUX diagnostics
+              if (window.console && console.debug) {
+                console.debug('[CWV-INP] Long interaction detected:', entry.name, Math.round(entry.duration) + 'ms');
+              }
+            }
+          }
+        });
+        inpObserver.observe({ type: 'first-input', buffered: true });
+        if (PerformanceObserver.supportedEntryTypes && PerformanceObserver.supportedEntryTypes.indexOf('event') !== -1) {
+          inpObserver.observe({ type: 'event', durationThreshold: 40, buffered: true });
+        }
+      } catch (e) {
+        // Observer fallback
+      }
+    }
+  })();</script>
 </head>
 
 <body>

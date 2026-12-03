@@ -1,0 +1,76 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Elesium Sovereign Enterprise AI & Diagnostic API",
+    "version": "1.0.0",
+    "description": "Machine-readable API & interactive diagnostic specification for Elesium private VPC LLM inference, DPDP Act 2023 statutory compliance, and enterprise ROI modeling.",
+    "contact": {
+      "name": "Chaman Shah",
+      "url": "https://elesium.online/authors/chaman-shah/",
+      "email": "contact@elesium.online"
+    }
+  },
+  "servers": [
+    {
+      "url": "https://elesium.online",
+      "description": "Public Documentation, Diagnostic Tools, and AI Discovery Endpoints"
+    }
+  ],
+  "paths": {
+    "/ai/summary.json": {
+      "get": {
+        "operationId": "getEntitySummary",
+        "summary": "Retrieve machine-readable organization summary and WebMCP capabilities",
+        "responses": {
+          "200": {
+            "description": "JSON summary payload"
+          }
+        }
+      }
+    },
+    "/ai/service.json": {
+      "get": {
+        "operationId": "getServiceCatalog",
+        "summary": "Retrieve enterprise AI architecture service offerings and SLAs",
+        "responses": {
+          "200": {
+            "description": "Service catalog JSON"
+          }
+        }
+      }
+    },
+    "/ai/faq.json": {
+      "get": {
+        "operationId": "getTechnicalFaq",
+        "summary": "Retrieve canonical architecture, DPDP Act 2023, and deployment FAQs",
+        "responses": {
+          "200": {
+            "description": "FAQ JSON payload"
+          }
+        }
+      }
+    },
+    "/tools/enterprise-ai-roi-calculator/": {
+      "get": {
+        "operationId": "estimateEnterpriseAiRoi",
+        "summary": "Launch interactive Enterprise AI ROI & 90-day payback calculator",
+        "responses": {
+          "200": {
+            "description": "Interactive simulator HTML document"
+          }
+        }
+      }
+    },
+    "/tools/dpdp-act-2023-audit-simulator/": {
+      "get": {
+        "operationId": "auditDpdpComplianceExposure",
+        "summary": "Launch DPDP Act 2023 Section 8(5) compliance and liability simulator",
+        "responses": {
+          "200": {
+            "description": "Interactive simulator HTML document"
+          }
+        }
+      }
+    }
+  }
+}
