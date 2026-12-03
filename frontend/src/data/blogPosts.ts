@@ -2931,12 +2931,12 @@ export const blogPosts: BlogPost[] = [
     "id": 98,
     "slug": "ai-workflow-automation-agency-mumbai",
     "category": "Enterprise Financial AI & Sovereign Workflows",
-    "title": "AI Workflow Automation Agency in Mumbai: Sovereign Financial Orchestration, Multi-Tenant Agent Swarms, and RBI IT Governance Compliance",
+    "title": "Workflow Automation Services & Platform in Mumbai",
     "date": "2026-10-21",
     "readTime": "17 min read",
     "excerpt": "An architectural blueprint for Mumbai Chief Information Officers, Heads of Digital Transformation, and FinTech CTOs: deploying sovereign multi-agent workflow orchestration, sub-second treasury reconciliation, private VPC inference, and strict RBI IT governance compliance across the financial capital.",
     "intro": "An architectural blueprint for Mumbai Chief Information Officers, Heads of Digital Transformation, and FinTech CTOs: deploying sovereign multi-agent workflow orchestration, sub-second treasury reconciliation, private VPC inference, and strict RBI IT governance compliance across the financial capital.",
-    "metaDescription": "AI workflow automation agency in Mumbai: sovereign multi-agent systems, deterministic financial orchestration, and RBI IT governance compliance across BKC and Nariman Point.",
+    "metaDescription": "Mumbai workflow automation services & sovereign multi-agent platform for BKC banks & NBFCs: sub-2s loan & KYC orchestration, RBI compliance & 90-day ROI.",
     "sections": [
         {
             "type": "paragraph",
@@ -4657,7 +4657,7 @@ export const blogPosts: BlogPost[] = [
     "id": 84,
     "slug": "ai-automation-agency-for-logistics-india",
     "category": "AI Automation",
-    "title": "Architectural Whitepaper: AI Automation Agency for Indian Logistics & Freight Infrastructure (2026 Fleet Optimization Blueprint)",
+    "title": "AI Logistics Automation & Fleet Tracking India",
     "date": "October 20, 2026",
     "readTime": "10 min read",
     "author": {
@@ -4666,8 +4666,8 @@ export const blogPosts: BlogPost[] = [
         "avatar": "/chaman-shah.png"
     },
     "excerpt": "Comprehensive engineering whitepaper detailing autonomous multi-agent fleet dispatch, NPCI NETC FASTag telematics integration, WMS/ERP synchronization, and multi-modal corridor optimization across Indian supply chains.",
-    "intro": "**An AI automation agency for logistics in India deploys sovereign multi-agent architectures integrating FASTag API telematics, WMS state machines, and dynamic route optimization across the Delhi-Mumbai Industrial Corridor. Elesium's deterministic agents cut empty truck miles by 34%, eliminate manual dispatch overhead, and ensure 100% DPDP Act compliance.**",
-    "metaDescription": "Architectural Whitepaper: AI Automation Agency for Indian Logistics & Freight Infrastructure (2026 Fleet Optimization Blueprint): Comprehensive engineering blueprint covering DMIC freight corridor analysis, FASTag API telematics, and SAP WMS integration.",
+    "intro": "**An AI automation agency for logistics in India deploys sovereign multi-agent architectures integrating FASTag API telematics, WMS state machines, and dynamic route optimization across Bangalore, Chennai, and the Delhi-Mumbai Industrial Corridor. Elesium's deterministic agents cut empty truck miles by 34%, eliminate manual dispatch overhead, and ensure 100% DPDP Act compliance.**",
+    "metaDescription": "AI logistics automation in Bangalore & DMIC corridors: FASTag & ULIP vehicle tracking webhooks, SAP TM sync & route optimization cutting empty miles by 34%.",
     "image": "https://image.pollinations.ai/prompt/Indian%20logistics%20freight%20corridor%20telematics%2C%20automated%20fleet%20dispatch%2C%20high-tech%20trucking%2C%20data%20mesh?width=1200&height=630&nologo=true",
     "internalLinks": [
         "ai-automation-agency-for-logistics",

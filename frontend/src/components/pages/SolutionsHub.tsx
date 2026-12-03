@@ -246,6 +246,24 @@ export default function SolutionsHub() {
                             </Link>
                         ))}
                     </div>
+
+                    <div className="mt-5 pt-5 border-t border-neutral-200 dark:border-white/10 flex flex-wrap items-center gap-2.5">
+                        <span className="text-[11px] font-mono uppercase tracking-wider text-neutral-500 mr-1">
+                            Trending Benchmarks:
+                        </span>
+                        <Link to="/compare/private-vpc-vllm-vs-azure-openai/" className="text-xs font-medium px-3 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white/40 transition-colors">
+                            vLLM vs Azure OpenAI (74% TCO Cut)
+                        </Link>
+                        <Link to="/compare/pgvector-vs-pinecone-enterprise-rag/" className="text-xs font-medium px-3 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white/40 transition-colors">
+                            pgvector vs Pinecone RAG
+                        </Link>
+                        <Link to="/signals/ai-workflow-automation-agency-mumbai/" className="text-xs font-medium px-3 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white/40 transition-colors">
+                            Mumbai Workflow Automation
+                        </Link>
+                        <Link to="/signals/ai-automation-agency-for-logistics-india/" className="text-xs font-medium px-3 py-1.5 rounded-full border border-neutral-200 dark:border-white/10 bg-white dark:bg-black text-black dark:text-white hover:border-black dark:hover:border-white/40 transition-colors">
+                            India Logistics AI
+                        </Link>
+                    </div>
                 </div>
             </section>
 

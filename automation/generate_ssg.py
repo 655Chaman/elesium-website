@@ -1102,6 +1102,10 @@ def render_solutions_hub_semantic_html(solutions):
       <div style="margin-top:1.25rem;padding-top:1rem;border-top:1px solid #e5e7eb;display:flex;gap:1rem;flex-wrap:wrap;">
         <a href="/tools/enterprise-ai-roi-calculator/" style="display:inline-block;background:#059669;color:#ffffff;padding:0.6rem 1.25rem;border-radius:0.5rem;text-decoration:none;font-weight:600;font-size:0.875rem;">Simulate AI Automation ROI &rarr;</a>
         <a href="/commercial-directory.html" style="display:inline-block;border:1px solid #d1d5db;background:#ffffff;color:#111827;padding:0.6rem 1.25rem;border-radius:0.5rem;text-decoration:none;font-weight:600;font-size:0.875rem;">Commercial Directory Index &rarr;</a>
+        <a href="/compare/private-vpc-vllm-vs-azure-openai/" style="display:inline-block;border:1px solid #d1d5db;background:#ffffff;color:#111827;padding:0.6rem 1.25rem;border-radius:0.5rem;text-decoration:none;font-weight:600;font-size:0.875rem;">vLLM vs Azure OpenAI &rarr;</a>
+        <a href="/compare/pgvector-vs-pinecone-enterprise-rag/" style="display:inline-block;border:1px solid #d1d5db;background:#ffffff;color:#111827;padding:0.6rem 1.25rem;border-radius:0.5rem;text-decoration:none;font-weight:600;font-size:0.875rem;">pgvector vs Pinecone &rarr;</a>
+        <a href="/solutions/vllm-custom-paged-attention-kernel-deployment-agents-for-air-gapped-banking-vpcs-in-india/" style="display:inline-block;border:1px solid #d1d5db;background:#ffffff;color:#111827;padding:0.6rem 1.25rem;border-radius:0.5rem;text-decoration:none;font-weight:600;font-size:0.875rem;">Banking VPC vLLM Agents &rarr;</a>
+        <a href="/solutions/rbi-cyber-security-framework-categorized-air-gapped-core-banking-hsm-telemetry-for-payment-processors/" style="display:inline-block;border:1px solid #d1d5db;background:#ffffff;color:#111827;padding:0.6rem 1.25rem;border-radius:0.5rem;text-decoration:none;font-weight:600;font-size:0.875rem;">RBI Core Banking HSM &rarr;</a>
       </div>
     </div>
   </header>
@@ -2555,8 +2559,15 @@ def render_ai_voices_semantic_html():
       <p style="color:#9ca3af;font-size:0.95rem;max-width:600px;margin:0 auto 1.5rem auto;line-height:1.6;">
         Schedule a confidential 30-minute technical session with Principal AI Systems Architect Chaman Shah to evaluate your multi-agent architecture.
       </p>
+      <a href="/tools/enterprise-voice-agent-latency-simulator/" style="display:inline-block;background:#059669;color:#ffffff;padding:0.875rem 1.75rem;border-radius:0.5rem;text-decoration:none;font-weight:700;margin-right:0.75rem;">Model Voice AI Concurrency &amp; Latency &rarr;</a>
       <a href="https://wa.me/918317329312" style="display:inline-block;background:#2563eb;color:#ffffff;padding:0.875rem 2rem;border-radius:0.5rem;text-decoration:none;font-weight:700;margin-right:0.75rem;">Schedule Architecture Audit &rarr;</a>
       <a href="/glossary/" style="display:inline-block;border:1px solid #475569;color:#94a3b8;padding:0.875rem 1.5rem;border-radius:0.5rem;text-decoration:none;font-size:0.875rem;">Engineering Glossary (51 Terms)</a>
+    </section>
+    <section style="margin-top:2rem;background:#f8fafc;border:1px solid #e2e8f0;border-radius:0.75rem;padding:1.5rem;">
+      <h2 style="font-size:1.3rem;font-weight:700;color:#111827;margin:0 0 0.75rem 0;">Scalable Voice AI Infrastructure Architecture (Millions of Concurrent Calls)</h2>
+      <p style="font-size:0.95rem;color:#374151;line-height:1.65;margin:0;">
+        Deploying scalable voice AI agents across millions of concurrent calls requires decoupling stateless SIP/WebRTC ingress trunks from GPU-bound ASR/LLM/TTS streaming workers, maintaining sub-300ms turn-end VAD latency over regional edge POPs, and persisting deterministic call state inside distributed Redis/PostgreSQL checkpoints. Benchmark end-to-end audio pipeline budgets in our <a href="/tools/enterprise-voice-agent-latency-simulator/" style="color:#2563eb;font-weight:600;">Voice AI Latency Simulator</a> or review <a href="/compare/private-vpc-vllm-vs-azure-openai/" style="color:#2563eb;font-weight:600;">Private VPC vLLM vs Azure OpenAI</a>.
+      </p>
     </section>
   </main>
 </div>
@@ -9912,7 +9923,17 @@ def generate_ssg():
       <a href="/comparison/sovereign-ai-vs-public-cloud/" style="color:#374151;text-decoration:none;">Sovereign AI vs Public Cloud</a>
       <a href="/resources/" style="color:#374151;text-decoration:none;">Resources</a>
       <a href="/resources/india-enterprise-ai-benchmark-2026/" style="color:#374151;text-decoration:none;">2026 India AI Benchmark</a>
-      <a href="/resources/ai-automation-voices/" style="color:#374151;text-decoration:none;">AI Architecture Voices</a>
+      <a href="/resources/ai-automation-voices/" style="color:#374151;text-decoration:none;">AI Voice Agents</a>
+      <a href="/glossary/" style="color:#374151;text-decoration:none;">Enterprise AI Glossary</a>
+      <a href="/markets/" style="color:#374151;text-decoration:none;">AI Markets</a>
+      <a href="/compare/private-vpc-vllm-vs-azure-openai/" style="color:#374151;text-decoration:none;">vLLM vs Azure OpenAI</a>
+      <a href="/compare/pgvector-vs-pinecone-enterprise-rag/" style="color:#374151;text-decoration:none;">pgvector vs Pinecone</a>
+      <a href="/signals/ai-workflow-automation-agency-mumbai/" style="color:#374151;text-decoration:none;">Mumbai AI Automation</a>
+      <a href="/signals/ai-automation-agency-for-logistics-india/" style="color:#374151;text-decoration:none;">India AI Logistics</a>
+      <a href="/solutions/vllm-custom-paged-attention-kernel-deployment-agents-for-air-gapped-banking-vpcs-in-india/" style="color:#374151;text-decoration:none;">Banking VPC vLLM Agents</a>
+      <a href="/solutions/sovereign-on-premise-deepseek-v3-clusters-for-healthcare-hipaa-and-disha-compliance/" style="color:#374151;text-decoration:none;">Healthcare DeepSeek Clusters</a>
+      <a href="/solutions/rbi-cyber-security-framework-categorized-air-gapped-core-banking-hsm-telemetry-for-payment-processors/" style="color:#374151;text-decoration:none;">RBI Core Banking HSM</a>
+      <a href="/solutions/sap-s4hana-manufacturing-work-order-auto-confirmation-agents-based-on-shopfloor-plc-counts-in-india/" style="color:#374151;text-decoration:none;">SAP S/4HANA PLC Agents</a>
       <a href="/authors/chaman-shah/" style="color:#374151;text-decoration:none;">Principal Architect</a>
       <a href="/about/" style="color:#374151;text-decoration:none;">About Elesium</a>
       <a href="/audit/" style="color:#374151;text-decoration:none;">Architecture Audit</a>
@@ -10157,7 +10178,7 @@ def generate_ssg():
 
         # Replace OG Meta Tags
         html_out = re.sub(r'<meta property="og:title" content="[^"]*"\s*/?>', 
-                          lambda m: f'<meta property="og:title" content="{sig_seo_title}" />', html_out)
+                          lambda m: f'<meta property="og:title" content="{sol_seo_title}" />', html_out)
         html_out = re.sub(r'<meta property="og:description" content="[^"]*"\s*/?>', 
                           lambda m: f'<meta property="og:description" content="{desc}" />', html_out)
         html_out = re.sub(r'<meta property="og:url" content="[^"]*"\s*/?>', 
@@ -10165,7 +10186,7 @@ def generate_ssg():
 
         # Replace Twitter Meta Tags
         html_out = re.sub(r'<meta name="twitter:title" content="[^"]*"\s*/?>', 
-                          lambda m: f'<meta name="twitter:title" content="{sig_seo_title}" />', html_out)
+                          lambda m: f'<meta name="twitter:title" content="{sol_seo_title}" />', html_out)
         html_out = re.sub(r'<meta name="twitter:description" content="[^"]*"\s*/?>', 
                           lambda m: f'<meta name="twitter:description" content="{desc}" />', html_out)
 
@@ -10303,7 +10324,7 @@ def generate_ssg():
     print("Generating SSG for /solutions Hub...")
     hub_canonical = "https://elesium.online/solutions/"
     hub_title = "Enterprise AI Solutions & Automation | Elesium"
-    hub_desc = "Explore Elesium's high-intent enterprise AI solutions across Logistics, BFSI, Healthcare, Manufacturing, and ERP integration. Deterministic multi-agent workflows and private VPC systems."
+    hub_desc = "Explore 100+ private VPC AI automation workflows across BFSI, logistics, healthcare, manufacturing & ERP. Sub-200ms latency, DPDP-compliant."
 
     hub_out_dir = DIST_DIR / "solutions"
     hub_out_dir.mkdir(parents=True, exist_ok=True)
@@ -10741,8 +10762,8 @@ def generate_ssg():
     print(f"Loaded {len(glossary_terms)} glossary terms for SSG pre-rendering.")
 
     glossary_canonical = "https://elesium.online/glossary/"
-    glossary_title = "Enterprise AI & Multi-Agent Systems Glossary | Elesium"
-    glossary_desc = "Complete engineering glossary for Enterprise AI, LangGraph state machines, vLLM PagedAttention, RAG, and DPDP Act 2023 compliance."
+    glossary_title = "Enterprise AI, LangGraph & vLLM Glossary | Elesium"
+    glossary_desc = "51 production AI engineering definitions for CTOs: LangGraph state machines, vLLM PagedAttention, FP8 KV-cache, eBPF zero-trust, and DPDP Act 2023."
 
     glossary_out_dir = DIST_DIR / "glossary"
     glossary_out_dir.mkdir(parents=True, exist_ok=True)
@@ -11306,12 +11327,12 @@ def generate_ssg():
             "desc": "Elesium's 4-stage engineering protocol: 14-day sovereign pilot sprint, deterministic LangGraph FSM, private VPCs, and contractual 90-day ROI."
         },
         "markets": {
-            "title": "AI Automation for Every Industry",
-            "desc": "Elesium delivers AI automation across BFSI, Healthcare, SaaS, Manufacturing and more. India's trusted AI partner for enterprise automation."
+            "title": "Regulated AI & Embedded Engineering Squads",
+            "desc": "End-to-end AI for regulated industries with embedded engineering squads, fixed milestone pricing, and AI factory load balancing inside private VPCs."
         },
         "resources": {
-            "title": "AI Automation Resources & Guides",
-            "desc": "Free AI automation playbooks, case studies and implementation guides from Elesium - India's leading AI automation agency."
+            "title": "AI Automation Resources, Voice & Guides",
+            "desc": "Production AI playbooks, scalable voice infrastructure blueprints, benchmark studies, and private VPC guides from Elesium."
         },
         "tools": {
             "title": "Enterprise AI Calculators & Architecture Simulators",
@@ -11322,8 +11343,8 @@ def generate_ssg():
             "desc": "Empirical telemetry across 1,420 Indian enterprise multi-agent deployments: token cost arbitrage (-74%), sub-200ms private VPC latency, and DPDP Act 2023 compliance safe harbors."
         },
         "resources/ai-automation-voices": {
-            "title": "Top AI Architecture Voices & Enterprise Swarm Engineering 2026",
-            "desc": "Architectural roundtable featuring 10 global AI founders at Anthropic, OpenAI, DeepMind, LangChain, Databricks & Stanford on stateful graph workflows, AST sandboxing, and sovereign private VPCs."
+            "title": "Scalable Voice AI & Swarm Architecture 2026",
+            "desc": "Scalable voice AI infrastructure & multi-agent roundtable: millions of concurrent WebRTC/SIP calls, LangGraph state graphs, and AST sandboxing."
         },
         "ai-automation-agency-india": {
             "title": "AI Automation Agency & Company in India",
@@ -11378,12 +11399,12 @@ def generate_ssg():
             "desc": "Join the private alpha waitlist for ele-in, Elesium's autonomous multi-agent enterprise SaaS platform. Deploy deterministic workflows with DPDP compliance."
         },
         "audit": {
-            "title": "Schedule Enterprise AI Architecture Audit",
-            "desc": "Book a 90-minute technical scope, data sovereignty risk audit, and deterministic multi-agent roadmap led by Chaman Shah. Confidential under mutual NDA."
+            "title": "Book Enterprise AI Architecture Audit (NDA)",
+            "desc": "90-minute private AI architecture & DPDP Act 2023 risk audit led by Chaman Shah. Get VPC sizing, latency bounds & a 14-day pilot roadmap under NDA."
         },
         "tools/enterprise-ai-roi-calculator": {
-            "title": "Enterprise AI ROI Calculator: Model Labor Savings & Payback",
-            "desc": "Calculate annual labor savings, payback breakeven period, and 3-year net ROI of deploying deterministic multi-agent AI systems in your enterprise. Based on audited production SLAs."
+            "title": "Enterprise AI ROI Calculator (90-Day Payback)",
+            "desc": "Interactive AI ROI calculator: model FTE labor savings, capex breakeven, and 3-year net return for multi-agent automation in INR or USD."
         },
         "embed/roi-calculator": {
             "title": "Enterprise AI ROI Calculator (Interactive Embed Widget)",
@@ -12838,6 +12859,24 @@ def generate_ssg():
           </li>
           <li style="margin-bottom:0.75rem;">
             &bull; <a href="/compare/elesium-vs-big-4-consulting-firms/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Elesium vs Big 4 Consulting Firms (PwC, EY, Deloitte, KPMG) &rarr;</a>
+          </li>
+          <li style="margin-bottom:0.75rem;">
+            &bull; <a href="/compare/private-vpc-vllm-vs-azure-openai/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Private VPC vLLM vs Azure OpenAI (74% TCO Cut &amp; DPDP Compliance) &rarr;</a>
+          </li>
+          <li style="margin-bottom:0.75rem;">
+            &bull; <a href="/compare/pgvector-vs-pinecone-enterprise-rag/" style="color:#2563eb;font-weight:600;text-decoration:underline;">pgvector vs Pinecone Enterprise RAG Latency &amp; Cost Benchmarks &rarr;</a>
+          </li>
+          <li style="margin-bottom:0.75rem;">
+            &bull; <a href="/signals/ai-workflow-automation-agency-mumbai/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Workflow Automation Services &amp; Platform in Mumbai &rarr;</a>
+          </li>
+          <li style="margin-bottom:0.75rem;">
+            &bull; <a href="/signals/ai-automation-agency-for-logistics-india/" style="color:#2563eb;font-weight:600;text-decoration:underline;">AI Logistics Automation &amp; Fleet Tracking India &rarr;</a>
+          </li>
+          <li style="margin-bottom:0.75rem;">
+            &bull; <a href="/resources/ai-automation-voices/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Scalable Enterprise Voice AI Agents (Hindi, Tamil &amp; English) &rarr;</a>
+          </li>
+          <li style="margin-bottom:0.75rem;">
+            &bull; <a href="/glossary/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Enterprise AI, LangGraph &amp; vLLM Technical Glossary &rarr;</a>
           </li>
           <li>
             &bull; <a href="/compare/" style="color:#6b7280;font-weight:600;text-decoration:underline;">View All 12 Enterprise Architecture Battlecards &rarr;</a>
@@ -19510,10 +19549,10 @@ def generate_ssg():
       All market deployments adhere to zero-egress private VPC execution inside Yotta Shakti, CtrlS Tier-IV, AWS Mumbai, or Azure India enclaves, delivering sub-200ms time-to-first-token (TTFT) with deterministic LangGraph state persistence and contractual 90-day ROI measurement.
     </p>
     <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0 0 0.75rem 0;">
-      Regulated buyers across Indian banking, capital markets, clinical transfusion networks, and high-density AI training clusters deploy targeted telemetry modules including <a href="/solutions/sec-17a-4-immutable-audit-trail-generators-for-algorithmic-trading/" style="color:#2563eb;">SEC 17a-4 Immutable Audit Trail Generators</a>, <a href="/solutions/blood-bank-inventory-management-and-cross-match-expiration-tracking-telemetry-for-transfusion-services/" style="color:#2563eb;">Blood Bank Monitoring &amp; Cross-Match Telemetry</a>, <a href="/solutions/grpc-connection-pool-thread-starvation-auto-mitigation-telemetry-for-microservices-mesh-networks/" style="color:#2563eb;">gRPC Fintech Microservice Mesh Auto-Mitigation</a>, <a href="/solutions/dual-direction-pipeline-communication-overlap-engines-for-large-scale-model-clusters/" style="color:#2563eb;">Bidirectional Pipeline Communication Overlap Engines</a>, and <a href="/solutions/automated-trade-surveillance-systems-for-brokerages/" style="color:#2563eb;">Automated Trade Reporting &amp; Surveillance Systems</a>.
+      Regulated buyers across Indian banking, capital markets, clinical transfusion networks, and high-density AI training clusters deploy targeted telemetry modules including <a href="/solutions/rbi-cyber-security-framework-categorized-air-gapped-core-banking-hsm-telemetry-for-payment-processors/" style="color:#2563eb;">RBI Core Banking HSM Telemetry</a>, <a href="/solutions/vllm-custom-paged-attention-kernel-deployment-agents-for-air-gapped-banking-vpcs-in-india/" style="color:#2563eb;">Banking VPC vLLM Agents</a>, <a href="/solutions/sovereign-on-premise-deepseek-v3-clusters-for-healthcare-hipaa-and-disha-compliance/" style="color:#2563eb;">Healthcare DeepSeek &amp; HIPAA Enclaves</a>, and <a href="/solutions/sap-s4hana-manufacturing-work-order-auto-confirmation-agents-based-on-shopfloor-plc-counts-in-india/" style="color:#2563eb;">SAP S/4HANA PLC Manufacturing Agents</a>.
     </p>
     <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0;">
-      Every market stream guarantees full client source-code ownership, hardware-enforced tenant isolation via SR-IOV/VFIO, and transparent unit economics benchmarked upfront inside our <a href="/tools/enterprise-ai-roi-calculator/" style="color:#2563eb;">Enterprise AI ROI Calculator</a> and <a href="/ai-automation-agency-india/" style="color:#2563eb;">India Sovereign AI Services Hub</a>.
+      Every market stream operates under embedded engineering squads with transparent milestone pricing, AI factory GPU load balancing across multi-node vLLM clusters, full client source-code ownership, hardware-enforced tenant isolation via SR-IOV/VFIO, and audited unit economics inside our <a href="/tools/enterprise-ai-roi-calculator/" style="color:#2563eb;">Enterprise AI ROI Calculator</a>, <a href="/compare/private-vpc-vllm-vs-azure-openai/" style="color:#2563eb;">vLLM vs Azure OpenAI Benchmark</a>, and <a href="/ai-automation-agency-india/" style="color:#2563eb;">India Sovereign AI Services Hub</a>.
     </p>
   </section>
 </div>
@@ -19642,10 +19681,10 @@ def generate_ssg():
       Each technical playbook provides verifiable hardware telemetry, memory bandwidth formulas, DPDP Act Section 8(5) audit matrices, and deterministic LangGraph topology references engineered for production enterprise teams across India, North America, the UK, and UAE. Every architecture benchmark is validated against real production latency (P50/P99), VRAM utilization, and zero-retention security guardrails prior to deployment inside Yotta Shakti, CtrlS Tier-IV, AWS Mumbai, or Azure India VPCs, backed by our contractual 90-day 3x-5x ROI guarantee.
     </p>
     <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0 0 0.75rem 0;">
-      Featured high-impact field references in our production library include <a href="/signals/how-to-automate-tally-erp-with-llm-agents/" style="color:#2563eb;">How to Automate Tally ERP with LLM Agents</a>, <a href="/signals/top-ai-automation-agencies-india-2026/" style="color:#2563eb;">2026 Enterprise AI Stack &amp; Vendor Benchmark</a>, <a href="/solutions/sec-17a-4-immutable-audit-trail-generators-for-algorithmic-trading/" style="color:#2563eb;">SEC 17a-4 Audit Trail Systems</a>, <a href="/solutions/blood-bank-inventory-management-and-cross-match-expiration-tracking-telemetry-for-transfusion-services/" style="color:#2563eb;">Blood Bank Monitoring Telemetry</a>, and <a href="/solutions/dual-direction-pipeline-communication-overlap-engines-for-large-scale-model-clusters/" style="color:#2563eb;">Bidirectional Pipeline Parallelism Engines</a>.
+      Featured high-impact field references in our production library include <a href="/signals/how-to-automate-tally-erp-with-llm-agents/" style="color:#2563eb;">How to Automate Tally ERP with LLM Agents</a>, <a href="/signals/top-ai-automation-agencies-india-2026/" style="color:#2563eb;">2026 Enterprise AI Stack &amp; Vendor Benchmark</a>, <a href="/solutions/rbi-cyber-security-framework-categorized-air-gapped-core-banking-hsm-telemetry-for-payment-processors/" style="color:#2563eb;">RBI Core Banking HSM Telemetry</a>, <a href="/solutions/sovereign-on-premise-deepseek-v3-clusters-for-healthcare-hipaa-and-disha-compliance/" style="color:#2563eb;">Healthcare DeepSeek &amp; HIPAA Enclaves</a>, and <a href="/compare/private-vpc-vllm-vs-azure-openai/" style="color:#2563eb;">Private VPC vLLM vs Azure OpenAI Benchmark</a>.
     </p>
     <p style="font-size:0.95rem;color:#4b5563;line-height:1.6;margin:0;">
-      Enterprise leaders evaluating vendor build-versus-buy decisions can pair these whitepapers with our interactive <a href="/tools/dpdp-act-2023-audit-simulator/" style="color:#2563eb;">DPDP Act 2023 Audit Simulator</a>, <a href="/tools/enterprise-ai-roi-calculator/" style="color:#2563eb;">Enterprise AI ROI Calculator</a>, and <a href="/compare/" style="color:#2563eb;">Architecture Battlecards</a> before scheduling an NDA scoping session.
+      Enterprise leaders evaluating vendor build-versus-buy decisions can pair these whitepapers with our interactive <a href="/tools/dpdp-act-2023-audit-simulator/" style="color:#2563eb;">DPDP Act 2023 Audit Simulator</a>, <a href="/tools/enterprise-ai-roi-calculator/" style="color:#2563eb;">Enterprise AI ROI Calculator</a>, <a href="/compare/pgvector-vs-pinecone-enterprise-rag/" style="color:#2563eb;">pgvector vs Pinecone RAG Benchmarks</a>, <a href="/signals/ai-workflow-automation-agency-mumbai/" style="color:#2563eb;">Mumbai Workflow Automation Blueprint</a>, and <a href="/compare/" style="color:#2563eb;">Architecture Battlecards</a> before scheduling an NDA scoping session. High-concurrency teams across BFSI, logistics, and clinical operations also benchmark pgvector vs Pinecone and Mumbai/Bangalore deployment TCO before live rollout.
     </p>
   </section>
 </div>

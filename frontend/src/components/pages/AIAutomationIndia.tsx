@@ -1195,6 +1195,41 @@ export default function AIAutomationIndia() {
                             <span>Benchmarks Docs</span>
                             <ArrowUpRight className="w-3.5 h-3.5" />
                         </a>
+                        <Link
+                            to="/compare/private-vpc-vllm-vs-azure-openai/"
+                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-neutral-200 dark:border-white/15 text-black dark:text-white text-xs font-semibold hover:bg-neutral-100 dark:hover:bg-white/10 transition"
+                        >
+                            <span>vLLM vs Azure OpenAI</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                            to="/signals/ai-workflow-automation-agency-mumbai/"
+                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-neutral-200 dark:border-white/15 text-black dark:text-white text-xs font-semibold hover:bg-neutral-100 dark:hover:bg-white/10 transition"
+                        >
+                            <span>Mumbai Workflow Automation</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                            to="/signals/ai-automation-agency-for-logistics-india/"
+                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-neutral-200 dark:border-white/15 text-black dark:text-white text-xs font-semibold hover:bg-neutral-100 dark:hover:bg-white/10 transition"
+                        >
+                            <span>India Logistics AI</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                            to="/resources/ai-automation-voices/"
+                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-neutral-200 dark:border-white/15 text-black dark:text-white text-xs font-semibold hover:bg-neutral-100 dark:hover:bg-white/10 transition"
+                        >
+                            <span>Enterprise Voice AI</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
+                        <Link
+                            to="/glossary/"
+                            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full border border-neutral-200 dark:border-white/15 text-black dark:text-white text-xs font-semibold hover:bg-neutral-100 dark:hover:bg-white/10 transition"
+                        >
+                            <span>AI Architecture Glossary</span>
+                            <ArrowUpRight className="w-3.5 h-3.5" />
+                        </Link>
                     </div>
                 </div>
 
