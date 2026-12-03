@@ -67,7 +67,7 @@ ORGANIZATION_ENTITY = {
         "https://dev.to/chaman_shah_elesium",
         "https://medium.com/@chamansyed655",
         "https://theresanaiforthat.com/@chaman-shah-8to9q/",
-        "https://x.com/chamanshah_ai",
+        "https://x.com/_CHAMAN_SHAH",
         "https://www.linkedin.com/company/elesium",
         "https://linkedin.com/in/chaman-shah-elesium",
         "https://www.g2.com/products/elesium-ai-automation-platform",
@@ -88,7 +88,7 @@ ORGANIZATION_ENTITY = {
             "https://dev.to/chaman_shah_elesium",
             "https://medium.com/@chamansyed655",
             "https://theresanaiforthat.com/@chaman-shah-8to9q/",
-            "https://x.com/chamanshah_ai"
+            "https://x.com/_CHAMAN_SHAH"
         ]
     }
 }

@@ -9579,7 +9579,7 @@ def generate_ssg():
             "sameAs": [
                 "https://github.com/655Chaman",
                 "https://linkedin.com/in/chaman-shah-elesium",
-                "https://x.com/chamanshah_ai"
+                "https://x.com/_CHAMAN_SHAH"
             ],
             "knowsAbout": [
                 {"@type": "Thing", "name": "Artificial Intelligence", "sameAs": "https://www.wikidata.org/wiki/Q11660"},
@@ -12291,7 +12291,7 @@ def generate_ssg():
     <div style="display:flex;gap:1.25rem;flex-wrap:wrap;font-size:0.9rem;">
       <a href="https://github.com/655Chaman" target="_blank" rel="noopener noreferrer" style="color:#d1d5db;">GitHub</a>
       <a href="https://linkedin.com/in/chaman-shah-elesium" target="_blank" rel="noopener noreferrer" style="color:#d1d5db;">LinkedIn</a>
-      <a href="https://x.com/chamanshah_ai" target="_blank" rel="noopener noreferrer" style="color:#d1d5db;">X</a>
+      <a href="https://x.com/_CHAMAN_SHAH" target="_blank" rel="noopener noreferrer" style="color:#d1d5db;">X</a>
       <a href="mailto:contact@elesium.online" style="color:#d1d5db;">Email</a>
     </div>
   </header>
@@ -12360,7 +12360,7 @@ def generate_ssg():
                             "https://github.com/655Chaman",
                             "https://github.com/655Chaman/sovereign-enterprise-ai-benchmarks",
                             "https://linkedin.com/in/chaman-shah-elesium",
-                            "https://x.com/chamanshah_ai"
+                            "https://x.com/_CHAMAN_SHAH"
                         ],
                         "knowsAbout": [
                             "B2B Market Conduits",
@@ -19247,7 +19247,7 @@ def generate_ssg():
                 "sameAs": [
                     "https://github.com/655Chaman",
                     "https://linkedin.com/in/chaman-shah-elesium",
-                    "https://x.com/chamanshah_ai"
+                    "https://x.com/_CHAMAN_SHAH"
                 ],
                 "address": {
                     "@type": "PostalAddress",

@@ -129,7 +129,7 @@ export default function Portfolio() {
                     'https://medium.com/@chamansyed655',
                     'https://theresanaiforthat.com/@chaman-shah-8to9q/',
                     'https://linkedin.com/in/chaman-shah-elesium',
-                    'https://x.com/chamanshah_ai',
+                    'https://x.com/_CHAMAN_SHAH',
                     'https://elesium.online/authors/chaman-shah/',
                 ],
                 description:
@@ -254,7 +254,7 @@ export default function Portfolio() {
                                 LinkedIn
                             </a>
                             <a
-                                href="https://x.com/chamanshah_ai"
+                                href="https://x.com/_CHAMAN_SHAH"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="px-3 py-1.5 text-xs font-mono text-neutral-300 border border-white/15 rounded-full hover:border-white/40 hover:text-white transition active:scale-[0.97]"
