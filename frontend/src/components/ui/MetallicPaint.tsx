@@ -489,6 +489,8 @@ export default function MetallicPaint({
             <img
                 src={imageSrc}
                 alt={alt}
+                width={56}
+                height={56}
                 className={`pointer-events-none absolute inset-0 h-full w-full object-contain transition-opacity duration-500 ${
                     showFallback ? 'opacity-100' : 'opacity-0'
                 }`}

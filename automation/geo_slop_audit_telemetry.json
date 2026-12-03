@@ -1,9 +1,9 @@
 {
   "frontend/public": {
     "total_files_audited": 305,
-    "flagged_files_count": 254,
+    "flagged_files_count": 255,
     "aggregate_slop_tokens": 360,
-    "aggregate_em_dashes": 6,
+    "aggregate_em_dashes": 7,
     "file_audits": {
       "frontend/public/commercial-directory.html": {
         "word_count": 26647,
@@ -3428,6 +3428,14 @@
             "count": 1
           }
         ]
+      },
+      "frontend/public/guides/index.html": {
+        "word_count": 1230,
+        "total_slop_count": 0,
+        "em_dash_count": 1,
+        "slop_density_per_1k": 0.0,
+        "cleanliness_score": 99.5,
+        "flagged_phrases": []
       }
     }
   },

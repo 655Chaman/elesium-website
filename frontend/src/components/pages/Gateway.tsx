@@ -326,6 +326,8 @@ export default function Gateway() {
                             <motion.img
                                 src={emblem}
                                 alt=""
+                                width={56}
+                                height={56}
                                 initial={{ opacity: 1 }}
                                 animate={{ opacity: 0 }}
                                 transition={{ duration: 0.22, ease: 'easeOut' }}
@@ -336,6 +338,8 @@ export default function Gateway() {
                             <motion.img
                                 src={emblem}
                                 alt=""
+                                width={56}
+                                height={56}
                                 initial={{ scale: 1, opacity: 1 }}
                                 animate={{ scale: 28, opacity: [1, 1, 0] }}
                                 transition={{

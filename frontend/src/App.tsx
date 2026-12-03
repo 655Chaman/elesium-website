@@ -9,8 +9,9 @@ import NoiseOverlay from './components/ui/NoiseOverlay'
 import RouteProgressBar from './components/ui/RouteProgressBar'
 import { initNavboostDwellLock } from './utils/dwellLock'
 
+import Gateway from './components/pages/Gateway'
+
 // Lazy load heavy below-the-fold components and secondary pages
-const Gateway = lazy(() => import('./components/pages/Gateway'))
 const ConnectorHome = lazy(() => import('./components/pages/ConnectorHome'))
 const Portfolio = lazy(() => import('./components/pages/Portfolio'))
 const PortfolioEssay = lazy(() => import('./components/pages/PortfolioEssay'))
