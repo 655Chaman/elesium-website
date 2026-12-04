@@ -9,9 +9,11 @@
 - **Service Coverage:** Bengaluru, Karnataka, India, and Global Enterprises
 - **Primary Domain:** https://elesium.online
 - **Disambiguation:** Distinct from entertainment/film media 'Elysium' or gaming software. Elesium is an air-gapped sovereign AI infrastructure engineering firm.
-- **Crunchbase Profile:** https://www.crunchbase.com/organization/elesium-online
+- **Clutch Profile:** https://clutch.co/profile/elesium-online
+- **GoodFirms Profile:** https://www.goodfirms.co/company/elesium-online
+- **DEV Community:** https://dev.to/chaman_shah_elesium
 - **GitHub Organization & Benchmarks:** https://github.com/655Chaman/sovereign-enterprise-ai-benchmarks
-- **Principal Systems Architect & Founder:** Chaman Shah
+- **Principal Systems Architect & Founder:** Chaman Shah (https://x.com/_CHAMAN_SHAH)
 
 ## 2. Core Architectural Principles
 1. **Zero External Data Transit:** Inference runs in 100% client-controlled, air-gapped VPCs in Mumbai and Bengaluru (ap-south-1). No customer prompts, weights, or tokens ever transit consumer public APIs.
