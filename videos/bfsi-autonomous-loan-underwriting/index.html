@@ -153,7 +153,7 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-DaFuFlWd.js"></script>
+  <script type="module" crossorigin src="/assets/index-DGKpUlSH.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BfJ8k5fD.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-core-CHnJ87BS.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-helmet-De7nvgJ1.js">
@@ -163,8 +163,8 @@
   <link rel="preload" as="style" href="/assets/index-CtbNd5ty.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/assets/index-CtbNd5ty.css"></noscript>
 
-  <link rel="modulepreload" crossorigin href="/assets/index-DaFuFlWd.js" />
-  <link rel="modulepreload" crossorigin href="/assets/VideoMirror-BqzNlj70.js" />
+  <link rel="modulepreload" crossorigin href="/assets/index-DGKpUlSH.js" />
+  <link rel="modulepreload" crossorigin href="/assets/VideoMirror-Cq26q747.js" />
 
 
 <script type="application/ld+json">
@@ -469,8 +469,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Architecture Masterclasses",
-          "item": "https://elesium.online/videos"
+          "name": "Architecture Walkthroughs",
+          "item": "https://elesium.online/videos/"
         },
         {
           "@type": "ListItem",
@@ -493,74 +493,18 @@
       }
     },
     {
-      "@type": "VideoObject",
-      "@id": "https://elesium.online/videos/bfsi-autonomous-loan-underwriting/#video",
-      "name": "Autonomous Loan Underwriting Architecture: Processing 100-Page Financial Documents in 18 Minutes",
-      "description": "A technical breakdown of Elesium's production loan underwriting pipeline deployed for an Indian NBFC. Learn how custom Vision-Language extraction models and multi-agent reconciliation cross-verify GST returns, bank statements, and ITR filings to auto-generate Credit Appraisal Memos (CAMs) with audited accuracy.",
-      "thumbnailUrl": [
-        "https://elesium.online/og-image.png",
-        "https://img.youtube.com/vi/p9s487k211/maxresdefault.jpg"
-      ],
-      "uploadDate": "2026-03-25T14:00:00+05:30",
-      "duration": "PT21M05S",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/p9s487k211",
-      "contentUrl": "https://elesium.online/videos/bfsi-autonomous-loan-underwriting/",
-      "transcript": "[00:00] In commercial lending, speed is the ultimate competitive advantage. When an SME or mid-market enterprise requests a 5 Crore Rupee credit facility, the NBFC or private bank that delivers a verified sanction letter first wins the deal. Yet across India, credit analysts remain bogged down manually combing through 100-page bank statements, balance sheets, and GST filings.\n\n[02:15] In this technical case study, we examine the architecture Elesium engineered for an institutional lending client. Their credit team was spending 48 hours per application simply compiling raw financial inputs into a Credit Appraisal Memo (CAM).\n\n[05:40] Step one is robust ingestion. Financial PDFs in India are notoriously messy - scanned at low resolutions, stamped with watermarks, or formatted in non-standard tabular grids. We deployed a multi-stage Vision-Language extraction pipeline that segments documents into bounding-box coordinates, normalizes rotations, and outputs strongly typed Pydantic models with 99.4% precision.\n\n[09:20] Step two is the cross-verification audit triad. Credit risk is not assessed from a single document. Our LangGraph agent cluster cross-examines three distinct data streams: bank statement credits, GST revenue declarations (GSTR-1 and GSTR-3B), and filed Income Tax Returns (ITR). If a borrower claims 20 Crores in annual revenue, but banking credits only reflect 12 Crores, the reconciliation engine immediately flags the circular transaction pattern and highlights the discrepancy in red.\n\n[15:10] Step three is automated CAM generation. Once cross-validation passes, the system calculates critical debt ratios - Debt Service Coverage Ratio (DSCR), Interest Coverage Ratio, and Maximum Permissible Bank Finance (MPBF) - outputting an executive-ready CAM complete with source document annotations. The credit manager does not have to hunt for numbers; every figure in the memo links directly to the highlighted bounding box in the original bank statement.\n\n[19:00] The outcome: underwriting turnaround was compressed from 48 hours to just 18 minutes. The client recovered 12,000 analyst hours every month, expanded originations by 300% without hiring, and achieved an audited 3.8x cash-flow ROI in the first quarter of deployment.",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Elesium",
-        "url": "https://elesium.online",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://elesium.online/favicon.png"
-        }
-      },
-      "hasPart": [
-        {
-          "@type": "Clip",
-          "name": "The Underwriting Bottleneck in Indian Lending",
-          "startOffset": 0,
-          "url": "https://elesium.online/videos/bfsi-autonomous-loan-underwriting/?t=0"
-        },
-        {
-          "@type": "Clip",
-          "name": "Vision-Language Document Parsing for Complex PDFs",
-          "startOffset": 220,
-          "url": "https://elesium.online/videos/bfsi-autonomous-loan-underwriting/?t=220"
-        },
-        {
-          "@type": "Clip",
-          "name": "Deterministic Triad: GST vs Bank Statements vs ITR",
-          "startOffset": 490,
-          "url": "https://elesium.online/videos/bfsi-autonomous-loan-underwriting/?t=490"
-        },
-        {
-          "@type": "Clip",
-          "name": "Auto-Generating the Comprehensive CAM Report",
-          "startOffset": 855,
-          "url": "https://elesium.online/videos/bfsi-autonomous-loan-underwriting/?t=855"
-        },
-        {
-          "@type": "Clip",
-          "name": "Compliance, Audit Trails, and RBI Regulations",
-          "startOffset": 1110,
-          "url": "https://elesium.online/videos/bfsi-autonomous-loan-underwriting/?t=1110"
-        }
-      ]
-    },
-    {
       "@type": "TechArticle",
       "headline": "Autonomous Loan Underwriting Architecture: Processing 100-Page Financial Documents in 18 Minutes",
       "description": "A technical breakdown of Elesium's production loan underwriting pipeline deployed for an Indian NBFC. Learn how custom Vision-Language extraction models and multi-agent reconciliation cross-verify GST returns, bank statements, and ITR filings to auto-generate Credit Appraisal Memos (CAMs) with audited accuracy.",
       "author": {
         "@type": "Organization",
         "name": "Elesium AI Systems Architecture Team",
-        "url": "https://elesium.online"
+        "url": "https://elesium.online/"
       },
       "publisher": {
         "@type": "Organization",
         "name": "Elesium",
-        "url": "https://elesium.online"
+        "url": "https://elesium.online/"
       },
       "mainEntityOfPage": "https://elesium.online/videos/bfsi-autonomous-loan-underwriting/",
       "datePublished": "2026-03-25T14:00:00+05:30",
@@ -698,20 +642,15 @@
   </header>
 
   <main id="main-content">
-    <!-- Video Player Container -->
-    <section class="video-cinema-container" style="margin-bottom:2.5rem;background:#000000;border-radius:0.75rem;overflow:hidden;box-shadow:0 10px 25px -5px rgba(0,0,0,0.3);">
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/p9s487k211"
-          title="Autonomous Loan Underwriting Architecture: Processing 100-Page Financial Documents in 18 Minutes"
-          style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+    <!-- Architecture Walkthrough Summary Container -->
+    <section class="architecture-walkthrough-container" style="margin-bottom:2.5rem;background:#0f172a;border:1px solid #1e293b;border-radius:0.75rem;overflow:hidden;box-shadow:0 10px 25px -5px rgba(0,0,0,0.2);">
+      <div style="padding:1.75rem 1.5rem;color:#e2e8f0;">
+        <div style="font-size:0.75rem;font-family:monospace;color:#38bdf8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">Technical Architecture Walkthrough &amp; Engineering Dossier</div>
+        <p style="margin:0;color:#cbd5e1;line-height:1.6;font-size:0.95rem;">Complete multi-stage deployment blueprint, target operational metrics, milestone breakdown, and technical engineering transcript for <strong>BFSI &amp; Non-Banking Financial Corporations</strong>.</p>
       </div>
-      <div style="padding:0.75rem 1rem;background:#111827;color:#9ca3af;font-size:0.75rem;font-family:monospace;display:flex;justify-content:space-between;align-items:center;">
-        <span>Direct Canonical Stream: <a href="https://elesium.online/videos/bfsi-autonomous-loan-underwriting" style="color:#38bdf8;text-decoration:none;">https://elesium.online/videos/bfsi-autonomous-loan-underwriting</a></span>
-        <span>Duration: 21:05</span>
+      <div style="padding:0.75rem 1.5rem;background:#020617;color:#94a3b8;font-size:0.75rem;font-family:monospace;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1e293b;">
+        <span>Canonical Dossier: <a href="https://elesium.online/videos/bfsi-autonomous-loan-underwriting/" style="color:#38bdf8;text-decoration:none;">https://elesium.online/videos/bfsi-autonomous-loan-underwriting/</a></span>
+        <span>Walkthrough Scope: 21:05</span>
       </div>
     </section>
 

@@ -8,7 +8,6 @@
 # 1. DEFAULT DIRECTIVES FOR STANDARD CRAWLERS
 # ------------------------------------------------------------------------------
 User-agent: *
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
@@ -16,32 +15,26 @@ Allow: /
 # 2. TRADITIONAL ORGANIC SEARCH SPIDERS (FULL ACCESS)
 # ------------------------------------------------------------------------------
 User-agent: Googlebot
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 User-agent: Bingbot
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 User-agent: DuckDuckBot
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 User-agent: Slurp
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 User-agent: YandexBot
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 User-agent: Baiduspider
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
@@ -50,42 +43,35 @@ Allow: /
 # ------------------------------------------------------------------------------
 # OpenAI Real-Time Search & RAG Citation Agent (SearchGPT)
 User-agent: OAI-SearchBot
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 # ChatGPT Real-Time User Navigation & Browsing
 User-agent: ChatGPT-User
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 # Perplexity Pro Real-Time Retrieval & Citation Ingestion
 User-agent: PerplexityBot
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 # Anthropic Claude Real-Time Citation Retrieval
 User-agent: ClaudeBot
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 # Apple Intelligence & Spotlight Generative Search
 User-agent: Applebot
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 User-agent: Applebot-Extended
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
 # Meta AI Live Search & Citation Ingress
 User-agent: Meta-ExternalAgent
-Disallow: /embed/
 Disallow: /api/internal/
 Allow: /
 
@@ -125,7 +111,6 @@ Disallow: /
 Sitemap: https://elesium.online/sitemap.xml
 Sitemap: https://elesium.online/sitemap-core.xml
 Sitemap: https://elesium.online/sitemap-solutions.xml
-Sitemap: https://elesium.online/sitemap-videos.xml
 
 # ------------------------------------------------------------------------------
 # 6. MACHINE-READABLE LLM & AUTONOMOUS AGENT CONTEXT DISCOVERY ENDPOINTS

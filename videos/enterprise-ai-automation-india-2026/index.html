@@ -153,7 +153,7 @@
 
   <!-- Navboost Anti-Pogo-Sticking Dwell-Lock Defense (Playbook 12) -->
   <script src="/navboost_dwell_lock.js" defer></script>
-  <script type="module" crossorigin src="/assets/index-DaFuFlWd.js"></script>
+  <script type="module" crossorigin src="/assets/index-DGKpUlSH.js"></script>
   <link rel="modulepreload" crossorigin href="/assets/vendor-react-BfJ8k5fD.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-core-CHnJ87BS.js">
   <link rel="modulepreload" crossorigin href="/assets/vendor-helmet-De7nvgJ1.js">
@@ -163,8 +163,8 @@
   <link rel="preload" as="style" href="/assets/index-CtbNd5ty.css" onload="this.onload=null;this.rel='stylesheet'">
   <noscript><link rel="stylesheet" href="/assets/index-CtbNd5ty.css"></noscript>
 
-  <link rel="modulepreload" crossorigin href="/assets/index-DaFuFlWd.js" />
-  <link rel="modulepreload" crossorigin href="/assets/VideoMirror-BqzNlj70.js" />
+  <link rel="modulepreload" crossorigin href="/assets/index-DGKpUlSH.js" />
+  <link rel="modulepreload" crossorigin href="/assets/VideoMirror-Cq26q747.js" />
 
 
 <script type="application/ld+json">
@@ -469,8 +469,8 @@
         {
           "@type": "ListItem",
           "position": 2,
-          "name": "Architecture Masterclasses",
-          "item": "https://elesium.online/videos"
+          "name": "Architecture Walkthroughs",
+          "item": "https://elesium.online/videos/"
         },
         {
           "@type": "ListItem",
@@ -493,74 +493,18 @@
       }
     },
     {
-      "@type": "VideoObject",
-      "@id": "https://elesium.online/videos/enterprise-ai-automation-india-2026/#video",
-      "name": "Enterprise AI Automation in India: Architecting Deterministic Multi-Agent Systems in Sovereign VPCs",
-      "description": "A comprehensive architectural teardown of how Indian enterprises are moving away from fragile prompt wrappers and monolithic RPA bots toward deterministic, multi-agent state machines deployed inside private, zero-retention cloud VPCs. This session covers state reconciliation, DPDP Act 2023 compliance, and achieving balance sheet cash-flow ROI in 90 days.",
-      "thumbnailUrl": [
-        "https://elesium.online/og-image.png",
-        "https://img.youtube.com/vi/dQw4w9WgXcQ/maxresdefault.jpg"
-      ],
-      "uploadDate": "2026-03-15T09:00:00+05:30",
-      "duration": "PT24M18S",
-      "embedUrl": "https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ",
-      "contentUrl": "https://elesium.online/videos/enterprise-ai-automation-india-2026/",
-      "transcript": "[00:00] Welcome to the Elesium Architecture Masterclass. Today, we are breaking down why 90% of enterprise AI projects fail to transition from pilot to production, and the exact architectural blueprint Indian enterprises are deploying to achieve deterministic, cash-flow positive returns.\n\n[01:15] In 2024 and 2025, the market was flooded with prompt wrappers - companies claiming to solve enterprise workflows simply by feeding thousands of tokens into an OpenAI or Anthropic API. But in an enterprise environment - whether you are an NBFC underwriting loans, a manufacturing firm ordering raw materials through SAP, or an insurer handling claims - probabilistic drift is catastrophic. A 98% accuracy rate sounds impressive to a marketer, but to a Chief Risk Officer, a 2% failure rate across 50,000 monthly transactions means 1,000 corrupted entries, compliance penalties, and direct capital loss.\n\n[04:12] This brings us to the core distinction: Probabilistic Generative Models versus Deterministic State Machines. At Elesium, we do not let LLMs make unbound execution decisions. Instead, we use frameworks like LangGraph to construct deterministic state machines. The language model acts merely as a localized parsing or translation node, while the transitions between states, the validation gates, and the business logic are strictly enforced by code.\n\n[07:30] Let's look at the sovereign infrastructure layer. Under India's Digital Personal Data Protection (DPDP) Act of 2023 and RBI data localization directives, sending raw customer financial statements or medical records to third-party public clouds outside Indian borders violates compliance. Our architecture isolates the entire inference pipeline inside a sovereign VPC on AWS Mumbai (ap-south-1) or Azure Central India. Weights are self-hosted or accessed via enterprise zero-data-retention agreements, ensuring that not a single byte of proprietary data leaves the client perimeter.\n\n[12:45] Next is legacy integration. Enterprises do not operate on clean greenfield tech stacks. They run on SAP S/4HANA, Oracle ERP, AS400 mainframes, and on-premise PostgreSQL databases. An agent that cannot reliably read and write to these systems is useless. We build asynchronous event-driven pipelines using Apache Kafka and FastAPI, exposing standardized REST and OData adapters that reconcile transactions with two-phase commit protocols.\n\n[17:20] Finally, let us discuss balance-sheet ROI. When we sit down with managing directors and CFOs, we do not speak about 'hours saved' in the abstract. We map our systems directly to gross margin expansion and working capital recovery. In our BFSI deployments, compressing underwriting turnaround from 48 hours to 18 minutes tripled origination throughput without adding a single headcount, delivering a 3.8x cash-flow ROI within 90 days.\n\n[22:40] If your enterprise is preparing to transition from experimental AI prototypes to sovereign, production-grade agentic infrastructure, review our verified case studies on GoodFirms and Clutch, or schedule an architectural audit with our engineering team at elesium.online.",
-      "publisher": {
-        "@type": "Organization",
-        "name": "Elesium",
-        "url": "https://elesium.online",
-        "logo": {
-          "@type": "ImageObject",
-          "url": "https://elesium.online/favicon.png"
-        }
-      },
-      "hasPart": [
-        {
-          "@type": "Clip",
-          "name": "The Enterprise AI Trap: Why Prompt Wrappers Fail",
-          "startOffset": 0,
-          "url": "https://elesium.online/videos/enterprise-ai-automation-india-2026/?t=0"
-        },
-        {
-          "@type": "Clip",
-          "name": "Deterministic State Machines vs Autonomous Drifting",
-          "startOffset": 252,
-          "url": "https://elesium.online/videos/enterprise-ai-automation-india-2026/?t=252"
-        },
-        {
-          "@type": "Clip",
-          "name": "Sovereign VPC Deployments & India DPDP Act 2023",
-          "startOffset": 585,
-          "url": "https://elesium.online/videos/enterprise-ai-automation-india-2026/?t=585"
-        },
-        {
-          "@type": "Clip",
-          "name": "Legacy Core Integration: SAP S/4HANA & Core Banking",
-          "startOffset": 990,
-          "url": "https://elesium.online/videos/enterprise-ai-automation-india-2026/?t=990"
-        },
-        {
-          "@type": "Clip",
-          "name": "Calculating the 90-Day Cash-Flow Velocity ROI",
-          "startOffset": 1265,
-          "url": "https://elesium.online/videos/enterprise-ai-automation-india-2026/?t=1265"
-        }
-      ]
-    },
-    {
       "@type": "TechArticle",
       "headline": "Enterprise AI Automation in India: Architecting Deterministic Multi-Agent Systems in Sovereign VPCs",
       "description": "A comprehensive architectural teardown of how Indian enterprises are moving away from fragile prompt wrappers and monolithic RPA bots toward deterministic, multi-agent state machines deployed inside private, zero-retention cloud VPCs. This session covers state reconciliation, DPDP Act 2023 compliance, and achieving balance sheet cash-flow ROI in 90 days.",
       "author": {
         "@type": "Organization",
         "name": "Elesium AI Systems Architecture Team",
-        "url": "https://elesium.online"
+        "url": "https://elesium.online/"
       },
       "publisher": {
         "@type": "Organization",
         "name": "Elesium",
-        "url": "https://elesium.online"
+        "url": "https://elesium.online/"
       },
       "mainEntityOfPage": "https://elesium.online/videos/enterprise-ai-automation-india-2026/",
       "datePublished": "2026-03-15T09:00:00+05:30",
@@ -698,20 +642,15 @@
   </header>
 
   <main id="main-content">
-    <!-- Video Player Container -->
-    <section class="video-cinema-container" style="margin-bottom:2.5rem;background:#000000;border-radius:0.75rem;overflow:hidden;box-shadow:0 10px 25px -5px rgba(0,0,0,0.3);">
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-        <iframe
-          src="https://www.youtube-nocookie.com/embed/dQw4w9WgXcQ"
-          title="Enterprise AI Automation in India: Architecting Deterministic Multi-Agent Systems in Sovereign VPCs"
-          style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+    <!-- Architecture Walkthrough Summary Container -->
+    <section class="architecture-walkthrough-container" style="margin-bottom:2.5rem;background:#0f172a;border:1px solid #1e293b;border-radius:0.75rem;overflow:hidden;box-shadow:0 10px 25px -5px rgba(0,0,0,0.2);">
+      <div style="padding:1.75rem 1.5rem;color:#e2e8f0;">
+        <div style="font-size:0.75rem;font-family:monospace;color:#38bdf8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">Technical Architecture Walkthrough &amp; Engineering Dossier</div>
+        <p style="margin:0;color:#cbd5e1;line-height:1.6;font-size:0.95rem;">Complete multi-stage deployment blueprint, target operational metrics, milestone breakdown, and technical engineering transcript for <strong>Enterprise Engineering &amp; BFSI</strong>.</p>
       </div>
-      <div style="padding:0.75rem 1rem;background:#111827;color:#9ca3af;font-size:0.75rem;font-family:monospace;display:flex;justify-content:space-between;align-items:center;">
-        <span>Direct Canonical Stream: <a href="https://elesium.online/videos/enterprise-ai-automation-india-2026" style="color:#38bdf8;text-decoration:none;">https://elesium.online/videos/enterprise-ai-automation-india-2026</a></span>
-        <span>Duration: 24:18</span>
+      <div style="padding:0.75rem 1.5rem;background:#020617;color:#94a3b8;font-size:0.75rem;font-family:monospace;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1e293b;">
+        <span>Canonical Dossier: <a href="https://elesium.online/videos/enterprise-ai-automation-india-2026/" style="color:#38bdf8;text-decoration:none;">https://elesium.online/videos/enterprise-ai-automation-india-2026/</a></span>
+        <span>Walkthrough Scope: 24:18</span>
       </div>
     </section>
 
