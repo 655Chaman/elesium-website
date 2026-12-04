@@ -436,26 +436,6 @@ def build_faceted_html_page(
   <script type="application/ld+json">
 {json.dumps(json_ld_graph, indent=2)}
   </script>
-
-  <!-- Navboost Anti-Pogo-Sticking Dwell-Lock (Dual-Mounted) -->
-  <script>
-    (function(){{
-      window.__elesium_dwell_start = Date.now();
-      function recordDwell(){{
-        var dwell = Math.round((Date.now() - window.__elesium_dwell_start) / 1000);
-        if (navigator.sendBeacon) {{
-          var data = new FormData();
-          data.append('dwell_seconds', dwell);
-          data.append('url', window.location.href);
-          navigator.sendBeacon('/api/telemetry/dwell', data);
-        }}
-      }}
-      window.addEventListener('beforeunload', recordDwell);
-      document.addEventListener('visibilitychange', function(){{
-        if (document.visibilityState === 'hidden') recordDwell();
-      }});
-    }})();
-  </script>
 </head>
 <body style="margin: 0; padding: 0; background-color: #020617; color: #f8fafc; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;">
   

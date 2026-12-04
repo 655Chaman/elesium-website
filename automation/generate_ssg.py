@@ -9115,11 +9115,10 @@ def render_video_gallery_semantic_html(videos):
 
 def render_video_detail_semantic_html(video):
     """
-    Renders comprehensive semantic HTML DOM for /videos/:slug.
-    Includes:
+    Renders comprehensive semantic HTML DOM for /videos/:slug architecture walkthroughs:
     - Metadata header (industry, duration, upload date)
     - H1 and Executive Summary
-    - Video Cinema Section (embed iframe representation, schema-aligned contentUrl/embedUrl)
+    - Architecture Walkthrough Summary Card (canonical blueprint, schema-aligned TechArticle)
     - Audited ROI Metric Cards
     - Multi-stage System Architecture Blueprint (Stage 01, 02, 03)
     - Key Moments timestamp table
@@ -9133,9 +9132,7 @@ def render_video_detail_semantic_html(video):
     category = html.escape(video.get("category", "System Architecture"))
     duration = html.escape(video.get("duration", "20:00"))
     upload_date = html.escape(str(video.get("uploadDate", "2026-03-15")).split("T")[0])
-    youtube_id = html.escape(video.get("youtubeId", "dQw4w9WgXcQ"))
-    embed_url = f"https://www.youtube-nocookie.com/embed/{youtube_id}" if youtube_id else f"https://elesium.online/embed/{slug}"
-    content_url = f"https://elesium.online/videos/{slug}"
+    content_url = f"https://elesium.online/videos/{slug}/"
 
     # ROI metrics
     metrics = video.get("roiMetrics", [])
@@ -9197,20 +9194,15 @@ def render_video_detail_semantic_html(video):
   </header>
 
   <main id="main-content">
-    <!-- Video Player Container -->
-    <section class="video-cinema-container" style="margin-bottom:2.5rem;background:#000000;border-radius:0.75rem;overflow:hidden;box-shadow:0 10px 25px -5px rgba(0,0,0,0.3);">
-      <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;">
-        <iframe
-          src="{embed_url}"
-          title="{title}"
-          style="position:absolute;top:0;left:0;width:100%;height:100%;border:0;"
-          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-          allowfullscreen
-        ></iframe>
+    <!-- Architecture Walkthrough Summary Container -->
+    <section class="architecture-walkthrough-container" style="margin-bottom:2.5rem;background:#0f172a;border:1px solid #1e293b;border-radius:0.75rem;overflow:hidden;box-shadow:0 10px 25px -5px rgba(0,0,0,0.2);">
+      <div style="padding:1.75rem 1.5rem;color:#e2e8f0;">
+        <div style="font-size:0.75rem;font-family:monospace;color:#38bdf8;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;">Technical Architecture Walkthrough &amp; Engineering Dossier</div>
+        <p style="margin:0;color:#cbd5e1;line-height:1.6;font-size:0.95rem;">Complete multi-stage deployment blueprint, target operational metrics, milestone breakdown, and technical engineering transcript for <strong>{industry}</strong>.</p>
       </div>
-      <div style="padding:0.75rem 1rem;background:#111827;color:#9ca3af;font-size:0.75rem;font-family:monospace;display:flex;justify-content:space-between;align-items:center;">
-        <span>Direct Canonical Stream: <a href="{content_url}" style="color:#38bdf8;text-decoration:none;">{content_url}</a></span>
-        <span>Duration: {duration}</span>
+      <div style="padding:0.75rem 1.5rem;background:#020617;color:#94a3b8;font-size:0.75rem;font-family:monospace;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #1e293b;">
+        <span>Canonical Dossier: <a href="{content_url}" style="color:#38bdf8;text-decoration:none;">{content_url}</a></span>
+        <span>Walkthrough Scope: {duration}</span>
       </div>
     </section>
 
@@ -9509,6 +9501,17 @@ def ensure_main_landmark(html_str: str) -> str:
         count=1,
     )
 
+def _normalize_internal_trailing_slashes(html_str: str) -> str:
+    """Ensure directory-based internal href="/..." links end with '/' so they match canonical URLs."""
+    def _fix_href(m):
+        prefix, path, suffix, quote = m.group(1), m.group(2), m.group(3) or "", m.group(4)
+        last_seg = path.rsplit("/", 1)[-1]
+        if path.endswith("/") or "." in last_seg:
+            return m.group(0)
+        return f"{prefix}{path}/{suffix}{quote}"
+
+    return re.sub(r'(href=["\'])(/[a-zA-Z0-9][a-zA-Z0-9_/-]*)([?#][^"\']*)?(["\'])', _fix_href, html_str)
+
 def finalize_html_output(html_str: str, canonical_url: str) -> str:
     html_str = (
         html_str.replace("\u2014", " - ")
@@ -9518,6 +9521,7 @@ def finalize_html_output(html_str: str, canonical_url: str) -> str:
         .replace("&#8211;", "-")
         .replace("&ndash;", "-")
     )
+    html_str = _normalize_internal_trailing_slashes(html_str)
     html_str = ensure_main_landmark(html_str)
     html_str = consolidate_and_canonicalize_json_ld(html_str, canonical_url)
     return html_str
@@ -11130,25 +11134,21 @@ def generate_ssg():
         print(f"Generated SSG for: /compare/{b_slug}")
     print("✅ SSG complete for architecture battlecards.")
 
-    print("Starting SSG Generation for video routes...")
+    print("Starting SSG Generation for architecture walkthrough routes...")
     videos = load_all_videos()
-    print(f"Loaded {len(videos)} video masterclasses and scripts for SSG pre-rendering.")
+    print(f"Loaded {len(videos)} architecture walkthrough dossiers for SSG pre-rendering.")
 
-    # 1. Individual Video Detail Pages (/videos/:slug)
+    # 1. Individual Walkthrough Detail Pages (/videos/:slug/)
     for video in videos:
         v_slug = video.get("slug")
         v_title = video.get("title", "Architecture Masterclass")
         v_desc = video.get("executiveSummary", "")
         v_canonical = f"https://elesium.online/videos/{v_slug}/"
-        v_youtube_id = video.get("youtubeId", "dQw4w9WgXcQ")
-        v_duration_iso = video.get("durationIso", "PT20M")
         v_upload_date = video.get("uploadDate", "2026-03-15T09:00:00+05:30")
-        v_transcript = video.get("fullTranscript", "").strip()
 
         v_out_dir = DIST_DIR / "videos" / v_slug
         v_out_dir.mkdir(parents=True, exist_ok=True)
         v_out_file = v_out_dir / "index.html"
-        v_direct_file = DIST_DIR / "videos" / f"{v_slug}.html"
 
         v_seo_title = compact_seo_title(v_title)
         v_html = base_html
@@ -11171,43 +11171,10 @@ def generate_ssg():
         else:
             v_html = v_html.replace('<div id="root"></div>', f'<div id="root">{v_semantic}</div>')
 
-        # Rich VideoObject, TechArticle, and BreadcrumbList schemas
+        # Rich TechArticle and BreadcrumbList schemas (omit synthetic VideoObject/fake embeds)
         video_schema = {
             "@context": "https://schema.org",
             "@graph": [
-                {
-                    "@type": "VideoObject",
-                    "@id": f"{v_canonical}#video",
-                    "name": v_title,
-                    "description": v_desc,
-                    "thumbnailUrl": [
-                        "https://elesium.online/og-image.png",
-                        f"https://img.youtube.com/vi/{v_youtube_id}/maxresdefault.jpg"
-                    ],
-                    "uploadDate": v_upload_date,
-                    "duration": v_duration_iso,
-                    "embedUrl": f"https://www.youtube-nocookie.com/embed/{v_youtube_id}",
-                    "contentUrl": v_canonical,
-                    "transcript": v_transcript,
-                    "publisher": {
-                        "@type": "Organization",
-                        "name": "Elesium",
-                        "url": "https://elesium.online",
-                        "logo": {
-                            "@type": "ImageObject",
-                            "url": "https://elesium.online/favicon.png"
-                        }
-                    },
-                    "hasPart": [
-                        {
-                            "@type": "Clip",
-                            "name": km.get("title", ""),
-                            "startOffset": km.get("seconds", 0),
-                            "url": f"{v_canonical}?t={km.get('seconds', 0)}"
-                        }
-                        for km in video.get("keyMoments", [])
-                    ]
-                },
                 {
                     "@type": "TechArticle",
                     "headline": v_title,
@@ -11215,12 +11182,12 @@ def generate_ssg():
                     "author": {
                         "@type": "Organization",
                         "name": "Elesium AI Systems Architecture Team",
-                        "url": "https://elesium.online"
+                        "url": "https://elesium.online/"
                     },
                     "publisher": {
                         "@type": "Organization",
                         "name": "Elesium",
-                        "url": "https://elesium.online"
+                        "url": "https://elesium.online/"
                     },
                     "mainEntityOfPage": v_canonical,
                     "datePublished": v_upload_date,
@@ -11241,8 +11208,8 @@ def generate_ssg():
                         {
                             "@type": "ListItem",
                             "position": 2,
-                            "name": "Architecture Masterclasses",
-                            "item": "https://elesium.online/videos"
+                            "name": "Architecture Walkthroughs",
+                            "item": "https://elesium.online/videos/"
                         },
                         {
                             "@type": "ListItem",
@@ -11261,18 +11228,16 @@ def generate_ssg():
         v_html = v_html.replace("</head>", "\n" + "\n".join(v_injections) + "\n</head>")
 
         v_out_file.write_text(finalize_html_output(v_html, v_canonical), encoding="utf-8")
-        v_direct_file.write_text(finalize_html_output(v_html, v_canonical), encoding="utf-8")
-        print(f"Generated SSG for: /videos/{v_slug}")
+        print(f"Generated SSG for: /videos/{v_slug}/")
 
-    # 2. Video Gallery Route (/videos)
+    # 2. Walkthrough Hub Route (/videos/)
     gallery_canonical = "https://elesium.online/videos/"
-    gallery_title = "Enterprise AI Video Masterclasses | Elesium"
-    gallery_desc = "Watch technical engineering breakdowns on deterministic multi-agent systems, sovereign private VPC deployments, and production enterprise workflows by Elesium."
+    gallery_title = "Enterprise AI Architecture Walkthroughs | Elesium"
+    gallery_desc = "Technical engineering breakdowns on deterministic multi-agent systems, sovereign private VPC deployments, and production enterprise workflows by Elesium."
 
     gallery_out_dir = DIST_DIR / "videos"
     gallery_out_dir.mkdir(parents=True, exist_ok=True)
     gallery_out_file = gallery_out_dir / "index.html"
-    gallery_direct_file = DIST_DIR / "videos.html"
 
     gallery_html = base_html
     gallery_html = re.sub(r"<title>.*?</title>", f"<title>{gallery_title}</title>", gallery_html)
@@ -11299,13 +11264,13 @@ def generate_ssg():
             {
                 "@type": "CollectionPage",
                 "@id": f"{gallery_canonical}#collection",
-                "name": "Enterprise AI Architecture Masterclasses & Video Teardowns",
+                "name": "Enterprise AI Architecture Masterclasses & Technical Walkthroughs",
                 "description": gallery_desc,
                 "url": gallery_canonical,
                 "publisher": {
                     "@type": "Organization",
                     "name": "Elesium",
-                    "url": "https://elesium.online"
+                    "url": "https://elesium.online/"
                 },
                 "mainEntity": {
                     "@type": "ItemList",
@@ -11313,7 +11278,7 @@ def generate_ssg():
                         {
                             "@type": "ListItem",
                             "position": i + 1,
-                            "url": f"https://elesium.online/videos/{v['slug']}",
+                            "url": f"https://elesium.online/videos/{v['slug']}/",
                             "name": v["title"]
                         }
                         for i, v in enumerate(videos)
@@ -11332,7 +11297,7 @@ def generate_ssg():
                     {
                         "@type": "ListItem",
                         "position": 2,
-                        "name": "Architecture Masterclasses",
+                        "name": "Architecture Walkthroughs",
                         "item": gallery_canonical
                     }
                 ]
@@ -11346,9 +11311,8 @@ def generate_ssg():
     gallery_html = gallery_html.replace("</head>", "\n" + "\n".join(gallery_injections) + "\n</head>")
 
     gallery_out_file.write_text(finalize_html_output(gallery_html, gallery_canonical), encoding="utf-8")
-    gallery_direct_file.write_text(finalize_html_output(gallery_html, gallery_canonical), encoding="utf-8")
-    print("Generated SSG for: /videos (Gallery)")
-    print("✅ SSG complete for video routes.")
+    print("Generated SSG for: /videos/ (Gallery)")
+    print("✅ SSG complete for walkthrough routes.")
 
     print("Starting SSG Generation for static pages...")
     static_pages = {
@@ -12149,13 +12113,6 @@ def generate_ssg():
                             "url": canonical_url,
                             "publisher": {"@id": "https://elesium.online/#organization"},
                             "description": "Autonomous multi-agent orchestration engine and sovereign private VPC deployment platform for enterprise workflows.",
-                            "aggregateRating": {
-                                "@type": "AggregateRating",
-                                "ratingValue": "4.9",
-                                "reviewCount": "128",
-                                "bestRating": "5",
-                                "worstRating": "1"
-                            },
                             "offers": {
                                 "@type": "Offer",
                                 "price": "150000",

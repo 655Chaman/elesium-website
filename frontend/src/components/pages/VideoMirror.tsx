@@ -147,43 +147,10 @@ export default function VideoMirror() {
         setModalVideo(null);
     };
 
-    // Build comprehensive VideoObject JSON-LD Schema conforming to Google Search Central
+    // Build clean TechArticle & BreadcrumbList JSON-LD Schema
     const videoSchema = {
         "@context": "https://schema.org",
         "@graph": [
-            {
-                "@type": "VideoObject",
-                "@id": `https://elesium.online/videos/${activeVideo.slug}/#video`,
-                "name": activeVideo.title,
-                "description": activeVideo.executiveSummary,
-                "thumbnailUrl": [
-                    activeVideo.heroImage || `https://elesium.online/video_thumbnails/${activeVideo.slug}.jpg`,
-                    `https://elesium.online/video_thumbnails/${activeVideo.slug}.jpg`,
-                    `https://elesium.online/og-image.png`
-                ],
-                "uploadDate": activeVideo.uploadDate,
-                "duration": activeVideo.durationIso,
-                "embedUrl": `https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}`,
-                "contentUrl": `https://elesium.online/videos/${activeVideo.slug}/`,
-                "transcript": activeVideo.fullTranscript,
-                "publisher": {
-                    "@type": "Organization",
-                    "name": "Elesium",
-                    "url": "https://elesium.online/",
-                    "logo": {
-                        "@type": "ImageObject",
-                        "url": "https://elesium.online/assets/logo-square.png",
-                        "width": "512",
-                        "height": "512"
-                    }
-                },
-                "hasPart": activeVideo.keyMoments.map((km) => ({
-                    "@type": "Clip",
-                    "name": km.title,
-                    "startOffset": km.seconds,
-                    "url": `https://elesium.online/videos/${activeVideo.slug}/?t=${km.seconds}`
-                }))
-            },
             {
                 "@type": "TechArticle",
                 "headline": activeVideo.title,
@@ -212,7 +179,7 @@ export default function VideoMirror() {
                     {
                         "@type": "ListItem",
                         "position": 2,
-                        "name": "Architecture Video Vault",
+                        "name": "Architecture Walkthroughs",
                         "item": "https://elesium.online/videos/"
                     },
                     {
@@ -229,13 +196,13 @@ export default function VideoMirror() {
     return (
         <div className="min-h-screen bg-white dark:bg-black text-black dark:text-white pt-24 pb-20 selection:bg-neutral-200 dark:selection:bg-neutral-800">
             <Helmet>
-                <title>{activeVideo.title} | Elesium Video Vault</title>
+                <title>{activeVideo.title} | Elesium Architecture Walkthroughs</title>
                 <meta name="description" content={activeVideo.executiveSummary} />
                 <link rel="canonical" href={`https://elesium.online/videos/${activeVideo.slug}/`} />
                 <meta property="og:title" content={`${activeVideo.title} | Elesium`} />
                 <meta property="og:description" content={activeVideo.executiveSummary} />
                 <meta property="og:url" content={`https://elesium.online/videos/${activeVideo.slug}/`} />
-                <meta property="og:type" content="video.other" />
+                <meta property="og:type" content="article" />
                 <meta property="og:image" content={activeVideo.heroImage || "https://elesium.online/og-image.png"} />
                 <meta name="twitter:card" content="summary_large_image" />
                 <meta name="twitter:title" content={`${activeVideo.title} | Elesium`} />
@@ -296,26 +263,34 @@ export default function VideoMirror() {
                         </p>
                     </div>
 
-                    {/* Cinema Player Container */}
-                    <div className="relative rounded-[28px] overflow-hidden border border-neutral-200 dark:border-white/10 bg-black mb-8">
-                        <div className="aspect-video w-full relative">
-                            <iframe
-                                className="w-full h-full"
-                                src={`https://www.youtube-nocookie.com/embed/${activeVideo.youtubeId}?rel=0&modestbranding=1`}
-                                title={activeVideo.title}
-                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                allowFullScreen
-                            />
+                    {/* Architecture Dossier Briefing Container */}
+                    <div className="relative rounded-[28px] overflow-hidden border border-neutral-200 dark:border-white/10 bg-neutral-950 mb-8">
+                        <div className="p-6 sm:p-8 flex flex-col gap-4">
+                            <div className="text-xs font-mono uppercase tracking-wider text-neutral-400">
+                                Technical Architecture Walkthrough &bull; {activeVideo.industry}
+                            </div>
+                            <p className="text-sm sm:text-base text-neutral-200 leading-relaxed max-w-3xl">
+                                {activeVideo.executiveSummary}
+                            </p>
+                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
+                                {activeVideo.architectureStages.map((st, idx) => (
+                                    <div key={idx} className="p-3.5 rounded-2xl bg-black/60 border border-white/10">
+                                        <div className="text-[10px] font-mono uppercase text-neutral-400">{st.stage}</div>
+                                        <div className="text-xs font-semibold text-white mt-0.5">{st.name}</div>
+                                        <div className="text-[11px] font-mono text-neutral-400 mt-1 truncate">{st.techStack}</div>
+                                    </div>
+                                ))}
+                            </div>
                         </div>
 
-                        {/* Top Overlay Badge on Video */}
+                        {/* Top Overlay Badge on Walkthrough */}
                         <div className="px-6 py-3.5 bg-neutral-950 dark:bg-black border-t border-white/10 flex flex-wrap items-center justify-between gap-4 text-xs font-mono">
                             <div className="flex items-center gap-2">
                                 <span className="inline-block w-1.5 h-1.5 rounded-full bg-white" />
                                 <span className="text-neutral-300">
                                     {activeVideo.videoType === 'short' 
-                                        ? '30s Vertical Architecture Breakdown | Sovereign AI Production' 
-                                        : 'Deterministic Sovereign VPC Engineering Masterclass'}
+                                        ? 'Concise Architecture Breakdown | Sovereign AI Production' 
+                                        : 'Deterministic Sovereign VPC Engineering Dossier'}
                                 </span>
                             </div>
 
@@ -324,7 +299,7 @@ export default function VideoMirror() {
                                 className="inline-flex items-center gap-1.5 text-white hover:underline font-semibold active:scale-[0.97] transition-transform"
                             >
                                 <Play className="w-3.5 h-3.5" />
-                                Launch Interactive Chapter Player
+                                Launch Interactive Chapter Walkthrough
                             </button>
                         </div>
                     </div>
@@ -532,7 +507,7 @@ export default function VideoMirror() {
                                 Explore All {videoMasterclasses.length} Architecture Breakdowns & Masterclasses
                             </h2>
                             <p className="text-sm text-neutral-600 dark:text-neutral-400 mt-1 max-w-2xl">
-                                Filter across 30-second vertical BOFU teardowns and deep masterclasses. Every asset features Google Search Central compliant VideoObject JSON-LD.
+                                Filter across concise vertical engineering teardowns and deep masterclass dossiers with structured TechArticle schema.
                             </p>
                         </div>
 
@@ -825,15 +800,11 @@ export default function VideoMirror() {
                                 </button>
                             </div>
 
-                            {/* Modal Video Player */}
-                            <div className="aspect-video w-full bg-black relative">
-                                <iframe
-                                    className="w-full h-full"
-                                    src={`https://www.youtube-nocookie.com/embed/${modalVideo.youtubeId}?autoplay=1&rel=0&modestbranding=1`}
-                                    title={modalVideo.title}
-                                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                                    allowFullScreen
-                                />
+                            {/* Modal Walkthrough Summary */}
+                            <div className="p-4 sm:p-6 bg-black text-white border-b border-white/10">
+                                <p className="text-xs sm:text-sm text-neutral-300 leading-relaxed">
+                                    {modalVideo.executiveSummary}
+                                </p>
                             </div>
 
                             {/* Modal Chapters Navigation */}

@@ -354,28 +354,7 @@ def generate_sitemap():
                 seen_video_slugs.add(slug)
                 raw_date = date_m.group(1) if date_m else fallback_date
                 dt = raw_date.split("T")[0] if "T" in raw_date else raw_date
-                yt_id = yt_m.group(1) if yt_m else ""
-                if not yt_id or yt_id == "dQw4w9WgXcQ":
-                    continue
-                dur_str = dur_m.group(1) if dur_m else "15:00"
-                dur_sec = 900
-                if ":" in dur_str:
-                    parts = dur_str.split(":")
-                    if len(parts) == 2:
-                        dur_sec = int(parts[0]) * 60 + int(parts[1])
-                hero = hero_m.group(1) if hero_m else f"https://img.youtube.com/vi/{yt_id}/maxresdefault.jpg"
-                desc = desc_m.group(1) if desc_m else "Enterprise AI Automation Architecture Masterclass."
                 video_entries.append((slug, dt))
-                video_sitemap_entries.append({
-                    "loc": f"{BASE_URL}/videos/{slug}/",
-                    "lastmod": dt,
-                    "title": title_m.group(1) if title_m else f"Enterprise AI Automation - {slug}",
-                    "description": desc,
-                    "thumbnail_loc": hero,
-                    "player_loc": f"https://www.youtube.com/embed/{yt_id}",
-                    "duration": dur_sec,
-                    "publication_date": raw_date
-                })
 
     manifest_path = VIDEO_SCRIPTS_DIR / "video_manifest.json"
     if manifest_path.exists():
@@ -387,29 +366,7 @@ def generate_sitemap():
                     seen_video_slugs.add(slug)
                     raw_date = item.get("uploadDate", fallback_date)
                     dt = raw_date.split("T")[0] if "T" in raw_date else raw_date
-                    yt_id = item.get("youtubeId", "")
-                    if not yt_id or yt_id == "dQw4w9WgXcQ":
-                        continue
-                    dur_str = item.get("duration", "0:30")
-                    dur_sec = 30
-                    if ":" in dur_str:
-                        parts = dur_str.split(":")
-                        if len(parts) == 2:
-                            dur_sec = int(parts[0]) * 60 + int(parts[1])
-                    hero = item.get("heroImage") or f"https://img.youtube.com/vi/{yt_id}/maxresdefault.jpg"
-                    desc = item.get("key_benefit") or item.get("keyword") or "Autonomous Enterprise AI Workflow Blueprint."
-                    title = item.get("title") or f"{item.get('keyword', slug)} | Elesium"
                     video_entries.append((slug, dt))
-                    video_sitemap_entries.append({
-                        "loc": f"{BASE_URL}/videos/{slug}/",
-                        "lastmod": dt,
-                        "title": title,
-                        "description": desc,
-                        "thumbnail_loc": hero,
-                        "player_loc": f"https://www.youtube.com/embed/{yt_id}",
-                        "duration": dur_sec,
-                        "publication_date": raw_date
-                    })
         except Exception as e:
             print(f"Notice reading {manifest_path}: {e}")
 
@@ -432,10 +389,15 @@ def generate_sitemap():
         "lastmod": video_mirror_date
     })
 
-    # Note: Video detail pages (/videos/{slug}/) are exclusively housed in sitemap-videos.xml
-    # with full Google Video XML schema (player_loc, thumbnail_loc, duration, publication_date)
-    # to maintain strict 0-duplicate separation across the sitemapindex.
-    print(f"Mapped {len(video_sitemap_entries)} video masterclasses with rich Google Video schema for sitemap-videos.xml.")
+    # Add curated architecture walkthrough pages (/videos/{slug}/) directly to sitemap-core.xml
+    for v_slug, v_dt in video_entries:
+        core_urls.append({
+            "loc": f"{BASE_URL}/videos/{v_slug}/",
+            "priority": "0.7",
+            "changefreq": "monthly",
+            "lastmod": v_dt
+        })
+    print(f"Mapped {len(video_entries)} architecture walkthrough pages into sitemap-core.xml (retired synthetic sitemap-videos.xml).")
 
     # Read dynamic solution slugs (System 2 Compact Keywords)
     # If retained_solution_slugs.json exists, load ONLY the 100 retained enterprise solutions
@@ -543,14 +505,13 @@ def generate_sitemap():
     SITEMAP_SOLUTIONS_PATH.write_text(build_urlset_xml(solution_urls), encoding="utf-8")
     print(f"✅ sitemap-solutions.xml generated with {len(solution_urls)} solution URLs.")
 
-    # 3. Write sitemap-videos.xml (Google Video Search Compliant)
-    SITEMAP_VIDEOS_PATH.write_text(build_video_sitemap_xml(video_sitemap_entries), encoding="utf-8")
-    print(f"✅ sitemap-videos.xml generated with {len(video_sitemap_entries)} Google Video schema URLs.")
+    # 3. Clean up retired fake video sitemap if present
+    if SITEMAP_VIDEOS_PATH.exists():
+        SITEMAP_VIDEOS_PATH.unlink()
 
     # 4. Write master sitemapindex to sitemap.xml with max(lastmod) rollup
     max_core_lastmod = max(u["lastmod"] for u in core_urls)
     max_solutions_lastmod = max(u["lastmod"] for u in solution_urls)
-    max_videos_lastmod = max(v["lastmod"] for v in video_sitemap_entries) if video_sitemap_entries else fallback_date
 
     sitemap_index_xml = f"""<?xml version="1.0" encoding="UTF-8"?>
 <sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
@@ -562,17 +523,12 @@ def generate_sitemap():
     <loc>{BASE_URL}/sitemap-solutions.xml</loc>
     <lastmod>{max_solutions_lastmod}</lastmod>
   </sitemap>
-  <sitemap>
-    <loc>{BASE_URL}/sitemap-videos.xml</loc>
-    <lastmod>{max_videos_lastmod}</lastmod>
-  </sitemap>
 </sitemapindex>
 """
     SITEMAP_PATH.write_text(sitemap_index_xml.strip() + "\n", encoding="utf-8")
-    print(f"✅ Master sitemap.xml index successfully generated with 3 sub-sitemaps ({len(core_urls) + len(solution_urls) + len(video_sitemap_entries)} total URLs).")
+    print(f"✅ Master sitemap.xml index successfully generated with 2 sub-sitemaps ({len(core_urls) + len(solution_urls)} total URLs).")
     print(f"   - sitemap-core.xml lastmod: {max_core_lastmod}")
     print(f"   - sitemap-solutions.xml lastmod: {max_solutions_lastmod}")
-    print(f"   - sitemap-videos.xml lastmod: {max_videos_lastmod}")
 
     # 5. Mirror all sitemaps to frontend/dist/ for instant 100% production parity
     dist_dir = WEBSITE_ROOT / "frontend" / "dist"
@@ -580,8 +536,9 @@ def generate_sitemap():
         (dist_dir / "sitemap.xml").write_text(sitemap_index_xml.strip() + "\n", encoding="utf-8")
         (dist_dir / "sitemap-core.xml").write_text(SITEMAP_CORE_PATH.read_text(encoding="utf-8"), encoding="utf-8")
         (dist_dir / "sitemap-solutions.xml").write_text(SITEMAP_SOLUTIONS_PATH.read_text(encoding="utf-8"), encoding="utf-8")
-        (dist_dir / "sitemap-videos.xml").write_text(SITEMAP_VIDEOS_PATH.read_text(encoding="utf-8"), encoding="utf-8")
-        print("✅ Mirrored all 4 XML sitemaps to frontend/dist/ for edge serving parity.")
+        if (dist_dir / "sitemap-videos.xml").exists():
+            (dist_dir / "sitemap-videos.xml").unlink()
+        print("✅ Mirrored all 3 XML sitemaps to frontend/dist/ for edge serving parity.")
 
 
 if __name__ == "__main__":
