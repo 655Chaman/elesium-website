@@ -108,8 +108,11 @@ export default function MarketSignals() {
         };
     }, [slug]);
 
+    const isPrunedSignalSlug = (s?: string) => Boolean(s && /-\d+$/.test(s) && !/-(2024|2025|2026)$/.test(s));
+    const visiblePosts = blogPosts.filter(p => !isPrunedSignalSlug(p.slug));
     const summaryArticle = slug ? blogPosts.find(post => post.slug === slug) : null;
     const activeArticle = fullArticle || (summaryArticle as any);
+    const activeIsPruned = isPrunedSignalSlug(activeArticle?.slug);
 
     // System 1 -> System 2 Topical Equity Bridge: Match signal to commercial solution
     const matchedSolution: SolutionRecord | undefined = React.useMemo(() => {
@@ -200,6 +203,8 @@ export default function MarketSignals() {
                 <Helmet>
                     <title>{activeArticle.title.replace(/\*\*/g, '')} | Elesium</title>
                     <meta name="description" content={activeArticle.metaDescription} />
+                    {activeIsPruned && <meta name="robots" content="noindex, follow" />}
+                    {activeIsPruned && <meta name="googlebot" content="noindex, follow" />}
                     
                     {/* Open Graph */}
                     <meta property="og:title" content={activeArticle.title.replace(/\*\*/g, '')} />
@@ -216,7 +221,7 @@ export default function MarketSignals() {
                     <meta name="twitter:description" content={activeArticle.metaDescription} />
                     <meta name="twitter:image" content="https://elesium.online/og-image.png" />
 
-                    <link rel="canonical" href={`https://elesium.online/signals/${activeArticle.slug}/`} />
+                    {!activeIsPruned && <link rel="canonical" href={`https://elesium.online/signals/${activeArticle.slug}/`} />}
                     
                     {/* Breadcrumb Schema for GEO/AEO */}
                     <script type="application/ld+json">
@@ -318,8 +323,8 @@ export default function MarketSignals() {
                                     "@type": "ItemList",
                                     "@id": "https://elesium.online/signals/#itemlist",
                                     "name": "Enterprise AI Architecture Whitepapers & Technical Signals",
-                                    "numberOfItems": blogPosts.length,
-                                    "itemListElement": blogPosts.map((post, index) => ({
+                                    "numberOfItems": visiblePosts.length,
+                                    "itemListElement": visiblePosts.map((post, index) => ({
                                         "@type": "ListItem",
                                         "position": index + 1,
                                         "name": post.title.replace(/\*\*/g, ''),
@@ -480,7 +485,7 @@ export default function MarketSignals() {
 
                             {/* Articles Grid/List */}
                             <div className="grid grid-cols-1 gap-y-6">
-                                {blogPosts.map((article, index) => {
+                                {visiblePosts.map((article, index) => {
                                     const Icon = getIcon(article.category);
                                     return (
                                         <motion.div

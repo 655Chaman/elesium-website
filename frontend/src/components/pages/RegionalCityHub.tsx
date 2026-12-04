@@ -751,23 +751,16 @@ export default function RegionalCityHub({ forcedCityId }: RegionalCityHubProps) 
                     "jobTitle": "Principal AI Systems Architect & Founder",
                     "url": "https://elesium.online/authors/chaman-shah/"
                 },
-                "aggregateRating": {
-                    "@type": "AggregateRating",
-                    "ratingValue": "4.9",
-                    "reviewCount": "28",
-                    "bestRating": "5"
-                },
                 "sameAs": [
                     "https://elesium.online",
                     "https://www.goodfirms.co/company/elesium-online",
                     "https://clutch.co/profile/elesium-online",
-                    "https://www.g2.com/products/elesium-ai-automation-platform",
-                    "https://www.trustpilot.com/review/elesium.online",
-                    "https://www.crunchbase.com/organization/elesium-online",
                     "https://github.com/655Chaman/sovereign-enterprise-ai-benchmarks",
                     "https://github.com/655Chaman/elesium-website",
+                    "https://dev.to/chaman_shah_elesium",
+                    "https://www.linkedin.com/company/elesium",
                     "https://linkedin.com/in/chaman-shah-elesium",
-                    "https://x.com/elesium_online"
+                    "https://x.com/_CHAMAN_SHAH"
                 ]
             },
             {

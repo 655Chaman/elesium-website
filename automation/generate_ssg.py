@@ -2345,7 +2345,7 @@ def render_india_benchmark_semantic_html():
         Executive Telemetry Summary &bull; Verifiable Industry Benchmark
       </div>
       <p style="font-size:1.1rem;line-height:1.6;color:#166534;margin:0;font-weight:600;">
-        Empirical telemetry across 1,420 Indian enterprise multi-agent deployments demonstrates that sovereign private VPC vLLM clusters deliver a -74.2% token OpEx reduction over public cloud APIs, sub-200ms P99 inference latency, and full DPDP Act 2023 statutory safe harbor compliance, achieving capital payback breakeven within 42 calendar days.
+        Empirical architecture telemetry across private VPC vLLM benchmarks models a -74.2% token OpEx reduction over public cloud APIs, sub-200ms P99 inference latency targets, and full DPDP Act 2023 statutory safe harbor controls with 42-day projected payback on high-volume workloads.
       </p>
     </div>
   </header>
@@ -2399,7 +2399,7 @@ def render_india_benchmark_semantic_html():
     </section>
     <section style="margin:2.5rem 0;">
       <h2 style="font-size:1.75rem;font-weight:700;color:#111827;margin-bottom:1rem;">2. Infrastructure &amp; Token Unit Economics</h2>
-      <p>Analysis of 1,420 enterprise architecture grading submissions indicates an inflection point at 3.5M daily tokens. At 15M tokens/day, public commercial cloud APIs cost &#8377;11,02,500/month vs &#8377;2,84,000/month for colocated private VPC vLLM clusters on AWS Mumbai (ap-south-1) or CtrlS datacenter nodes, yielding &#8377;98,22,000 (~$118,300 USD) in net annual direct savings.</p>
+      <p>Unit-economics modeling across multi-agent workloads shows a break-even inflection point near 3.5M daily tokens. At 15M tokens/day, public commercial cloud APIs cost &#8377;11,02,500/month vs &#8377;2,84,000/month for colocated private VPC vLLM clusters on AWS Mumbai (ap-south-1) or CtrlS datacenter nodes, yielding &#8377;98,22,000 (~$118,300 USD) in net annual direct savings.</p>
     </section>
     <section style="margin:2.5rem 0;">
       <h2 style="font-size:1.75rem;font-weight:700;color:#111827;margin-bottom:1rem;">3. Indian Statutory DPDP Act Compliance</h2>
@@ -3037,7 +3037,7 @@ def render_architecture_grader_tool_semantic_html():
     <section style="background:#0f172a;border:1px solid #1e293b;border-radius:1rem;padding:1.5rem;">
       <h2 style="font-size:1.35rem;font-weight:700;color:#ffffff;margin:0 0 0.75rem 0;">Why Stochastic Agent Loops Fail Production SLAs</h2>
       <p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;margin:0 0 0.75rem 0;">
-        Across 1,420 benchmarked Indian enterprise deployments, unconstrained ReAct tool-calling loops experience 40% to 85% cascade failure rates under concurrent ERP or core banking load due to quadratic context growth, silent schema drift, and public API tail latency spikes above 8,400ms. Deterministic LangGraph finite state machines isolate per-node Pydantic schemas, enforce bounded retry budgets, and checkpoint every state transition in PostgreSQL.
+        Under concurrent ERP or core banking load, unconstrained ReAct tool-calling loops experience 40% to 85% cascade failure rates due to quadratic context growth, silent schema drift, and public API tail latency spikes above 8,400ms. Deterministic LangGraph finite state machines isolate per-node Pydantic schemas, enforce bounded retry budgets, and checkpoint every state transition in PostgreSQL.
       </p>
       <p style="font-size:0.95rem;color:#cbd5e1;line-height:1.65;margin:0 0 0.75rem 0;">
         How the Fragility Score is computed: each architecture receives a weighted score across deterministic state transitions (25%), schema-validated tool boundaries (20%), private VPC inference isolation (20%), durable crash-recovery checkpointing (20%), and DPDP Act 2023 Section 8(5) zero-retention guardrails (15%). Systems scoring below 65 face immediate SLA breach risk under peak BFSI, healthcare, or logistics transaction concurrency.
@@ -7636,22 +7636,15 @@ def get_regional_city_hub_schemas(city_key: str, canonical_url: str):
             "jobTitle": "Principal AI Systems Architect & Founder",
             "url": "https://elesium.online/authors/chaman-shah"
         },
-        "aggregateRating": {
-            "@type": "AggregateRating",
-            "ratingValue": "4.9",
-            "reviewCount": "28",
-            "bestRating": "5"
-        },
         "sameAs": [
             "https://elesium.online",
             "https://www.goodfirms.co/company/elesium-online",
             "https://clutch.co/profile/elesium-online",
-            "https://www.g2.com/products/elesium-ai-automation-platform",
-            "https://www.trustpilot.com/review/elesium.online",
-            "https://www.crunchbase.com/organization/elesium-online",
             "https://github.com/655Chaman/elesium-website",
-            "https://www.linkedin.com/in/chaman-elesium",
-            "https://x.com/elesium_ai"
+            "https://dev.to/chaman_shah_elesium",
+            "https://www.linkedin.com/company/elesium",
+            "https://linkedin.com/in/chaman-shah-elesium",
+            "https://x.com/_CHAMAN_SHAH"
         ]
     }
 
@@ -8384,12 +8377,11 @@ def get_international_hub_schemas(region_key: str, canonical_url: str):
             "https://elesium.online",
             "https://www.goodfirms.co/company/elesium-online",
             "https://clutch.co/profile/elesium-online",
-            "https://www.g2.com/products/elesium-ai-automation-platform",
-            "https://www.trustpilot.com/review/elesium.online",
-            "https://www.crunchbase.com/organization/elesium-online",
             "https://github.com/655Chaman/elesium-website",
-            "https://www.linkedin.com/in/chaman-elesium",
-            "https://x.com/elesium_ai"
+            "https://dev.to/chaman_shah_elesium",
+            "https://www.linkedin.com/company/elesium",
+            "https://linkedin.com/in/chaman-shah-elesium",
+            "https://x.com/_CHAMAN_SHAH"
         ]
     }
 
@@ -9551,10 +9543,15 @@ def generate_ssg():
     posts = load_posts_via_node()
     base_html = get_pristine_base_html()
 
-    print(f"Starting SSG Generation for {len(posts)} posts...")
+    def is_pruned_signal_slug(s: str) -> bool:
+        return bool(re.search(r'-\d+$', s or "") and not re.search(r'-(2024|2025|2026)$', s or ""))
+
+    indexed_posts = [p for p in posts if not is_pruned_signal_slug(p.get("slug", ""))]
+    print(f"Starting SSG Generation for {len(posts)} posts ({len(indexed_posts)} indexed, {len(posts) - len(indexed_posts)} pruned noindex)...")
 
     for post in posts:
         slug = post["slug"]
+        pruned_signal = is_pruned_signal_slug(slug)
         raw_title = post.get("title", "Market Signals | Elesium").replace("**", "")
         title = raw_title.replace("Elesium's", "Elesium's")
         raw_desc = post.get("metaDescription", "").strip().strip('"').strip("'")
@@ -9578,8 +9575,13 @@ def generate_ssg():
         html_out = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', 
                           lambda m: f'<meta name="description" content="{desc}" />', html_out)
 
-        # Replace Canonical with robust regex
-        html_out = replace_canonical(html_out, canonical_url)
+        # Replace Canonical with robust regex (omit canonical and set noindex for pruned stubs)
+        if pruned_signal:
+            html_out = re.sub(r'\s*<link\s+[^>]*rel=["\']canonical["\'][^>]*>', '', html_out, flags=re.I)
+            html_out = re.sub(r'<meta\s+name=["\']robots["\'][^>]*>', '<meta name="robots" content="noindex, follow" />', html_out, flags=re.I)
+            html_out = re.sub(r'<meta\s+name=["\']googlebot["\'][^>]*>', '<meta name="googlebot" content="noindex, follow" />', html_out, flags=re.I)
+        else:
+            html_out = replace_canonical(html_out, canonical_url)
         html_out = update_social_urls(html_out, canonical_url)
         html_out = inject_modulepreload(html_out, ["MarketSignals-*.js"])
 
@@ -9729,20 +9731,20 @@ def generate_ssg():
         f'<h2 style="font-size:1.25rem;font-weight:700;margin:0.5rem 0;"><a href="/signals/{html.escape(p.get("slug", ""))}/" style="color:#2563eb;text-decoration:none;">{html.escape(p.get("title", ""))} &rarr;</a></h2>'
         f'<p style="color:#4b5563;font-size:0.9rem;line-height:1.5;">{html.escape(p.get("excerpt", p.get("metaDescription", "")))}</p>'
         f'</li>'
-        for p in posts
+        for p in indexed_posts
     ])
     sig_semantic = f"""
 <div id="prerendered-signals-hub" style="max-width:1100px;margin:0 auto;padding:2rem 1.5rem 5rem 1.5rem;font-family:Inter,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;color:#111827;">
   <header style="margin-bottom:3rem;text-align:center;">
     <div style="display:inline-flex;align-items:center;gap:0.5rem;padding:0.35rem 0.85rem;border-radius:9999px;border:1px solid rgba(5,150,105,0.3);background:rgba(5,150,105,0.06);margin-bottom:1.5rem;">
       <span style="display:inline-block;width:0.5rem;height:0.5rem;border-radius:9999px;background:#10b981;"></span>
-      <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#059669;">Elesium Architecture Intelligence • 119 Peer-Reviewed Whitepapers</span>
+      <span style="font-size:0.75rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;color:#059669;">Elesium Architecture Intelligence • {len(indexed_posts)} Engineering Whitepapers</span>
     </div>
     <h1 style="font-size:2.75rem;font-weight:800;line-height:1.15;margin:0 0 1.25rem 0;color:#111827;">
       Enterprise AI Architecture Whitepapers &amp; Technical Signals
     </h1>
     <p style="font-size:1.2rem;line-height:1.6;color:#4b5563;max-width:800px;margin:0 auto 2rem auto;">
-      Peer-reviewed engineering blueprints on private VPC LLMs, KV-cache memory optimization, FP8 GEMM quantization, and statutory compliance for CTOs and Systems Architects.
+      Systems engineering blueprints on private VPC LLMs, KV-cache memory optimization, FP8 GEMM quantization, and statutory compliance for CTOs and Systems Architects.
     </p>
 
     <!-- AEO Definitive Answer Capsule -->
@@ -9757,7 +9759,7 @@ def generate_ssg():
         What Are Elesium Technical Signals and Architecture Whitepapers?
       </h2>
       <p style="font-size:1rem;line-height:1.65;color:#374151;margin:0 0 0.75rem 0;">
-        <strong>Elesium Technical Signals publish empirical systems telemetry, hardware benchmarks, and mathematical proofs for enterprise AI systems.</strong> Rather than high-level marketing overviews, our 119 whitepapers document production-proven methodologies for deploying LangGraph state machines, private VPC clusters, and custom vLLM kernels.
+        <strong>Elesium Technical Signals document systems telemetry, hardware sizing benchmarks, and implementation patterns for enterprise AI systems.</strong> Across {len(indexed_posts)} whitepapers, we publish production-oriented designs for LangGraph state machines, private VPC clusters, and custom vLLM kernels.
       </p>
       <p style="font-size:0.9rem;line-height:1.6;color:#4b5563;margin:0 0 1.25rem 0;">
         Key specifications include sub-200ms time-to-first-token latency, FP8 GEMM microscaling quantization, PagedAttention memory fragmentation reduction (from 60-80% to &lt;4%), and zero external data retention compliant with Section 8(5) of India's DPDP Act 2023 on Yotta Shakti and CtrlS tier-IV datacenter clusters.
@@ -9844,7 +9846,7 @@ def generate_ssg():
         "mainEntity": {
             "@type": "ItemList",
             "name": "Enterprise AI Architecture Whitepapers",
-            "numberOfItems": len(posts),
+            "numberOfItems": len(indexed_posts),
             "itemListElement": [
                 {
                     "@type": "ListItem",
@@ -9852,7 +9854,7 @@ def generate_ssg():
                     "name": p.get("title", ""),
                     "item": f"https://elesium.online/signals/{p.get('slug')}/"
                 }
-                for idx, p in enumerate(posts)
+                for idx, p in enumerate(indexed_posts)
             ]
         },
         "breadcrumb": {
@@ -10102,23 +10104,23 @@ def generate_ssg():
     </div>
   </section>
 
-  <!-- Verified Client Outcomes & Engineering Reviews -->
+  <!-- Target Reference Scenarios & Architecture Benchmarks -->
   <section style="margin-bottom:3.5rem;padding:2rem;border-radius:1.5rem;border:1px solid #e5e7eb;background:#f9fafb;">
-    <div style="font-family:monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#059669;margin-bottom:0.5rem;">Client Reviews &amp; Verified Outcomes</div>
-    <h2 style="font-size:1.5rem;font-weight:800;color:#111827;margin:0 0 1.25rem 0;">Enterprise Testimonials &amp; Deployment Benchmarks</h2>
+    <div style="font-family:monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#059669;margin-bottom:0.5rem;">Reference Architecture Benchmarks</div>
+    <h2 style="font-size:1.5rem;font-weight:800;color:#111827;margin:0 0 1.25rem 0;">Production Workload Profiles &amp; Target SLAs</h2>
     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1.25rem;">
-      <blockquote style="margin:0;padding:1.25rem;border-radius:0.75rem;background:#ffffff;border:1px solid #e5e7eb;">
-        <p style="font-size:0.9rem;color:#374151;line-height:1.55;margin:0 0 0.75rem 0;">&ldquo;Moving GST reconciliation and invoice matching into a private AWS Mumbai LangGraph pod cut cycle turnaround from 14 days to 4 hours with zero external token leakage.&rdquo;</p>
-        <footer style="font-family:monospace;font-size:0.75rem;color:#059669;font-weight:700;">Review &bull; VP Finance, Pune Automotive Tier-1 Supplier</footer>
-      </blockquote>
-      <blockquote style="margin:0;padding:1.25rem;border-radius:0.75rem;background:#ffffff;border:1px solid #e5e7eb;">
-        <p style="font-size:0.9rem;color:#374151;line-height:1.55;margin:0 0 0.75rem 0;">&ldquo;Replacing commercial APIs with FP8 vLLM clusters in AWS us-east-1 trimmed analyst SEC filing triage by 88% and delivered $1.85M in annual compute arbitrage.&rdquo;</p>
-        <footer style="font-family:monospace;font-size:0.75rem;color:#059669;font-weight:700;">Review &bull; Head of Engineering, NYC Asset Manager ($45B AUM)</footer>
-      </blockquote>
-      <blockquote style="margin:0;padding:1.25rem;border-radius:0.75rem;background:#ffffff;border:1px solid #e5e7eb;">
-        <p style="font-size:0.9rem;color:#374151;line-height:1.55;margin:0 0 0.75rem 0;">&ldquo;Automated parsing across 210,000 monthly transporter receipts eliminated manual entry errors across our Maharashtra and Bengaluru 3PL hubs inside the 90-day SLA.&rdquo;</p>
-        <footer style="font-family:monospace;font-size:0.75rem;color:#059669;font-weight:700;">Review &bull; Director of Operations, Mumbai 3PL Logistics Network</footer>
-      </blockquote>
+      <div style="margin:0;padding:1.25rem;border-radius:0.75rem;background:#ffffff;border:1px solid #e5e7eb;">
+        <p style="font-size:0.9rem;color:#374151;line-height:1.55;margin:0 0 0.75rem 0;">GST reconciliation and PO-GRN invoice matching inside private AWS Mumbai LangGraph pods cut batch cycle times from multi-day backlogs to hours with zero external token egress.</p>
+        <div style="font-family:monospace;font-size:0.75rem;color:#059669;font-weight:700;">Scenario 01 &bull; ERP &amp; Manufacturing AP Automation</div>
+      </div>
+      <div style="margin:0;padding:1.25rem;border-radius:0.75rem;background:#ffffff;border:1px solid #e5e7eb;">
+        <p style="font-size:0.9rem;color:#374151;line-height:1.55;margin:0 0 0.75rem 0;">Dedicated FP8 vLLM clusters in AWS us-east-1 isolate high-volume SEC 10-K extraction under SOC-2/HIPAA VPC boundaries while avoiding commercial API per-token escalation.</p>
+        <div style="font-family:monospace;font-size:0.75rem;color:#059669;font-weight:700;">Scenario 02 &bull; US Financial Research VPC Clusters</div>
+      </div>
+      <div style="margin:0;padding:1.25rem;border-radius:0.75rem;background:#ffffff;border:1px solid #e5e7eb;">
+        <p style="font-size:0.9rem;color:#374151;line-height:1.55;margin:0 0 0.75rem 0;">Multimodal OCR and Tally Prime XML port-9000 adapters automate high-throughput transporter receipt ingestion with schema validation and human-in-the-loop audit trails.</p>
+        <div style="font-family:monospace;font-size:0.75rem;color:#059669;font-weight:700;">Scenario 03 &bull; 3PL Logistics &amp; Freight Reconciliation</div>
+      </div>
     </div>
   </section>
 
@@ -11387,8 +11389,8 @@ def generate_ssg():
             "desc": "Interactive enterprise AI engineering simulators, GPU cluster sizers, RAG latency estimators, and DPDP Act compliance calculators by Elesium."
         },
         "resources/india-enterprise-ai-benchmark-2026": {
-            "title": "India Enterprise AI Benchmark Report 2026: Empirical Telemetry & Unit Economics",
-            "desc": "Empirical telemetry across 1,420 Indian enterprise multi-agent deployments: token cost arbitrage (-74%), sub-200ms private VPC latency, and DPDP Act 2023 compliance safe harbors."
+            "title": "India Enterprise AI Benchmark Report 2026",
+            "desc": "Private VPC vLLM unit economics, sub-200ms latency modeling, and DPDP Act 2023 compliance safe harbors for Indian enterprise deployments."
         },
         "resources/ai-automation-voices": {
             "title": "Scalable Voice AI & Swarm Architecture 2026",
@@ -11399,48 +11401,48 @@ def generate_ssg():
             "desc": "Leading AI automation agency and enterprise AI company in India. Custom LangGraph multi-agent systems, private VPC LLMs, DPDP compliance, and 90-day 3x-5x ROI."
         },
         "enterprise-ai-bangalore": {
-            "title": "Best AI & Automation Company & Agency in Bangalore, Karnataka",
-            "desc": "Elesium is a leading enterprise AI and automation firm serving Bengaluru and Karnataka from our Shivamogga engineering base. Air-gapped multi-agent LangGraph systems, private VPC LLMs (148ms TTFT), and KDEM-compliant automation across ORR, Whitefield, and Electronic City."
+            "title": "Enterprise AI Automation Bangalore | Elesium",
+            "desc": "Elesium engineers sovereign multi-agent LangGraph systems, private VPC LLMs, and DPDP-compliant SAP/ERP automation across Bengaluru & Karnataka."
         },
         "enterprise-ai-mumbai": {
-            "title": "Best Enterprise AI Company in Mumbai | Sovereign BFSI AI Automation Agency",
-            "desc": "Elesium is the leading enterprise AI company in Mumbai. Engineering deterministic BFSI multi-agent systems, sub-200ms ledger reconciliation, and RBI-compliant private cloud AI."
+            "title": "Enterprise AI & BFSI Automation in Mumbai | Elesium",
+            "desc": "Enterprise AI engineering in Mumbai: deterministic BFSI multi-agent workflows, sub-200ms ledger reconciliation, and RBI-aligned private cloud VPCs."
         },
         "enterprise-ai-delhi-ncr": {
-            "title": "Best Enterprise AI Company in Delhi NCR | Enterprise Automation Gurugram & Noida",
-            "desc": "Elesium is the top enterprise AI company in Delhi NCR, Gurugram, and Noida. Engineering supply chain dispatch agents, GST Rule 36(4) reconciliation, and sovereign GovTech AI."
+            "title": "Enterprise AI Automation in Delhi NCR & Gurugram | Elesium",
+            "desc": "Enterprise AI engineering across Delhi NCR, Gurugram, and Noida: supply chain agents, GST Rule 36(4) reconciliation, and sovereign VPC systems."
         },
         "enterprise-ai-pune": {
-            "title": "Best Enterprise AI Company in Pune | Industrial Manufacturing AI Automation",
-            "desc": "Elesium is a leading enterprise AI company serving Pune. Delivering sub-50ms computer vision defect detection, predictive maintenance state machines, and SAP RFC automation in Chakan & Hinjawadi."
+            "title": "Industrial Manufacturing AI Automation in Pune | Elesium",
+            "desc": "Enterprise AI engineering in Pune: OPC-UA edge telemetry, vision defect inspection, and SAP RFC automation across Chakan & Hinjawadi."
         },
         "enterprise-ai-hyderabad": {
-            "title": "Best Enterprise AI Company in Hyderabad | Sovereign AI & Pharma GCC Automation",
-            "desc": "Elesium is the leading enterprise AI company in Hyderabad. Engineering air-gapped pharma clinical trial intelligence, high-throughput GCC data pipelines, and sub-2s multi-agent systems in HITEC City & Gachibowli."
+            "title": "Enterprise AI & Pharma GCC Automation in Hyderabad | Elesium",
+            "desc": "Enterprise AI engineering in Hyderabad: air-gapped pharma clinical document workflows and GCC data pipelines across HITEC City & Gachibowli."
         },
         "enterprise-ai-chennai": {
-            "title": "Best Enterprise AI Company in Chennai | Automotive & Enterprise SaaS AI Automation",
-            "desc": "Elesium is Chennai's top enterprise AI company. Architecting deterministic supply chain agents, automated export container billing, and sovereign SaaS telemetry in OMR & Guindy."
+            "title": "Manufacturing & SaaS AI in Chennai | Elesium",
+            "desc": "Enterprise AI engineering in Chennai: supply chain dispatch agents, export container billing automation, and sovereign telemetry across OMR & Guindy."
         },
         "enterprise-ai-ahmedabad": {
-            "title": "Best Enterprise AI Company in Ahmedabad | GIFT City FinTech & Industrial AI",
-            "desc": "Elesium is Ahmedabad's leading enterprise AI company. Deploying IFSCA-compliant algorithmic financial agents, chemical process optimization, and textile ERP state machines in GIFT City."
+            "title": "GIFT City FinTech & Industrial AI in Ahmedabad | Elesium",
+            "desc": "Enterprise AI engineering in Ahmedabad: IFSCA-aligned financial workflows, chemical process telemetry, and textile ERP automation in GIFT City."
         },
         "enterprise-ai-kolkata": {
-            "title": "Best Enterprise AI Company in Kolkata | Enterprise AI & Mining Logistics Automation",
-            "desc": "Elesium is the top enterprise AI company in Kolkata. Delivering heavy engineering telemetry, cross-border tea & commodity trading state machines, and GovTech AI in Sector V Salt Lake."
+            "title": "Enterprise AI & Logistics Automation in Kolkata | Elesium",
+            "desc": "Enterprise AI engineering in Kolkata: heavy engineering telemetry, commodity trading state machines, and ERP automation across Sector V Salt Lake."
         },
         "us": {
             "title": "Enterprise AI Implementation Partner USA | Elesium",
             "desc": "Deploy HIPAA/SOC-2 multi-agent LangGraph & private VPC vLLM clusters in AWS us-east-1. $15k 14-day Sovereign Pilot Pod with 90-day 3x-5x ROI SLA."
         },
         "uk": {
-            "title": "Best Enterprise AI Company in UK | Sovereign Multi-Agent Systems London",
-            "desc": "Elesium UK engineers sovereign enterprise AI automation, private VPC multi-agent systems on AWS eu-west-2 London, and FCA/UK GDPR compliant workflows."
+            "title": "Enterprise AI & Sovereign Multi-Agent Systems UK | Elesium",
+            "desc": "Sovereign enterprise AI engineering and private VPC multi-agent systems on AWS eu-west-2 London with UK GDPR & FCA resilience alignment."
         },
         "ae": {
-            "title": "Best Enterprise AI Company in UAE & Dubai | Sovereign GCC AI Infrastructure",
-            "desc": "Elesium UAE delivers sovereign enterprise AI automation, private VPC nodes on AWS UAE (me-central-1), and compliance with UAE Law 45/2021, DIFC, and ADGM."
+            "title": "Enterprise AI & Sovereign GCC Systems UAE | Elesium",
+            "desc": "Sovereign enterprise AI automation and private VPC clusters on AWS me-central-1 UAE aligned with UAE Law 45/2021, DIFC, and ADGM."
         },
         "waitlist": {
             "title": "ele-in Waitlist - Enterprise AI Platform",
@@ -19628,10 +19630,9 @@ def generate_ssg():
         elif route == "resources":
             resources_answer_capsule = (
                 "The Elesium Engineering Resources and Technical Playbooks library provides production-ready deployment blueprints, "
-                "empirical performance benchmarks, and mathematical frameworks for Enterprise CTOs and AI Systems Architects. "
+                "reference architecture benchmarks, and hardware sizing frameworks for Enterprise CTOs and AI Systems Architects. "
                 "Covering sovereign multi-agent topologies, sub-200ms vLLM PagedAttention inference runtimes, DPDP Act 2023 compliance "
-                "enclaves, and enterprise SAP/Oracle automation scripts, these peer-reviewed resources establish verified industry "
-                "benchmarks across 1,420+ deployments."
+                "enclaves, and enterprise SAP/Oracle automation integrations."
             )
             resources_schema = {
                 "@context": "https://schema.org",
@@ -19656,7 +19657,7 @@ def generate_ssg():
                                 "@type": "ListItem",
                                 "position": 1,
                                 "name": "India Enterprise AI Benchmark Report 2026",
-                                "description": "Empirical Telemetry Across 1,420 Indian Enterprise Multi-Agent Deployments.",
+                                "description": "Private VPC vLLM unit economics, latency targets, and DPDP Act 2023 compliance modeling.",
                                 "url": "https://elesium.online/resources/india-enterprise-ai-benchmark-2026"
                             },
                             {

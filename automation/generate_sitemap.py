@@ -203,7 +203,11 @@ def generate_sitemap():
         blocks = re.findall(r'["\']?slug["\']?\s*:\s*["\']([^"\']+)["\'][\s\S]*?["\']?date["\']?\s*:\s*["\']([^"\']+)["\']', content)
         blog_file_date = date_map.get("frontend/src/data/blogPosts.ts", fallback_date)
         
+        # Exclude auto-generated numbered B2B outbound/dealflow stubs from sitemap-core.xml
+        indexed_signal_count = 0
         for slug, date_str in blocks:
+            if re.search(r'-\d+$', slug) and not re.search(r'-(2024|2025|2026)$', slug):
+                continue
             try:
                 date_clean = date_str.strip()
                 if re.match(r'^\d{4}-\d{2}-\d{2}$', date_clean):
@@ -220,8 +224,9 @@ def generate_sitemap():
                 "changefreq": "weekly",
                 "lastmod": iso_date
             })
+            indexed_signal_count += 1
             
-        print(f"Found {len(blocks)} blog posts for signals with ground-truth dates.")
+        print(f"Found {indexed_signal_count} curated signal whitepapers (omitted {len(blocks) - indexed_signal_count} numbered stubs).")
     else:
         print(f"Warning: {TS_PATH} not found.")
 
