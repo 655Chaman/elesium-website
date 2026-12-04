@@ -236,6 +236,12 @@ export default function DownloadFooter() {
                     </div>
 
                     <div className="flex flex-wrap items-center gap-3 text-[11px] font-mono text-neutral-500">
+                        <a href="https://x.com/_CHAMAN_SHAH" target="_blank" rel="me noopener noreferrer" className="hover:text-black dark:hover:text-white transition">X (@_CHAMAN_SHAH)</a>
+                        <span>&bull;</span>
+                        <a href="https://github.com/655Chaman" target="_blank" rel="me noopener noreferrer" className="hover:text-black dark:hover:text-white transition">GitHub</a>
+                        <span>&bull;</span>
+                        <a href="https://www.linkedin.com/in/chaman-shah/" target="_blank" rel="me noopener noreferrer" className="hover:text-black dark:hover:text-white transition">LinkedIn</a>
+                        <span>&bull;</span>
                         <span>DPDP Act 2023</span>
                         <span>&bull;</span>
                         <span>SOC-2 Type II</span>
@@ -249,6 +255,8 @@ export default function DownloadFooter() {
                     <p>&copy; {new Date().getFullYear()} Elesium. All rights reserved.</p>
                     <div className="flex items-center gap-x-4 gap-y-1 flex-wrap">
                         <Link to="/" className="py-1 inline-block hover:text-black dark:hover:text-white transition">Portal</Link>
+                        <Link to="/ai-automation-agency-india/" className="py-1 inline-block hover:text-black dark:hover:text-white transition font-medium">Enterprise AI India</Link>
+                        <Link to="/us/" className="py-1 inline-block hover:text-black dark:hover:text-white transition font-medium">Enterprise AI USA</Link>
                         <Link to="/portfolio/" className="py-1 inline-block hover:text-black dark:hover:text-white transition">Portfolio</Link>
                         <Link to="/connector/" className="py-1 inline-block hover:text-black dark:hover:text-white transition">Connector Model</Link>
                         <Link to="/authors/chaman-shah/" className="py-1 inline-block hover:text-black dark:hover:text-white transition">Principal Architect</Link>

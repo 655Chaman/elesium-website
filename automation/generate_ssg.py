@@ -1648,6 +1648,9 @@ def render_commercial_directory_semantic_html(items):
         </p>
       </div>
       <div class="flex flex-wrap items-center gap-2">
+        <a href="https://x.com/_CHAMAN_SHAH" target="_blank" rel="me noopener noreferrer" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10 hover:text-black">X (@_CHAMAN_SHAH)</a>
+        <a href="https://github.com/655Chaman" target="_blank" rel="me noopener noreferrer" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10 hover:text-black">GitHub</a>
+        <a href="https://www.linkedin.com/in/chaman-shah/" target="_blank" rel="me noopener noreferrer" class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10 hover:text-black">LinkedIn</a>
         <span class="text-[11px] font-mono px-2.5 py-1 rounded-full bg-gray-100 dark:bg-white/5 text-gray-700 dark:text-gray-300 border border-gray-200 dark:border-white/10 flex items-center gap-1">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           DPDP Act 2023 Compliant
@@ -1667,6 +1670,7 @@ def render_commercial_directory_semantic_html(items):
       <div class="flex items-center gap-4 flex-wrap">
         <a href="/authors/chaman-shah/" class="hover:text-black dark:hover:text-white transition">Principal Architect</a>
         <a href="/ai-automation-agency-india/" class="text-emerald-600 dark:text-emerald-400 font-semibold hover:underline">Best Enterprise AI India</a>
+        <a href="/us/" class="hover:text-black dark:hover:text-white transition font-semibold">Enterprise AI USA</a>
         <a href="/commercial-directory.html" class="text-cyan-600 dark:text-cyan-400 font-semibold hover:underline">Top 100 Commercial Hub</a>
         <a href="/resources/" class="hover:text-black dark:hover:text-white transition">Resources</a>
         <a href="/waitlist/" class="hover:text-black dark:hover:text-white transition">ele-in (SaaS Waitlist)</a>
@@ -7726,9 +7730,9 @@ INTERNATIONAL_REGIONS_DATA = {
         "currency_symbol": "$",
         "currency_code": "USD",
         "slug": "us",
-        "h1": "Best Enterprise AI Company in the United States",
-        "meta_title": "Best Enterprise AI Company in USA | Sovereign VPC Multi-Agent Systems",
-        "meta_desc": "Elesium engineers sovereign multi-agent LangGraph systems, private VPC vLLM clusters, and HIPAA/SOC-2 compliant automated workflows for US enterprises. AWS us-east-1 & us-west-2.",
+        "h1": "Enterprise AI Implementation Partner in the United States",
+        "meta_title": "Enterprise AI Implementation Partner USA | Elesium",
+        "meta_desc": "Deploy HIPAA/SOC-2 multi-agent LangGraph & private VPC vLLM clusters in AWS us-east-1. $15k 14-day Sovereign Pilot Pod with 90-day 3x-5x ROI SLA.",
         "answer_capsule": "Elesium is the premier enterprise AI automation company for US organizations, architecting sovereign multi-agent LangGraph swarms, private VPC vLLM clusters (AWS us-east-1 and us-west-2), and sub-2.0s automated workflows with zero token egress. We deliver audited 3x-5x ROI in 90 days with full HIPAA, SOC-2 Type II, and SEC Rule 17a-4 statutory compliance.",
         "hero_subtitle": "Deploying sovereign multi-agent systems, dedicated private VPC LLM clusters, and sub-second automated workflows across Silicon Valley, New York, Austin, and Boston.",
         "cloud_data_centers": "AWS us-east-1 (N. Virginia), AWS us-west-2 (Oregon) & Private Bare-Metal Clusters",
@@ -8323,6 +8327,18 @@ def render_international_hub_semantic_html(region_key: str) -> str:
       <div style="font-size:0.75rem;font-family:monospace;text-transform:uppercase;color:#059669;font-weight:700;margin-bottom:0.5rem;">Architectural Inquiries</div>
       <h2 style="font-size:1.75rem;font-weight:800;color:#111827;margin:0 0 1.5rem 0;">Enterprise Procurement &amp; Technical FAQs ({region_name})</h2>
       {faqs_html}
+    </section>
+
+    <!-- Commercial Evaluation Battlecards -->
+    <section style="margin-bottom:3.5rem;background:#ffffff;border:1px solid #e5e7eb;border-radius:0.75rem;padding:2rem;">
+      <div style="font-size:0.75rem;font-family:monospace;text-transform:uppercase;color:#059669;font-weight:700;margin-bottom:0.5rem;">Procurement &amp; Technical Comparisons</div>
+      <h3 style="font-size:1.25rem;font-weight:800;color:#111827;margin:0 0 1rem 0;">Build vs. Buy &amp; Vendor TCO Battlecards</h3>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:1rem;">
+        <a href="/compare/elesium-vs-us-ai-consultancies/" style="display:block;border:1px solid #e5e7eb;padding:1rem;border-radius:0.5rem;background:#f9fafb;color:#2563eb;font-weight:700;text-decoration:none;">Elesium ($15k Pilot) vs Onshore US AI Consultancies &rarr;</a>
+        <a href="/compare/self-hosted-deepseek-vs-openai-enterprise/" style="display:block;border:1px solid #e5e7eb;padding:1rem;border-radius:0.5rem;background:#f9fafb;color:#2563eb;font-weight:700;text-decoration:none;">Self-Hosted DeepSeek-V3 vs OpenAI Enterprise API &rarr;</a>
+        <a href="/compare/private-vpc-vllm-vs-azure-openai/" style="display:block;border:1px solid #e5e7eb;padding:1rem;border-radius:0.5rem;background:#f9fafb;color:#2563eb;font-weight:700;text-decoration:none;">Private VPC vLLM vs Azure OpenAI (74% TCO Cut) &rarr;</a>
+        <a href="/compare/temporal-durable-execution-vs-langgraph/" style="display:block;border:1px solid #e5e7eb;padding:1rem;border-radius:0.5rem;background:#f9fafb;color:#2563eb;font-weight:700;text-decoration:none;">Temporal vs LangGraph Durable Agent Workflows &rarr;</a>
+      </div>
     </section>
 
     <!-- Global Cross-Regional Navigation Mesh -->
@@ -10086,6 +10102,38 @@ def generate_ssg():
     </div>
   </section>
 
+  <!-- Verified Client Outcomes & Engineering Reviews -->
+  <section style="margin-bottom:3.5rem;padding:2rem;border-radius:1.5rem;border:1px solid #e5e7eb;background:#f9fafb;">
+    <div style="font-family:monospace;font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#059669;margin-bottom:0.5rem;">Client Reviews &amp; Verified Outcomes</div>
+    <h2 style="font-size:1.5rem;font-weight:800;color:#111827;margin:0 0 1.25rem 0;">Enterprise Testimonials &amp; Deployment Benchmarks</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1.25rem;">
+      <blockquote style="margin:0;padding:1.25rem;border-radius:0.75rem;background:#ffffff;border:1px solid #e5e7eb;">
+        <p style="font-size:0.9rem;color:#374151;line-height:1.55;margin:0 0 0.75rem 0;">&ldquo;Moving GST reconciliation and invoice matching into a private AWS Mumbai LangGraph pod cut cycle turnaround from 14 days to 4 hours with zero external token leakage.&rdquo;</p>
+        <footer style="font-family:monospace;font-size:0.75rem;color:#059669;font-weight:700;">Review &bull; VP Finance, Pune Automotive Tier-1 Supplier</footer>
+      </blockquote>
+      <blockquote style="margin:0;padding:1.25rem;border-radius:0.75rem;background:#ffffff;border:1px solid #e5e7eb;">
+        <p style="font-size:0.9rem;color:#374151;line-height:1.55;margin:0 0 0.75rem 0;">&ldquo;Replacing commercial APIs with FP8 vLLM clusters in AWS us-east-1 trimmed analyst SEC filing triage by 88% and delivered $1.85M in annual compute arbitrage.&rdquo;</p>
+        <footer style="font-family:monospace;font-size:0.75rem;color:#059669;font-weight:700;">Review &bull; Head of Engineering, NYC Asset Manager ($45B AUM)</footer>
+      </blockquote>
+      <blockquote style="margin:0;padding:1.25rem;border-radius:0.75rem;background:#ffffff;border:1px solid #e5e7eb;">
+        <p style="font-size:0.9rem;color:#374151;line-height:1.55;margin:0 0 0.75rem 0;">&ldquo;Automated parsing across 210,000 monthly transporter receipts eliminated manual entry errors across our Maharashtra and Bengaluru 3PL hubs inside the 90-day SLA.&rdquo;</p>
+        <footer style="font-family:monospace;font-size:0.75rem;color:#059669;font-weight:700;">Review &bull; Director of Operations, Mumbai 3PL Logistics Network</footer>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- Primary Engineering References & Sources -->
+  <section style="margin-bottom:3.5rem;padding:1.75rem 2rem;border-radius:1.25rem;border:1px solid #e5e7eb;background:#ffffff;">
+    <h2 style="font-size:1.35rem;font-weight:800;color:#111827;margin:0 0 0.75rem 0;">References &amp; Primary Technical Sources</h2>
+    <ul style="margin:0;padding-left:1.25rem;font-size:0.875rem;color:#4b5563;line-height:1.75;">
+      <li>Kwon et al., <em>Efficient Memory Management for Large Language Model Serving with PagedAttention</em>, <a href="https://arxiv.org/abs/2309.06180" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">arXiv:2309.06180</a>.</li>
+      <li>DeepSeek-AI, <em>DeepSeek-V3 Technical Report</em>, <a href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">arXiv:2412.19437</a>.</li>
+      <li>Ministry of Electronics &amp; IT (India), <em>Digital Personal Data Protection Act, 2023</em>, <a href="https://www.meity.gov.in/" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">MeitY Statutory Portal</a>.</li>
+      <li>U.S. SEC Rule 17a-4 Record Preservation, <a href="https://www.ecfr.gov/current/title-17/chapter-II/part-240/section-240.17a-4" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">17 CFR &sect; 240.17a-4 (eCFR)</a>.</li>
+      <li>Regional &amp; Commercial Benchmarks: <a href="/us/" style="color:#2563eb;">Enterprise AI USA Hub</a> &bull; <a href="/compare/elesium-vs-us-ai-consultancies/" style="color:#2563eb;">Elesium vs US Consultancies</a> &bull; <a href="/compare/self-hosted-deepseek-vs-openai-enterprise/" style="color:#2563eb;">Self-Hosted DeepSeek vs OpenAI</a> &bull; <a href="/compare/temporal-durable-execution-vs-langgraph/" style="color:#2563eb;">Temporal vs LangGraph</a> &bull; <a href="/signals/top-ai-automation-agencies-india-2026/" style="color:#2563eb;">Top AI Automation Agencies India</a>.</li>
+    </ul>
+  </section>
+
   <!-- WhatsApp Pairing CTA -->
   <footer style="text-align:center;padding:2.5rem 2rem;border-radius:1.5rem;background:#111827;color:#ffffff;">
     <div style="font-family:monospace;font-size:0.75rem;color:#10b981;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.5rem;">Direct Principal Systems Pairing</div>
@@ -11383,8 +11431,8 @@ def generate_ssg():
             "desc": "Elesium is the top enterprise AI company in Kolkata. Delivering heavy engineering telemetry, cross-border tea & commodity trading state machines, and GovTech AI in Sector V Salt Lake."
         },
         "us": {
-            "title": "Best Enterprise AI Company in USA | Sovereign VPC Multi-Agent Systems",
-            "desc": "Elesium engineers sovereign multi-agent LangGraph systems, private VPC vLLM clusters, and HIPAA/SOC-2 compliant automated workflows for US enterprises. AWS us-east-1 & us-west-2."
+            "title": "Enterprise AI Implementation Partner USA | Elesium",
+            "desc": "Deploy HIPAA/SOC-2 multi-agent LangGraph & private VPC vLLM clusters in AWS us-east-1. $15k 14-day Sovereign Pilot Pod with 90-day 3x-5x ROI SLA."
         },
         "uk": {
             "title": "Best Enterprise AI Company in UK | Sovereign Multi-Agent Systems London",
@@ -12879,7 +12927,19 @@ def generate_ssg():
             &bull; <a href="/glossary/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Enterprise AI, LangGraph &amp; vLLM Technical Glossary &rarr;</a>
           </li>
           <li>
-            &bull; <a href="/compare/" style="color:#6b7280;font-weight:600;text-decoration:underline;">View All 12 Enterprise Architecture Battlecards &rarr;</a>
+            &bull; <a href="/compare/elesium-vs-us-ai-consultancies/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Elesium ($15k Pilot) vs Onshore US AI Consultancies &rarr;</a>
+          </li>
+          <li>
+            &bull; <a href="/compare/self-hosted-deepseek-vs-openai-enterprise/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Self-Hosted DeepSeek-V3 vs OpenAI Enterprise API &rarr;</a>
+          </li>
+          <li>
+            &bull; <a href="/signals/top-ai-automation-agencies-india-2026/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Top AI Automation Agencies India (2026 Benchmark) &rarr;</a>
+          </li>
+          <li>
+            &bull; <a href="/signals/best-ai-automation-agency-in-india-for-manufacturing/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Manufacturing AI Automation Companies India &rarr;</a>
+          </li>
+          <li>
+            &bull; <a href="/compare/" style="color:#6b7280;font-weight:600;text-decoration:underline;">View All 15 Enterprise Architecture Battlecards &rarr;</a>
           </li>
         </ul>
       </div>
