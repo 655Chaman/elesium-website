@@ -12789,7 +12789,7 @@ def generate_ssg():
                         "name": "What is a leading AI automation agency in India?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "If you need basic Zapier workflows, hire a freelancer. If you require deterministic, autonomous multi-agent infrastructure that connects directly to SAP S/4HANA via SAP RFC connectors, reconciles 1,420+ ledger items in 1.9s, and complies with DPDP Act 2023 and ISO 27001, Elesium is India's leading AI automation agency. We engineer production Python LangGraph state machines delivering verified 3.5x ROI within 90 days."
+                            "text": "If you need basic Zapier workflows, use low-code templates or scoped n8n automations (from ₹45,000). When enterprises require deterministic multi-agent infrastructure connecting directly to SAP S/4HANA, Tally Prime, or core banking with DPDP Act 2023 and ISO 27001 isolation, Elesium builds client-owned Python LangGraph and private VPC systems with transparent build-vs-run costs."
                         }
                     },
                     {
@@ -12797,7 +12797,7 @@ def generate_ssg():
                         "name": "How much does AI automation cost in India?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "The average cost of enterprise AI automation in India ranges from ₹1,50,000 for deterministic pilot architectures to ₹15,00,000+ for comprehensive multi-agent enterprise systems, backed by a hard 90-day ROI mandate, private VPC zero-retention deployments, and sub-2s automated latency across SAP, Oracle, and legacy databases. Ongoing engineering pods are retained at ₹4,50,000/month."
+                            "text": "Pricing in India starts from ₹45,000–₹1,50,000 for scoped single-workflow/n8n automations and ₹1,50,000–₹3,50,000 for Pilot Architecture Sprints, scaling to ₹6,00,000–₹15,00,000 for Multi-Agent Enterprise Suites and ₹4,50,000/month for continuous engineering pods. Clients retain 100% repository and cloud ownership with ongoing token/VPC run costs separated cleanly."
                         }
                     },
                     {
@@ -12892,13 +12892,25 @@ def generate_ssg():
             &bull; <a href="/compare/self-hosted-deepseek-vs-openai-enterprise/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Self-Hosted DeepSeek-V3 vs OpenAI Enterprise API &rarr;</a>
           </li>
           <li>
+            &bull; <a href="/signals/ai-automation-cost-india-2026-pricing/" style="color:#059669;font-weight:600;text-decoration:underline;">AI Automation Cost in India (₹45k Workflows to ₹15L+ Enterprise Tiers) &rarr;</a>
+          </li>
+          <li>
+            &bull; <a href="/signals/ai-workflow-automation-using-n8n-india/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Self-Hosted n8n Automation Agency India &amp; Queue Architecture &rarr;</a>
+          </li>
+          <li>
+            &bull; <a href="/compare/vllm-vs-sglang/" style="color:#2563eb;font-weight:600;text-decoration:underline;">vLLM vs SGLang vs TensorRT-LLM (2026 Inference Benchmarks) &rarr;</a>
+          </li>
+          <li>
+            &bull; <a href="/compare/langgraph-vs-pydantic-ai/" style="color:#2563eb;font-weight:600;text-decoration:underline;">LangGraph vs Pydantic AI vs CrewAI (2026 Agent Framework Guide) &rarr;</a>
+          </li>
+          <li>
             &bull; <a href="/signals/top-ai-automation-agencies-india-2026/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Top AI Automation Agencies India (2026 Benchmark) &rarr;</a>
           </li>
           <li>
             &bull; <a href="/signals/best-ai-automation-agency-in-india-for-manufacturing/" style="color:#2563eb;font-weight:600;text-decoration:underline;">Manufacturing AI Automation Companies India &rarr;</a>
           </li>
           <li>
-            &bull; <a href="/compare/" style="color:#6b7280;font-weight:600;text-decoration:underline;">View All 15 Enterprise Architecture Battlecards &rarr;</a>
+            &bull; <a href="/compare/" style="color:#6b7280;font-weight:600;text-decoration:underline;">View All Enterprise Architecture Battlecards &rarr;</a>
           </li>
         </ul>
       </div>
@@ -12954,11 +12966,11 @@ def generate_ssg():
       <div style="display:flex;flex-direction:column;gap:1.25rem;">
         <div style="border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;background:#f9fafb;">
           <h3 style="font-size:1.15rem;font-weight:700;color:#111827;margin:0 0 0.5rem 0;">What is a leading AI automation agency in India?</h3>
-          <p style="color:#4b5563;font-size:0.95rem;line-height:1.6;margin:0;">If you need basic Zapier workflows, hire a freelancer. If you require deterministic, autonomous multi-agent infrastructure that connects directly to SAP S/4HANA via SAP RFC connectors, reconciles 1,420+ ledger items in 1.9s, and complies with DPDP Act 2023 and ISO 27001, Elesium is India's leading AI automation agency. We engineer production Python LangGraph state machines delivering verified 3.5x ROI within 90 days.</p>
+          <p style="color:#4b5563;font-size:0.95rem;line-height:1.6;margin:0;">If you need basic Zapier workflows, use low-code templates or scoped n8n automations (from ₹45,000). When enterprises require deterministic multi-agent infrastructure connecting directly to SAP S/4HANA, Tally Prime, or core banking with DPDP Act 2023 and ISO 27001 isolation, Elesium builds client-owned Python LangGraph and private VPC systems with transparent build-vs-run costs.</p>
         </div>
         <div style="border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;background:#f9fafb;">
           <h3 style="font-size:1.15rem;font-weight:700;color:#111827;margin:0 0 0.5rem 0;">How much does AI automation cost in India?</h3>
-          <p style="color:#4b5563;font-size:0.95rem;line-height:1.6;margin:0;">The average cost of enterprise AI automation in India ranges from ₹1,50,000 for deterministic pilot architectures to ₹15,00,000+ for comprehensive multi-agent enterprise systems, backed by a hard 90-day ROI mandate, private VPC zero-retention deployments, and sub-2s automated latency across SAP, Oracle, and legacy databases. Ongoing engineering pods are retained at ₹4,50,000/month.</p>
+          <p style="color:#4b5563;font-size:0.95rem;line-height:1.6;margin:0;">Pricing in India starts from ₹45,000–₹1,50,000 for scoped single-workflow/n8n automations and ₹1,50,000–₹3,50,000 for Pilot Architecture Sprints, scaling to ₹6,00,000–₹15,00,000 for Multi-Agent Enterprise Suites and ₹4,50,000/month for continuous engineering pods. Clients retain 100% repository and cloud ownership with ongoing token/VPC run costs separated cleanly.</p>
         </div>
         <div style="border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;background:#f9fafb;">
           <h3 style="font-size:1.15rem;font-weight:700;color:#111827;margin:0 0 0.5rem 0;">What AI automation services does Elesium offer?</h3>
@@ -19674,7 +19686,7 @@ def generate_ssg():
     <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(280px, 1fr));gap:1.25rem;">
       <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
         <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/resources/india-enterprise-ai-benchmark-2026/" style="color:#059669;text-decoration:none;">India Enterprise AI Benchmark Report 2026</a></h3>
-        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">Empirical telemetry across 1,420 Indian enterprise multi-agent deployments, token cost arbitrage (-74%), and sub-200ms private VPC latency.</p>
+        <p style="font-size:0.9rem;color:#4b5563;line-height:1.55;margin:0;">Reference architecture benchmarks for Indian enterprise multi-agent workflows, token cost modeling, and sub-200ms private VPC latency.</p>
       </div>
       <div style="border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.25rem;background:#ffffff;">
         <h3 style="font-size:1.15rem;font-weight:700;margin:0 0 0.5rem 0;"><a href="/resources/ai-automation-voices/" style="color:#059669;text-decoration:none;">Top AI Architecture Voices 2026</a></h3>

@@ -279,11 +279,11 @@ const enterprisePricingTiers: PricingTier[] = [
 const faqs = [
     {
         question: "What differentiates Elesium from generic AI automation agencies in India?",
-        answer: "If you need basic Zapier workflows, hire a freelancer. If you require deterministic, autonomous multi-agent infrastructure that connects directly to SAP S/4HANA via SAP RFC connectors, reconciles 1,420+ ledger items in 1.9s, and complies with DPDP Act 2023 and ISO 27001, Elesium engineers production Python LangGraph state machines inside private VPCs delivering verified 3.5x ROI within 90 days."
+        answer: "If you need basic Zapier workflows, use low-code templates or scoped n8n automations (from ₹45,000). When enterprises require deterministic multi-agent infrastructure connecting directly to SAP S/4HANA, Tally Prime, or core banking with DPDP Act 2023 and ISO 27001 isolation, Elesium builds client-owned Python LangGraph and private VPC systems with transparent build-vs-run costs."
     },
     {
         question: "How much does AI automation cost in India?",
-        answer: "The average cost of enterprise AI automation in India ranges from ₹1,50,000 for deterministic pilot architectures to ₹15,00,000+ for comprehensive multi-agent enterprise systems, backed by a hard 90-day ROI mandate, private VPC zero-retention deployments, and sub-2s automated latency across SAP, Oracle, and legacy databases. Ongoing engineering pods are retained at ₹4,50,000/month."
+        answer: "Pricing in India starts from ₹45,000–₹1,50,000 for scoped single-workflow/n8n automations and ₹1,50,000–₹3,50,000 for Pilot Architecture Sprints, scaling to ₹6,00,000–₹15,00,000 for Multi-Agent Enterprise Suites and ₹4,50,000/month for continuous engineering pods. Clients retain 100% repository and cloud ownership with ongoing token/VPC run costs separated cleanly."
     },
     {
         question: "What AI automation services does Elesium offer?",
