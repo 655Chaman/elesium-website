@@ -11321,8 +11321,8 @@ def generate_ssg():
             "desc": "Deterministic LangGraph multi-agent architectures, private VPC vLLM clusters, and DPDP Act 2023 compliant enterprise AI engineered in Bengaluru."
         },
         "about": {
-            "title": "About Elesium | Enterprise AI Engineering",
-            "desc": "About Elesium Online: Shivamogga-based sovereign enterprise AI firm serving Bengaluru and India with LangGraph multi-agent systems and private VPC vLLM."
+            "title": "About Elesium",
+            "desc": "About Elesium Online: Indian enterprise AI engineering firm building private VPC multi-agent systems, n8n workflows, and DPDP Act 2023 automation."
         },
         "connector": {
             "title": "Elesium Connector Model | Direct B2B Pipeline",
@@ -19302,16 +19302,79 @@ def generate_ssg():
             }
             html_out = html_out.replace("</head>", f'\n<script type="application/ld+json">{json.dumps(serving_fabric_embed_schema, ensure_ascii=False)}</script>\n</head>')
 
-        elif route in ["authors/chaman-shah", "team/chaman-shah", "about"]:
+        elif route == "about":
+            about_html = """
+<div id="prerendered-about-content" style="max-width:960px;margin:0 auto;padding:2rem 1rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <nav style="font-size:0.85rem;color:#6b7280;margin-bottom:1.5rem;" aria-label="Breadcrumb">
+    <a href="/" style="color:#2563eb;text-decoration:none;">Home</a> &gt; <span>About Elesium</span>
+  </nav>
+  <header style="margin-bottom:2rem;">
+    <div style="color:#059669;font-weight:700;text-transform:uppercase;font-size:0.75rem;letter-spacing:0.06em;margin-bottom:0.5rem;">Enterprise AI Engineering Firm &bull; Est. 2024 &bull; Karnataka, India</div>
+    <h1 style="font-size:2.35rem;font-weight:800;line-height:1.2;margin:0 0 1rem 0;color:#111827;">About Elesium Online</h1>
+    <div class="answer-capsule" style="background:#0f172a;border:1px solid #1e3a8a;border-left:4px solid #38bdf8;border-radius:0.5rem;padding:1.25rem 1.5rem;margin:1.25rem 0 1.75rem 0;">
+      <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#38bdf8;margin-bottom:0.35rem;">Organization Summary &bull; Sovereign Systems Practice</div>
+      <p style="font-size:1.05rem;line-height:1.6;color:#f1f5f9;margin:0;font-weight:500;">Elesium (Elesium Online) is an Indian enterprise AI systems engineering firm operating from Shivamogga and Bengaluru, Karnataka, delivering deterministic LangGraph workflows, self-hosted n8n Queue Mode pipelines, and DPDP Act 2023 compliant private VPC AI infrastructure.</p>
+    </div>
+  </header>
+  <main id="main-content">
+    <section style="margin-bottom:2rem;display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1rem;">
+      <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
+        <h2 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">100% Client IP &amp; Code Ownership</h2>
+        <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0;">Every workflow, LangGraph Python service, Pydantic schema, and self-hosted n8n instance deploys inside the customer's own Git repositories and private AWS Mumbai, GCP, Azure, or on-premises VPC accounts.</p>
+      </div>
+      <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
+        <h2 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">Transparent Build vs Run Economics</h2>
+        <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0;">Scoped workflow builds start at ₹45,000–₹1,50,000; Document AI &amp; Tally/ERP bridges run ₹1,50,000–₹6,00,000; enterprise multi-agent VPC suites span ₹6,00,000–₹15,00,000+ with monthly API/GPU run costs quoted separately.</p>
+      </div>
+      <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
+        <h2 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">Leadership &amp; Verification</h2>
+        <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0;">Founded by <a href="/authors/chaman-shah/" style="color:#2563eb;text-decoration:underline;">Chaman Shah</a>. Independently listed on <a href="https://clutch.co/profile/elesium-online" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">Clutch</a>, <a href="https://www.goodfirms.co/company/elesium-online" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">GoodFirms</a>, and <a href="https://github.com/655Chaman/elesium-website" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">GitHub</a>.</p>
+      </div>
+    </section>
+    <section style="margin-bottom:2rem;border-top:1px solid #e5e7eb;padding-top:1.5rem;">
+      <h2 style="font-size:1.4rem;font-weight:700;color:#111827;margin-bottom:1rem;">Explore Practice Hubs &amp; Documentation</h2>
+      <ul style="line-height:1.8;color:#374151;">
+        <li><a href="/ai-automation-agency-india/" style="color:#059669;font-weight:600;">Enterprise AI Automation Agency India &rarr;</a></li>
+        <li><a href="/signals/ai-automation-cost-india-2026-pricing/" style="color:#2563eb;">AI Automation Cost in India (2026 Pricing Matrix) &rarr;</a></li>
+        <li><a href="/compare/vllm-vs-sglang/" style="color:#2563eb;">vLLM vs SGLang vs TensorRT-LLM Inference Benchmarks &rarr;</a></li>
+        <li><a href="/authors/chaman-shah/" style="color:#2563eb;">Founder &amp; Author Profile: Chaman Shah &rarr;</a></li>
+      </ul>
+    </section>
+  </main>
+</div>
+"""
+            root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
+            if root_pattern.search(html_out):
+                html_out = root_pattern.sub(lambda m: f'<div id="root">{about_html}</div>', html_out)
+            else:
+                html_out = html_out.replace('<div id="root"></div>', f'<div id="root">{about_html}</div>')
+
+            about_schema = {
+                "@context": "https://schema.org",
+                "@graph": [
+                    {
+                        "@type": "AboutPage",
+                        "@id": "https://elesium.online/about/#webpage",
+                        "name": full_title,
+                        "description": desc,
+                        "url": canonical_url,
+                        "mainEntity": {"@id": "https://elesium.online/#organization"},
+                        "isPartOf": {"@id": "https://elesium.online/#website"}
+                    },
+                    {
+                        "@type": "BreadcrumbList",
+                        "@id": "https://elesium.online/about/#breadcrumb",
+                        "itemListElement": [
+                            {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://elesium.online/"},
+                            {"@type": "ListItem", "position": 2, "name": "About Elesium", "item": canonical_url}
+                        ]
+                    }
+                ]
+            }
+            html_out = html_out.replace("</head>", f'\n<script type="application/ld+json">{json.dumps(about_schema, ensure_ascii=False)}</script>\n</head>')
+
+        elif route in ["authors/chaman-shah", "team/chaman-shah"]:
             author_content = render_author_profile_semantic_html()
-            if route == "about":
-                author_content = author_content.replace(
-                    "Chaman Shah — Principal AI Systems Architect &amp; Founder",
-                    "About Elesium | Sovereign Enterprise AI Engineering",
-                ).replace(
-                    "Principal Systems Architect &amp; Founder",
-                    "About Elesium Online &bull; Shivamogga &amp; Bengaluru, India",
-                )
             root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{author_content}</div>', html_out)

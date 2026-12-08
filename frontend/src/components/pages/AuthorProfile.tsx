@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { Helmet } from 'react-helmet-async'
 import { motion } from 'framer-motion'
 import { ShieldCheck, MapPin, Github, Linkedin, Twitter, BookOpen, Layers, Terminal, Award, ChevronRight, ChevronDown, ArrowUpRight } from 'lucide-react'
-import { Link } from 'react-router-dom'
+import { Link, useLocation } from 'react-router-dom'
 
 const FEATURED_ARTICLES = [
   {
@@ -51,65 +51,123 @@ const authorFaqs = [
 ]
 
 export default function AuthorProfile() {
+  const { pathname } = useLocation()
+  const isAboutRoute = pathname === '/about' || pathname === '/about/'
   const [openFaq, setOpenFaq] = useState<number | null>(0)
-  const bioSummary =
-    'Chaman Shah is the Founder of Elesium, building private AI automation software and direct business partner pipelines from Shivamogga, Karnataka for Bengaluru and global clients.'
+  const bioSummary = isAboutRoute
+    ? 'Elesium (Elesium Online) is an enterprise AI engineering and multi-agent systems firm operating from Shivamogga and Bengaluru, building DPDP-compliant private VPC automation.'
+    : 'Chaman Shah is the Founder of Elesium, building private AI automation software and direct business partner pipelines from Shivamogga, Karnataka for Bengaluru and global clients.'
 
-  const authorSchema = {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'Person',
-        '@id': 'https://elesium.online/authors/chaman-shah#person',
-        name: 'Chaman Shah',
-        givenName: 'Chaman',
-        familyName: 'Shah',
-        jobTitle: 'Founder, Elesium',
-        worksFor: {
-          '@type': 'Organization',
-          '@id': 'https://elesium.online/#organization',
-          name: 'Elesium',
-          url: 'https://elesium.online/',
+  const pageTitle = isAboutRoute
+    ? 'About Elesium | Enterprise AI Engineering'
+    : 'Chaman Shah | Founder, Elesium'
+  const canonicalUrl = isAboutRoute
+    ? 'https://elesium.online/about/'
+    : 'https://elesium.online/authors/chaman-shah/'
+
+  const activeFaqs = isAboutRoute
+    ? [
+        {
+          q: 'What does Elesium Online build?',
+          a: 'Elesium engineers deterministic LangGraph and Pydantic AI multi-agent workflows, self-hosted n8n Queue Mode pipelines, Tally/SAP ERP integrations, and private VPC vLLM/SGLang inference clusters.',
         },
-        url: 'https://elesium.online/authors/chaman-shah/',
-        sameAs: [
-          'https://github.com/655Chaman',
-          'https://linkedin.com/in/chaman-shah-elesium',
-          'https://x.com/elesium_online',
-          'https://elesium.online/portfolio/',
-        ],
-        description: bioSummary,
-      },
-      {
-        '@type': 'BreadcrumbList',
-        '@id': 'https://elesium.online/authors/chaman-shah#breadcrumb',
-        itemListElement: [
-          { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://elesium.online/' },
-          { '@type': 'ListItem', position: 2, name: 'Chaman Shah', item: 'https://elesium.online/authors/chaman-shah/' },
-        ],
-      },
-      {
-        '@type': 'ProfilePage',
-        '@id': 'https://elesium.online/authors/chaman-shah#webpage',
-        name: 'Chaman Shah | Founder, Elesium',
-        description: bioSummary,
-        url: 'https://elesium.online/authors/chaman-shah/',
-        mainEntity: { '@id': 'https://elesium.online/authors/chaman-shah#person' },
-      },
-      {
-        '@type': 'FAQPage',
-        '@id': 'https://elesium.online/authors/chaman-shah#faq',
-        mainEntity: authorFaqs.map((faq) => ({
-          '@type': 'Question',
-          name: faq.q,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: faq.a,
+        {
+          q: 'How is Elesium structured regarding pricing and client code ownership?',
+          a: 'Projects start from ₹45,000–₹1,50,000 for scoped workflow builds and scale to ₹6,00,000–₹15,00,000+ for multi-agent enterprise VPC systems, with 100% client-owned Git repositories and cloud infrastructure.',
+        },
+        {
+          q: 'Who leads architecture at Elesium?',
+          a: 'Principal AI Systems Architect and Founder Chaman Shah leads engineering delivery from Shivamogga and Bengaluru across Indian, US, UK, and UAE enterprise accounts.',
+        },
+      ]
+    : authorFaqs
+
+  const authorSchema = isAboutRoute
+    ? {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'AboutPage',
+            '@id': 'https://elesium.online/about/#webpage',
+            name: pageTitle,
+            description: bioSummary,
+            url: canonicalUrl,
+            mainEntity: { '@id': 'https://elesium.online/#organization' },
           },
-        })),
-      },
-    ],
-  }
+          {
+            '@type': 'BreadcrumbList',
+            '@id': 'https://elesium.online/about/#breadcrumb',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://elesium.online/' },
+              { '@type': 'ListItem', position: 2, name: 'About Elesium', item: 'https://elesium.online/about/' },
+            ],
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': 'https://elesium.online/about/#faq',
+            mainEntity: activeFaqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: { '@type': 'Answer', text: faq.a },
+            })),
+          },
+        ],
+      }
+    : {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'Person',
+            '@id': 'https://elesium.online/authors/chaman-shah#person',
+            name: 'Chaman Shah',
+            givenName: 'Chaman',
+            familyName: 'Shah',
+            jobTitle: 'Founder, Elesium',
+            worksFor: {
+              '@type': 'Organization',
+              '@id': 'https://elesium.online/#organization',
+              name: 'Elesium',
+              url: 'https://elesium.online/',
+            },
+            url: 'https://elesium.online/authors/chaman-shah/',
+            sameAs: [
+              'https://github.com/655Chaman',
+              'https://linkedin.com/in/chaman-shah-elesium',
+              'https://x.com/_CHAMAN_SHAH',
+              'https://elesium.online/portfolio/',
+            ],
+            description: bioSummary,
+          },
+          {
+            '@type': 'BreadcrumbList',
+            '@id': 'https://elesium.online/authors/chaman-shah#breadcrumb',
+            itemListElement: [
+              { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://elesium.online/' },
+              { '@type': 'ListItem', position: 2, name: 'Chaman Shah', item: 'https://elesium.online/authors/chaman-shah/' },
+            ],
+          },
+          {
+            '@type': 'ProfilePage',
+            '@id': 'https://elesium.online/authors/chaman-shah#webpage',
+            name: pageTitle,
+            description: bioSummary,
+            url: canonicalUrl,
+            mainEntity: { '@id': 'https://elesium.online/authors/chaman-shah#person' },
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': 'https://elesium.online/authors/chaman-shah#faq',
+            mainEntity: authorFaqs.map((faq) => ({
+              '@type': 'Question',
+              name: faq.q,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: faq.a,
+              },
+            })),
+          },
+        ],
+      }
 
   return (
     <motion.main
@@ -120,14 +178,14 @@ export default function AuthorProfile() {
       className="min-h-screen bg-white dark:bg-black text-gray-900 dark:text-white font-sans pt-24 pb-20 transition-colors duration-300"
     >
       <Helmet>
-        <title>Chaman Shah | Founder, Elesium</title>
+        <title>{pageTitle}</title>
         <meta name="description" content={bioSummary} />
-        <link rel="canonical" href="https://elesium.online/authors/chaman-shah/" />
-        <meta property="og:type" content="profile" />
-        <meta property="og:title" content="Chaman Shah | Founder, Elesium" />
+        <link rel="canonical" href={canonicalUrl} />
+        <meta property="og:type" content={isAboutRoute ? 'website' : 'profile'} />
+        <meta property="og:title" content={pageTitle} />
         <meta property="og:description" content={bioSummary} />
         <meta property="og:image" content="https://elesium.online/chaman-shah.png" />
-        <meta property="og:url" content="https://elesium.online/authors/chaman-shah/" />
+        <meta property="og:url" content={canonicalUrl} />
         <script type="application/ld+json">{JSON.stringify(authorSchema)}</script>
       </Helmet>
 
@@ -135,7 +193,7 @@ export default function AuthorProfile() {
         <nav className="mb-8 flex items-center gap-2 text-xs font-mono text-neutral-500" aria-label="Breadcrumb">
           <Link to="/ai/" className="hover:text-black dark:hover:text-white transition-colors">Home</Link>
           <ChevronRight className="w-3.5 h-3.5" />
-          <span className="text-black dark:text-white font-medium">Chaman Shah</span>
+          <span className="text-black dark:text-white font-medium">{isAboutRoute ? 'About Elesium' : 'Chaman Shah'}</span>
         </nav>
 
         {/* Bio Card */}
@@ -143,7 +201,7 @@ export default function AuthorProfile() {
           <div className="flex flex-col md:flex-row gap-8 items-start">
             <img
               src="/chaman-shah.png"
-              alt="Chaman Shah"
+              alt={isAboutRoute ? 'Elesium Engineering Practice' : 'Chaman Shah'}
               width="112"
               height="112"
               fetchPriority="high"
@@ -153,7 +211,7 @@ export default function AuthorProfile() {
             <div className="flex-1">
               <div className="flex flex-wrap items-center gap-3 mb-3">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-mono bg-white dark:bg-black text-black dark:text-white border border-neutral-200 dark:border-white/10">
-                  <ShieldCheck className="w-3.5 h-3.5" /> Author &amp; Founder
+                  <ShieldCheck className="w-3.5 h-3.5" /> {isAboutRoute ? 'Enterprise AI Engineering Firm' : 'Author & Founder'}
                 </span>
                 <span className="inline-flex items-center gap-1 text-xs font-mono text-neutral-500">
                   <MapPin className="w-3.5 h-3.5" /> Shivamogga, Karnataka (Serving Bengaluru &amp; Global)
@@ -161,14 +219,14 @@ export default function AuthorProfile() {
               </div>
 
               <h1 className="text-3xl sm:text-4xl font-bold tracking-tight text-black dark:text-white mb-2">
-                Chaman Shah
+                {isAboutRoute ? 'About Elesium Online' : 'Chaman Shah'}
               </h1>
               <p className="text-base text-neutral-500 font-medium mb-4">
-                Founder, Elesium
+                {isAboutRoute ? 'Sovereign Multi-Agent & Private VPC Systems Engineering' : 'Founder, Elesium'}
               </p>
 
               <p className="answer-capsule text-sm sm:text-base text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
-                Chaman leads engineering at Elesium, focused on private AI systems for business operations and direct B2B partner matching across finance, logistics, and manufacturing.
+                {bioSummary}
               </p>
 
               <div className="flex flex-wrap items-center justify-between gap-4 pt-5 border-t border-neutral-200 dark:border-white/10">
@@ -176,19 +234,19 @@ export default function AuthorProfile() {
                   <a href="https://github.com/655Chaman" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">
                     <Github className="w-4 h-4" /> GitHub
                   </a>
-                  <a href="https://linkedin.com/in/chaman-shah-elesium" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">
+                  <a href={isAboutRoute ? 'https://www.linkedin.com/company/elesium' : 'https://linkedin.com/in/chaman-shah-elesium'} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">
                     <Linkedin className="w-4 h-4" /> LinkedIn
                   </a>
-                  <a href="https://x.com/elesium_online" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">
+                  <a href="https://x.com/_CHAMAN_SHAH" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-xs font-mono text-neutral-600 dark:text-neutral-400 hover:text-black dark:hover:text-white transition-colors">
                     <Twitter className="w-4 h-4" /> X
                   </a>
                 </div>
 
                 <Link
-                  to="/portfolio/"
+                  to={isAboutRoute ? '/authors/chaman-shah/' : '/portfolio/'}
                   className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-black text-white dark:bg-white dark:text-black font-semibold text-xs rounded-full active:scale-[0.97] transition-all"
                 >
-                  <span>View Portfolio</span>
+                  <span>{isAboutRoute ? 'Founder Profile' : 'View Portfolio'}</span>
                   <ArrowUpRight className="w-3.5 h-3.5" />
                 </Link>
               </div>
@@ -291,7 +349,7 @@ export default function AuthorProfile() {
             Frequently Asked Questions
           </h2>
           <div className="space-y-3">
-            {authorFaqs.map((faq, idx) => {
+            {activeFaqs.map((faq, idx) => {
               const isOpen = openFaq === idx
               return (
                 <div
