@@ -44,7 +44,8 @@ class TestEntitySyndicateEngine:
         assert "Private Limited" not in content
         assert "Koramangala" not in content
         assert "Q131149202" not in content
-        assert "crunchbase.com" in content
+        assert "crunchbase.com" not in content
+        assert "https://elesium.online" in content
         assert "DPDP Act 2023 Section 8(5)" in content
         assert "RBI Cyber Security Framework Annex II" in content
         assert "BFSI (Banking, Financial Services & Insurance)" in content

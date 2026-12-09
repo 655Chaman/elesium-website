@@ -1,0 +1,110 @@
+category,match_type,keyword
+careers,exact,[job]
+careers,exact,[jobs]
+careers,phrase,"job description"
+careers,phrase,"job vacancy"
+careers,phrase,"job openings"
+careers,exact,[career]
+careers,exact,[careers]
+careers,exact,[internship]
+careers,exact,[internships]
+careers,exact,[salary]
+careers,exact,[salaries]
+careers,phrase,"hourly rate"
+careers,phrase,"fresher"
+careers,phrase,"entry level"
+careers,phrase,"work from home jobs"
+careers,phrase,"remote job"
+careers,phrase,"hiring process"
+careers,phrase,"interview questions"
+careers,phrase,"resume"
+careers,phrase,"cv template"
+careers,phrase,"glassdoor"
+careers,phrase,"indeed"
+careers,phrase,"linkedin jobs"
+free_piracy,exact,[free]
+free_piracy,phrase,"free download"
+free_piracy,phrase,"free trial"
+free_piracy,phrase,"free tier"
+free_piracy,phrase,"100% free"
+free_piracy,phrase,"free tool"
+free_piracy,phrase,"free software"
+free_piracy,phrase,"free online"
+free_piracy,exact,[open source]
+free_piracy,phrase,"open-source alternative"
+free_piracy,exact,[github]
+free_piracy,exact,[gitlab]
+free_piracy,phrase,"source code"
+free_piracy,exact,[crack]
+free_piracy,exact,[cracked]
+free_piracy,exact,[keygen]
+free_piracy,exact,[torrent]
+free_piracy,exact,[nulled]
+free_piracy,phrase,"pirated"
+free_piracy,phrase,"license key hack"
+free_piracy,phrase,"activation code free"
+academic,exact,[tutorial]
+academic,exact,[tutorials]
+academic,phrase,"how to build"
+academic,phrase,"how to create"
+academic,phrase,"step by step tutorial"
+academic,phrase,"for beginners"
+academic,exact,[course]
+academic,exact,[courses]
+academic,exact,[certification]
+academic,exact,[certificate]
+academic,exact,[udemy]
+academic,exact,[coursera]
+academic,exact,[edx]
+academic,exact,[syllabus]
+academic,exact,[curriculum]
+academic,exact,[lecture]
+academic,exact,[notes]
+academic,exact,[pdf download]
+academic,exact,[slideshare]
+academic,phrase,"research paper"
+academic,phrase,"thesis"
+academic,phrase,"dissertation"
+academic,phrase,"university"
+academic,phrase,"college project"
+academic,phrase,"student discount"
+academic,phrase,"homework"
+academic,phrase,"assignment"
+cheap_low_intent,exact,[cheap]
+cheap_low_intent,exact,[cheapest]
+cheap_low_intent,phrase,"dirt cheap"
+cheap_low_intent,exact,[fiverr]
+cheap_low_intent,exact,[upwork freelancer]
+cheap_low_intent,phrase,"under $10"
+cheap_low_intent,phrase,"under $50"
+cheap_low_intent,phrase,"low price"
+cheap_low_intent,phrase,"discount code"
+cheap_low_intent,phrase,"coupon"
+cheap_low_intent,phrase,"promo code"
+cheap_low_intent,phrase,"voucher"
+cheap_low_intent,phrase,"bargain"
+cheap_low_intent,phrase,"free alternative"
+consumer_info,phrase,"what is"
+consumer_info,phrase,"meaning of"
+consumer_info,phrase,"definition"
+consumer_info,phrase,"wikipedia"
+consumer_info,phrase,"history of"
+consumer_info,phrase,"examples of"
+consumer_info,phrase,"difference between"
+consumer_info,phrase,"pros and cons"
+consumer_info,phrase,"essay on"
+consumer_info,phrase,"advantages and disadvantages"
+consumer_info,phrase,"diagram of"
+consumer_info,phrase,"reddit review"
+consumer_info,phrase,"quora discussion"
+dev_debug,phrase,"stackoverflow"
+dev_debug,phrase,"error code"
+dev_debug,phrase,"syntax error"
+dev_debug,phrase,"npm install error"
+dev_debug,phrase,"docker exit 1"
+dev_debug,phrase,"github issues"
+dev_debug,phrase,"fix bug"
+dev_debug,phrase,"documentation"
+dev_debug,phrase,"api docs"
+dev_debug,phrase,"how to install"
+dev_debug,phrase,"pip install"

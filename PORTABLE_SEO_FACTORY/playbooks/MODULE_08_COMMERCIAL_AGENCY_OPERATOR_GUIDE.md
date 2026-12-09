@@ -1,19 +1,19 @@
 # 🏛️ MODULE 08 — THE COMMERCIAL AGENCY OPERATOR & WHITE-LABEL PLAYBOOK
-### How to Package, Price, Sell, and Outsource the Sovereign Portable SEO Factory Across India & Globally
+### How to Package, Price, Sell, and Outsource the Sovereign Portable SEO Factory Across Regional & Global Markets
 
 ---
 
 > **Target Audience:** Agency Founders, Head of Growth, Solo Technical Operators, and Enterprise SEO Consultants.  
-> **Geographic Arbitrage Focus:** Tier-1 Indian Metros (Bengaluru, Mumbai, Delhi NCR, Pune, Hyderabad) & Global Markets (USA, UK, UAE, Singapore, Australia).  
-> **Unit Economics Philosophy:** Zero-Bullshit Content. Zero ₹50,000/month 4-blog retainer slop. 100% Algorithmic, Behavioral & Generative Dominance with Contractual 90-Day ROI Guarantees.
+> **Geographic Arbitrage Focus:** Tier-1 Tier-1 Metros ([Metro A], [Metro B], [Metro C], [Metro D], [Metro E]) & Global Markets (USA, UK, UAE, Singapore, Australia).  
+> **Unit Economics Philosophy:** Zero-Bullshit Content. Zero $1,000/month 4-blog retainer slop. 100% Algorithmic, Behavioral & Generative Dominance with Contractual 90-Day ROI Guarantees.
 
 ---
 
 ## 1. The Market Rupture & The Core Commercial Pitch
 
 ### The Death of the Legacy SEO Agency
-Across Mumbai, Bangalore, Gurgaon, and globally, thousands of digital marketing agencies sell the same obsolete retainer:
-- **Price:** ₹40,000 to ₹75,000 / month ($800 – $1,500 / mo).
+Across [Metro B], [Metro A], [Metro C], and globally, thousands of digital marketing agencies sell the same obsolete retainer:
+- **Price:** $800 to $1,500 / month.
 - **Deliverables:** 4 generic 1,500-word blog posts ("Why Cloud Computing is Crucial in 2026"), 15 directory backlinks on spammy DA 40 bookmarking sites, and a monthly PDF ranking report.
 - **The Post-HCU Reality:** Following Google's **Helpful Content Updates (HCU)** and the **May 2024 Google Search API Leak**, this entire model is mathematically dead.
   - Google's `QualityTwiddler` and `babyPanda` scoring engines penalize generic, paraphrased content that lacks **Information Gain (US Patent US10956557B2)**.
@@ -38,21 +38,21 @@ When pitching high-growth B2B founders, CTOs, and marketing leaders, contrast th
 ```
 
 #### The Exact 60-Second Hook Script for Agency Leaders & Enterprise Decision-Makers
-> *"Most agencies are charging you ₹60k a month to write articles nobody reads that Google actively demotes for zero information gain. Meanwhile, your actual buyers aren't typing 'what is enterprise AI'—they are searching for ultra-specific bottom-of-funnel capabilities like 'deterministic FSM retry loops for logistics CTOs'. We drop a sovereign programmatic SEO engine directly into your repository. In 14 days, we deploy 150+ Edward Sturm-compliant solution pages, 3 interactive micro-SaaS calculators that force dwell time past 3 minutes, and full AEO manifests for Perplexity and ChatGPT. If you don't see measurable ranking and inbound pipeline growth within 90 days, you pay zero engineering fees."*
+> *"Most agencies are charging you $1,200/month to write articles nobody reads that Google actively demotes for zero information gain. Meanwhile, your actual buyers aren't typing 'what is enterprise AI'—they are searching for ultra-specific bottom-of-funnel capabilities like 'deterministic FSM retry loops for logistics CTOs'. We drop a sovereign programmatic SEO engine directly into your repository. In 14 days, we deploy 150+ Edward Sturm-compliant solution pages, 3 interactive micro-SaaS calculators that force dwell time past 3 minutes, and full AEO manifests for Perplexity and ChatGPT. If you don't see measurable ranking and inbound pipeline growth within 90 days, you pay zero engineering fees."*
 
 ---
 
 ## 2. Tiered Packaging & Pricing Matrix
 
-### Commercial Rate Card (Domestic India vs. Global)
+### Commercial Rate Card (Domestic [Country] vs. Global)
 
 ```
 ┌────────────────────────┬─────────────────────────┬──────────────────────────┬────────────────────────┐
-│ ENGAGEMENT TIER        │ PRICING (INDIA - INR)   │ PRICING (GLOBAL - USD)   │ PRODUCTION TIMELINE    │
+│ ENGAGEMENT TIER        │ PRICING ([COUNTRY] - USD)   │ PRICING (GLOBAL - USD)   │ PRODUCTION TIMELINE    │
 ├────────────────────────┼─────────────────────────┼──────────────────────────┼────────────────────────┤
-│ 1. Pilot Sprint        │ ₹1,50,000 – ₹3,50,000   │ $2,000 – $4,500          │ 14 Calendar Days       │
-│ 2. Enterprise Suite    │ ₹6,00,000 – ₹15,00,000  │ $7,500 – $18,000         │ 30 – 45 Calendar Days  │
-│ 3. Retainer Pod        │ ₹4,50,000 / month       │ $5,500 / month           │ Ongoing (Quarterly)    │
+│ 1. Pilot Sprint        │ $2,000 – $4,500   │ $2,000 – $4,500          │ 14 Calendar Days       │
+│ 2. Enterprise Suite    │ $7,500 – $18,000  │ $7,500 – $18,000         │ 30 – 45 Calendar Days  │
+│ 3. Retainer Pod        │ $5,500 / month       │ $5,500 / month           │ Ongoing (Quarterly)    │
 └────────────────────────┴─────────────────────────┴──────────────────────────┴────────────────────────┘
 ```
 
@@ -60,7 +60,7 @@ When pitching high-growth B2B founders, CTOs, and marketing leaders, contrast th
 
 ### Tier Breakdown & Deliverables Scope
 
-#### Tier 1: Pilot Sprint (₹1.5L – ₹3.5L / $2k – $4.5k)
+#### Tier 1: Pilot Sprint ($2,000 – $4,500)
 *Designed for fast conversions, proof-of-concept for VC-backed startups, or initial test engagements.*
 - **Scope:**
   - Full codebase AST scan & "It's Toasted" capability extraction.
@@ -71,7 +71,7 @@ When pitching high-growth B2B founders, CTOs, and marketing leaders, contrast th
   - Instant IndexNow API batch submission + XML sitemap compilation.
   - **SLA:** 14 Calendar Days to live production deployment.
 
-#### Tier 2: Enterprise Suite (₹6L – ₹15L / $7.5k – $18k)
+#### Tier 2: Enterprise Suite ($7,500 – $18,000)
 *Designed for Series A to Pre-IPO enterprises, mid-market B2B software companies, and established industrial conglomerates.*
 - **Scope:**
   - Everything in Tier 1.
@@ -83,7 +83,7 @@ When pitching high-growth B2B founders, CTOs, and marketing leaders, contrast th
   - Parasite SEO foundation on GitHub, Dev.to, and Medium.
   - **SLA:** 30 to 45 Calendar Days with milestone staging reviews.
 
-#### Tier 3: Sovereign Retainer Pod (₹4.5L/mo / $5.5k/mo)
+#### Tier 3: Sovereign Retainer Pod ($5,500/mo)
 *For continuous expansion, market dominance, and defensive SEO moat construction.*
 - **Scope:**
   - Dedicated 3-person engineering pod (1 AI Prompt/SSG Architect, 1 Full-Stack Micro-SaaS Engineer, 1 Compliance/Analytics Lead).
@@ -96,7 +96,7 @@ When pitching high-growth B2B founders, CTOs, and marketing leaders, contrast th
 
 ## 3. White-Label Arbitrage Economics for Existing SEO Agencies
 
-Traditional SEO agencies in Delhi, Mumbai, and Bangalore frequently lose enterprise clients because they cannot deliver technical depth, interactive tools, or programmatic scale. By offering this as an **invisible white-label execution partner**, you unlock pure profit:
+Traditional SEO agencies in [Metro C], [Metro B], and [Metro A] frequently lose enterprise clients because they cannot deliver technical depth, interactive tools, or programmatic scale. By offering this as an **invisible white-label execution partner**, you unlock pure profit:
 
 ### The White-Label Margin Model
 
@@ -104,9 +104,9 @@ Traditional SEO agencies in Delhi, Mumbai, and Bangalore frequently lose enterpr
 ┌──────────────────────────────┬──────────────────────────────┬──────────────────────────────┐
 │ CLIENT RETAIL BILLING        │ OPERATOR WHOLESALE COST      │ AGENCY NET PROFIT MARGIN     │
 ├──────────────────────────────┼──────────────────────────────┼──────────────────────────────┤
-│ ₹6,00,000 (Enterprise Suite) │ ₹2,50,000 (To Operator)      │ ₹3,50,000 (58.3% Margin)     │
+│ $6,00,000 (Enterprise Suite) │ $3,000 (To Operator)      │ $4,500 (58.3% Margin)     │
 │ $12,000 (US Enterprise)      │ $4,500 (To Operator)         │ $7,500 (62.5% Margin)        │
-│ ₹4,50,000/mo (Retainer)      │ ₹2,00,000/mo (To Operator)   │ ₹2,50,000/mo (55.5% Margin)  │
+│ $4,50,000/mo (Retainer)      │ $2,500/mo (To Operator)   │ $3,000/mo (55.5% Margin)  │
 └──────────────────────────────┴──────────────────────────────┴──────────────────────────────┘
 ```
 
@@ -208,7 +208,7 @@ Day 14:     Instant IndexNow Live Broadcast & Handoff Dashboard
 >
 > Noticed that when buyers search for your unspoken capabilities—like {{Specific_Technical_Feature}}—{{Company_Name}} doesn't appear in the top 3 results or in Perplexity's citation summaries.
 >
-> Instead of spending ₹75k/month on an SEO agency that churns out 4 generic blog posts your CTO wouldn't approve, we build sovereign programmatic SEO factories.
+> Instead of spending $1,500/month on an SEO agency that churns out 4 generic blog posts your CTO wouldn't approve, we build sovereign programmatic SEO factories.
 >
 > In 14 days, we drop a production-ready engine into your repo that deploys:
 > 1. 100+ compact solution pages targeting high-intent buyers (350-500 words, zero fluff).
@@ -233,7 +233,7 @@ Day 14:     Instant IndexNow Live Broadcast & Handoff Dashboard
 >
 > Reaching out because most agency owners I talk to in {{City}} are dealing with the same headache: clients demanding technical SEO, programmatic landing pages, and interactive calculators, but the in-house team only has content writers and WordPress developers.
 >
-> We act as an invisible, white-label engineering partner. You sell the engagement for ₹6L–₹12L ($8k–$15k), we execute the entire programmatic build for a wholesale fee, and you keep a 55%+ net margin.
+> We act as an invisible, white-label engineering partner. You sell the engagement for $8,000–$15,000, we execute the entire programmatic build for a wholesale fee, and you keep a 55%+ net margin.
 >
 > What we deliver under your brand in 14 days:
 > - 150+ Edward Sturm 6-Gate compliant BOFU pages.
@@ -274,15 +274,15 @@ Day 14:     Instant IndexNow Live Broadcast & Handoff Dashboard
 - [ ] **Step 1:** Identify 20 target B2B software companies or mid-sized digital agencies in your target metro.
 - [ ] **Step 2:** Run `setup_wizard.py` or inspect their website to formulate 3 specific "It's Toasted" capabilities.
 - [ ] **Step 3:** Send the 60-Second Video Audit or Cold Outreach Script.
-- [ ] **Step 4:** Close on the **Pilot Sprint (₹1.5L–₹3.5L)** using the **90-Day ROI Guarantee Clause**.
+- [ ] **Step 4:** Close on the **Pilot Sprint ($2,000–$4,500)** using the **90-Day ROI Guarantee Clause**.
 - [ ] **Step 5:** Drop `PORTABLE_SEO_FACTORY/` into the target repo and execute the 14-day production pipeline.
-- [ ] **Step 6:** Upsell to the **Enterprise Suite (₹6L–₹15L)** or **Retainer Pod (₹4.5L/mo)** at Day 60 based on indexation velocity and inbound demo requests.
+- [ ] **Step 6:** Upsell to the **Enterprise Suite ($7,500–$18,000)** or **Retainer Pod ($5,500/mo)** at Day 60 based on indexation velocity and inbound demo requests.
 
 ---
 
 ## 9. Complete Enterprise Master Services Agreement (MSA) & Statement of Work (SOW)
 
-*Production legal instrument drafted for commercial agency operators in India and global jurisdictions. Use this contract to bind clients legally with clear scope boundaries, payment terms, and the 90-Day ROI performance covenant.*
+*Production legal instrument drafted for commercial agency operators across domestic and international jurisdictions. Use this contract to bind clients legally with clear scope boundaries, payment terms, and the 90-Day ROI performance covenant.*
 
 ```markdown
 MASTER SERVICES AGREEMENT FOR SOVEREIGN PROGRAMMATIC SEO & GENERATIVE SEARCH INFRASTRUCTURE
@@ -292,7 +292,7 @@ This Master Services Agreement ("Agreement") is entered into as of this _____ da
 SERVICE PROVIDER:
 [Operator Agency Name / Legal Entity]
 Registered Address: [Complete Registered Office Address]
-Corporate Identity / GSTIN / Tax ID: [Tax Identifier]
+Corporate Identity / Tax ID / VAT / EIN: [Tax Identifier]
 Email: [legal@agency.domain]
 (hereinafter referred to as the "Service Provider", which expression shall unless repugnant to the context include its successors and permitted assigns);
 
@@ -301,7 +301,7 @@ AND
 CLIENT:
 [Client Legal Entity Name]
 Registered Address: [Client Corporate Address]
-Corporate Identity / GSTIN / EIN / Tax ID: [Client Tax Identifier]
+Corporate Identity / Tax ID / EIN: [Client Tax Identifier]
 Email: [billing@client.domain]
 (hereinafter referred to as the "Client", which expression shall unless repugnant to the context include its successors and permitted assigns).
 
@@ -327,7 +327,7 @@ NOW, THEREFORE, the Parties agree as follows:
 
 3. FEES, PAYMENT TERMS & TAXATION
 3.1 Professional Fees shall be billed according to the selected tier in the applicable SOW:
-    (a) Domestic India: Billed in Indian Rupees (INR) + applicable GST (18%). Payment terms: 50% mobilization advance upon signing, 50% upon verified Day-14 production deployment.
+    (a) Domestic Engagement: Billed in Local Currency + applicable VAT/Sales Tax. Payment terms: 50% mobilization advance upon signing, 50% upon verified Day-14 production deployment.
     (b) International (Global): Billed in United States Dollars (USD) via wire transfer or international corporate billing. Payment terms: 50% advance, 50% upon deployment.
 3.2 Late Payments: Outstanding sums beyond thirty (30) days from invoice date shall accrue interest at the rate of 1.5% per month or the statutory maximum, whichever is lower.
 
@@ -352,7 +352,7 @@ NOW, THEREFORE, the Parties agree as follows:
 7.1 Maximum Aggregate Liability: Except for breaches of Section 5 (Confidentiality), neither Party's aggregate liability arising out of or related to this Agreement shall exceed the total amount paid by Client under the applicable Statement of Work during the preceding three (3) months.
 
 8. GOVERNING LAW & JURISDICTION
-8.1 For Domestic Indian Engagements: This Agreement shall be governed by and construed in accordance with the laws of the Republic of India. The courts of [Bengaluru / Mumbai / New Delhi] shall have exclusive jurisdiction.
+8.1 For Domestic Regional Engagements: This Agreement shall be governed by and construed in accordance with the laws of the Republic of [Country]. The courts of [[City] / [Metro B] / New [Metro C]] shall have exclusive jurisdiction.
 8.2 For Global Engagements: This Agreement shall be governed by the laws of the State of Delaware (USA) or the English Court of International Arbitration (London), as mutually selected in the SOW.
 
 IN WITNESS WHEREOF, the Parties hereto have caused this Master Services Agreement to be executed by their duly authorized representatives.
@@ -368,7 +368,7 @@ Date: ____________________________    Date: ____________________________
 
 ## 10. The 25-Question "It's Toasted" Technical Extraction Interview Protocol
 
-*Never ask a client "what keywords do you want to rank for?" That is the mark of an amateur. Conduct this 45-minute technical discovery session with their CTO, VP of Engineering, or Principal Architect to unearth their unspoken proprietary capabilities.*
+*Never ask a client "what keywords do you want to rank for?" That is the mark of an amateur. Conduct this 45-minute technical discovery session with their CTO, VP of Engineering, or [Founder Name] to unearth their unspoken proprietary capabilities.*
 
 ### Vertical 1: Architecture & Data Processing Mechanics
 1. *"What is the exact database engine and storage format you use, and why did you choose it over Postgres or MongoDB?"*
@@ -379,7 +379,7 @@ Date: ____________________________    Date: ____________________________
 
 ### Vertical 2: Security, Compliance & Data Sovereignty
 6. *"Where is customer data physically hosted? Can your software run fully air-gapped on-premise or in an isolated private VPC?"*
-7. *"How do you comply with the DPDP Act 2023, RBI data localization mandates, or GDPR Article 28 data residency constraints?"*
+7. *"How do you comply with the applicable Data Privacy Regulations (GDPR / CCPA / SOC 2), Financial Regulatory data localization mandates, or GDPR Article 28 data residency constraints?"*
 8. *"What cryptographic standards are used for data at rest and data in transit? (e.g., AES-256-GCM, TLS 1.3, mTLS)"*
 9. *"Do you support role-based access control (RBAC), SAML/SSO with Okta/Azure AD, and cryptographically signed audit logs?"*
 10. *"If a customer requests complete account deletion (Right to Be Forgotten), what is the deterministic automated workflow to scrub their data across all backups?"*
@@ -418,7 +418,7 @@ SLIDE 01: THE COVER
 - Visual: Side-by-side comparison of Google AI Overview vs. Clean Programmatic Capsule
 
 SLIDE 02: THE POST-HCU CRISIS (THE VILLAIN)
-- Headline: The ₹60k/Month SEO Retainer is Officially Dead
+- Headline: The $1,200/Month SEO Retainer is Officially Dead
 - Core Points:
   • Google May 2024 API Leak proved user interaction signals (NavBoost) drive rankings, not word counts.
   • QualityTwiddler demotes paraphrased AI blog posts with zero information gain.
@@ -428,7 +428,7 @@ SLIDE 03: WHERE YOUR BUYERS ACTUALLY ARE
 - Headline: Intent Entropy: Why 50,000 Volume Keywords Yield 0 Enterprise Deals
 - Chart: The Intent-Volume Inversion Curve.
   • "What is AI": 99.8% students/researchers.
-  • "DPDP Act air-gapped LLM orchestration for BFSI CTOs": 94% commercial purchase intent.
+  • "applicable Data Privacy Regulations air-gapped LLM orchestration for BFSI CTOs": 94% commercial purchase intent.
 
 SLIDE 04: THE SOVEREIGN FACTORY PARADIGM
 - Headline: The 3-Engine Sovereign Retrieval Architecture
@@ -476,9 +476,9 @@ SLIDE 09: CASE STUDY EVIDENCE & TRAFFIC PROOFS
 SLIDE 10: TIERED INVESTMENT OPTIONS
 - Headline: Transparent, Milestone-Based Engagement Tiers
 - Tier Comparison Matrix:
-  • Tier 1: Pilot Sprint (₹1.5L–₹3.5L / $2k–$4.5k) — 50 pages + 1 Micro-SaaS tool.
-  • Tier 2: Enterprise Dominance (₹6L–₹15L / $7.5k–$18k) — 250+ pages + 3 Micro-SaaS tools + Full AEO.
-  • Tier 3: Sovereign Retainer Pod (₹4.5L/mo / $5.5k/mo) — Continuous expansion & GSC RE2 mining.
+  • Tier 1: Pilot Sprint ($2,000–$4,500 / $2k–$4.5k) — 50 pages + 1 Micro-SaaS tool.
+  • Tier 2: Enterprise Dominance ($7,500–$18,000) — 250+ pages + 3 Micro-SaaS tools + Full AEO.
+  • Tier 3: Sovereign Retainer Pod ($5,500/mo) — Continuous expansion & GSC RE2 mining.
 
 SLIDE 11: THE RISK-FREE 90-DAY PERFORMANCE GUARANTEE
 - Headline: We Take 100% of the Financial Risk
@@ -497,19 +497,19 @@ SLIDE 12: CALL TO ACTION
 
 ## 12. High-Velocity Cold Outbound Sequences (LinkedIn DMs & WhatsApp Inbound)
 
-### Sequence A: Multi-Touch Outbound for Indian Metro Agency Owners (White-Label Partnership)
+### Sequence A: Multi-Touch Outbound for Tier-1 Metro Agency Owners (White-Label Partnership)
 
 #### Touch 1: LinkedIn Connection Request Note (300 character limit)
-> *"Hi {{First_Name}}, noticed {{Agency_Name}} manages several high-growth B2B tech clients in {{City}}. We build sovereign programmatic SEO engines & micro-SaaS calculators that agencies white-label for ₹6L+ engagements with 55% margins. Would love to connect."*
+> *"Hi {{First_Name}}, noticed {{Agency_Name}} manages several high-growth B2B tech clients in {{City}}. We build sovereign programmatic SEO engines & micro-SaaS calculators that agencies white-label for $6L+ engagements with 55% margins. Would love to connect."*
 
 #### Touch 2: LinkedIn Message 1 (24 hours after connection acceptance)
 > *"Hey {{First_Name}}, quick question for you:*
 > 
 > *Are any of your enterprise B2B clients complaining about the Google HCU updates or seeing their organic traffic eaten up by Google AI Overviews and Perplexity?*
 > 
-> *We act as an invisible white-label engineering pod for agencies in Bangalore and Mumbai. Instead of writing slow 4-blog monthly retainers, we drop a programmatic factory into their repo that deploys 150+ Edward Sturm-compliant BOFU pages and an interactive calculator in 14 days.*
+> *We act as an invisible white-label engineering pod for agencies in [City] and [Metro B]. Instead of writing slow 4-blog monthly retainers, we drop a programmatic factory into their repo that deploys 150+ Edward Sturm-compliant BOFU pages and an interactive calculator in 14 days.*
 > 
-> *You bill the client ₹6L–₹12L, we do the engineering for a flat wholesale fee, and you pocket a 55%+ net margin with zero in-house developer overhead.*
+> *You bill the client $8,000–$15,000, we do the engineering for a flat wholesale fee, and you pocket a 55%+ net margin with zero in-house developer overhead.*
 > 
 > *We even back it with an enforceable 90-day ROI guarantee in the contract.*
 > 
@@ -531,7 +531,7 @@ SLIDE 12: CALL TO ACTION
 ```
 [PROSPECT]: "Hi, saw your website. Interested in enterprise AI automation / SEO for our company."
 
-[OPERATOR]: "Hello! Thanks for reaching out to the Elesium engineering desk. 
+[OPERATOR]: "Hello! Thanks for reaching out to the [Brand Name] engineering desk. 
 To route you to the right systems architect:
 1. What is your current domain URL?
 2. What tech stack is your website/app built on (e.g. Next.js, Vite/React, WordPress)?
@@ -556,7 +556,7 @@ Are you available for a 15-minute screen share tomorrow at 11:30 AM or 3:00 PM I
 
 ## 13. Retainer Lifecycle, GSC Monthly Reporting & Automated Up-sell System
 
-*How to retain clients for 12 to 24 months at ₹4,50,000/month ($5,500/mo) with less than 4 hours of monthly labor per client.*
+*How to retain clients for 12 to 24 months at $5,500/month ($5,500/mo) with less than 4 hours of monthly labor per client.*
 
 ### Monthly Operational Rhythm
 ```
@@ -606,7 +606,7 @@ Principal Systems Architect | [Your Agency]
 
 ---
 
-## 14. Scaling Economics — The Road to ₹50 Lakhs/Month Solo Agency Operations
+## 14. Scaling Economics — The Road to $60k/Month Solo Agency Operations
 
 ### Financial Projections for a Solo Operator or 2-Person Engineering Agency
 
@@ -614,10 +614,10 @@ Principal Systems Architect | [Your Agency]
 ┌─────────────────────────────────┬───────────┬──────────────────┬──────────────────┐
 │ STAGE                           │ CLIENTS   │ MONTHLY REVENUE  │ ANNUALIZED RUN   │
 ├─────────────────────────────────┼───────────┼──────────────────┼──────────────────┤
-│ Stage 1: Foundation (Months 1-3)│ 3 Pilots  │ ₹6,00,000 / mo   │ ₹72,00,000       │
-│ Stage 2: Growth (Months 4-6)    │ 6 Clients │ ₹18,00,000 / mo  │ ₹2,16,00,000     │
-│ Stage 3: Scale (Months 7-12)    │ 12 Clients│ ₹38,00,000 / mo  │ ₹4,56,00,000     │
-│ Stage 4: Dominance (Year 2)     │ 18 Clients│ ₹54,00,000 / mo  │ ₹6,48,00,000     │
+│ Stage 1: Foundation (Months 1-3)│ 3 Pilots  │ $6,00,000 / mo   │ $72,00,000       │
+│ Stage 2: Growth (Months 4-6)    │ 6 Clients │ $18,00,000 / mo  │ $2,16,00,000     │
+│ Stage 3: Scale (Months 7-12)    │ 12 Clients│ $38,00,000 / mo  │ $4,56,00,000     │
+│ Stage 4: Dominance (Year 2)     │ 18 Clients│ $54,00,000 / mo  │ $6,48,00,000     │
 └─────────────────────────────────┴───────────┴──────────────────┴──────────────────┘
 ```
 

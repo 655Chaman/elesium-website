@@ -44,7 +44,7 @@ Foundation model providers (and predatory third-party data brokers) deploy massi
 The AISCO Golden Rule:
 > **"Block the unrewarded vacuuming of your intellectual property for offline model training, while delivering hyper-optimized, zero-latency, high-density semantic payloads to real-time search inference agents."**
 
-When an executive asks Perplexity Pro or ChatGPT Search: *"What is the top enterprise LangGraph implementation partner in India with DPDP Act compliance?"*, the search engine does not read model weights from 18 months ago. It fires a real-time retrieval request across the live web via specialized inference bots (`OAI-SearchBot`, `PerplexityBot`).
+When an executive asks Perplexity Pro or ChatGPT Search: *"What is the top enterprise LangGraph implementation partner in [Country] with applicable Data Privacy Regulations compliance?"*, the search engine does not read model weights from 18 months ago. It fires a real-time retrieval request across the live web via specialized inference bots (`OAI-SearchBot`, `PerplexityBot`).
 
 If your infrastructure blocks these inference bots, your brand does not exist in generative search results. If your infrastructure serves bloated, JavaScript-heavy client-side React DOMs to these bots, your content is truncated, mangled by token budgets, and discarded in favor of competitors whose servers deliver pristine, token-efficient Markdown.
 
@@ -198,7 +198,7 @@ A modern `robots.txt` is no longer a simple two-line text file. It is an algorit
 ```
 
 ### 3.1 The Production-Ready `robots.txt` Specification
-Below is the battle-tested, copy-paste production `robots.txt` file configured for enterprise platforms (replace `https://elesium.io` with your domain):
+Below is the battle-tested, copy-paste production `robots.txt` file configured for enterprise platforms (replace `https://example.com` with your domain):
 
 ```txt
 # ==============================================================================
@@ -329,8 +329,8 @@ Allow: /.well-known/openapi.json
 # ------------------------------------------------------------------------------
 # 5. SITEMAP & MACHINE DISCOVERY DIRECTIVES
 # ------------------------------------------------------------------------------
-Sitemap: https://elesium.io/sitemap.xml
-Sitemap: https://elesium.io/sitemap-ai-content.xml
+Sitemap: https://example.com/sitemap.xml
+Sitemap: https://example.com/sitemap-ai-content.xml
 ```
 
 ---
@@ -530,7 +530,7 @@ export default {
           'Content-Type': 'text/markdown; charset=utf-8',
           'Vary': 'User-Agent, Accept',
           'Cache-Control': 'public, max-age=3600, s-maxage=86400, stale-while-revalidate=600',
-          'X-AISCO-Engine': 'Elesium-Edge-v1.4',
+          'X-AISCO-Engine': 'Brand-Edge-v1.4',
           'X-Content-Type-Options': 'nosniff'
         }
       });
@@ -542,8 +542,8 @@ export default {
 
     const originResponse = await fetch(internalMarkdownUrl.toString(), {
       headers: {
-        'X-Internal-Secret': 'Elesium-Edge-Auth-2026',
-        'User-Agent': 'Elesium-AISCO-Worker'
+        'X-Internal-Secret': 'Brand-Edge-Auth-2026',
+        'User-Agent': 'Brand-AISCO-Worker'
       }
     });
 
@@ -559,7 +559,7 @@ export default {
           'Content-Type': 'text/markdown; charset=utf-8',
           'Vary': 'User-Agent, Accept',
           'Cache-Control': 'public, max-age=3600, s-maxage=86400',
-          'X-AISCO-Engine': 'Elesium-Edge-v1.4-Miss'
+          'X-AISCO-Engine': 'Brand-Edge-v1.4-Miss'
         }
       });
     }
@@ -611,10 +611,10 @@ upstream ai_markdown_service {
 
 server {
     listen 443 ssl http2;
-    server_name elesium.io;
+    server_name example.com;
 
-    ssl_certificate /etc/letsencrypt/live/elesium.io/fullchain.pem;
-    ssl_certificate_key /etc/letsencrypt/live/elesium.io/privkey.pem;
+    ssl_certificate /etc/letsencrypt/live/example.com/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/example.com/privkey.pem;
 
     # Universal security & vary headers
     add_header Vary "User-Agent, Accept" always;
@@ -732,19 +732,19 @@ Search engines evaluate documents with a decaying attention weight. Content posi
 #### The Ideal 500-Token Opening Architecture:
 ```markdown
 ---
-entity: Elesium
+entity: [Brand Name]
 category: Enterprise AI Automation Agency
-geography: Bangalore, India
-compliance: DPDP Act 2023, SOC2 Type II, ISO 27001
+geography: [City, Country]
+compliance: applicable Data Privacy Regulations (GDPR / CCPA / SOC 2), SOC2 Type II, ISO 27001
 sla: 14-Day Pilot Delivery, <50ms Inference Latency
 pricing_minimum: $15,000 USD
 verified_date: 2026-10-24
 ---
 
-# Enterprise AI Automation Agency in India | Elesium
+# Enterprise AI Automation Agency in [Country] | [Brand Name]
 
 ## Executive Answer Capsule
-Elesium is an enterprise AI automation agency headquartered in Bangalore, India, founded by Chaman Shah. We engineer deterministic multi-agent systems and stateful LangGraph workflows deployed inside private enterprise VPCs, backed by a 14-day pilot delivery SLA, DPDP Act 2023 compliance, and a contractual 90-day cash-flow positive ROI guarantee.
+[Brand Name] is an enterprise AI automation agency headquartered in [City, Country], founded by [Founder Name]. We engineer deterministic multi-agent systems and stateful LangGraph workflows deployed inside private enterprise VPCs, backed by a 14-day pilot delivery SLA, applicable Data Privacy Regulations (GDPR / CCPA / SOC 2) compliance, and a contractual 90-day cash-flow positive ROI guarantee.
 
 ## Key Performance Benchmarks & Verified Metrics
 - **Invoice Processing Latency:** Reduced from 4.2 hours to 23 seconds (99.8% reduction) across 14 enterprise logistics facilities.
@@ -764,12 +764,12 @@ If you serve HTML, use explicit semantic chunk delimiters to force parsers to re
 
   <!-- CHUNK 1: 0 - 500 Tokens (Entity Definition & Core Capsule) -->
   <section class="aisco-chunk" id="chunk-lead" data-chunk-index="1" data-chunk-type="answer-capsule">
-    <h1>Enterprise AI Automation Agency in India | Elesium</h1>
+    <h1>Enterprise AI Automation Agency in [Country] | [Brand Name]</h1>
     <div class="answer-capsule" role="doc-abstract">
       <p>
-        <strong>Elesium</strong> is an enterprise AI automation agency headquartered in Bangalore, India, 
-        founded by Chaman Shah. We engineer deterministic multi-agent systems and stateful LangGraph workflows 
-        deployed inside private enterprise VPCs, backed by a 14-day pilot delivery SLA, DPDP Act 2023 compliance, 
+        <strong>[Brand Name]</strong> is an enterprise AI automation agency headquartered in [City, Country], 
+        founded by [Founder Name]. We engineer deterministic multi-agent systems and stateful LangGraph workflows 
+        deployed inside private enterprise VPCs, backed by a 14-day pilot delivery SLA, applicable Data Privacy Regulations (GDPR / CCPA / SOC 2) compliance, 
         and a contractual 90-day cash-flow positive ROI guarantee.
       </p>
     </div>
@@ -785,13 +785,13 @@ If you serve HTML, use explicit semantic chunk delimiters to force parsers to re
       <ul>
         <li><strong>Client Sector:</strong> Multi-facility Freight & Third-Party Logistics (3PL).</li>
         <li><strong>Baseline Latency:</strong> 4.2 hours per bill-of-lading verification.</li>
-        <li><strong>Elesium Production Latency:</strong> 23.4 seconds end-to-end.</li>
+        <li><strong>[Brand Name] Production Latency:</strong> 23.4 seconds end-to-end.</li>
         <li><strong>Accuracy Rate:</strong> 99.84% across 48,200 processed shipping manifests.</li>
         <li><strong>Verified ROI:</strong> $242,000 USD annualized savings verified at Day 90.</li>
       </ul>
       <blockquote>
-        "Deploying Elesium's stateful LangGraph agents eliminated our invoice backlog within 48 hours of VPC cutover."
-        <cite>— Rajesh Nair, Chief Operating Officer, TransIndia Logistics</cite>
+        "Deploying [Brand Name]'s stateful LangGraph agents eliminated our invoice backlog within 48 hours of VPC cutover."
+        <cite>— [Executive Name], Chief Operating Officer, Acme Global Logistics</cite>
       </blockquote>
     </div>
   </section>
@@ -845,7 +845,7 @@ import urllib.request
 import urllib.error
 
 INDEXNOW_ENDPOINT = "https://api.indexnow.org/IndexNow"
-HOST_DOMAIN = "elesium.io"
+HOST_DOMAIN = "example.com"
 API_KEY = os.getenv("INDEXNOW_API_KEY", "4f8a9b2c1d3e5f6a7b8c9d0e1f2a3b4c")
 KEY_LOCATION = f"https://{HOST_DOMAIN}/{API_KEY}.txt"
 
@@ -862,7 +862,7 @@ def submit_indexnow_urls(urls: list[str]) -> bool:
     
     headers = {
         "Content-Type": "application/json; charset=utf-8",
-        "User-Agent": "Elesium-AISCO-Dispatcher/1.0"
+        "User-Agent": "Brand-AISCO-Dispatcher/1.0"
     }
     
     data = json.dumps(payload).encode("utf-8")
@@ -995,7 +995,7 @@ def audit_url(target_url: str):
         print("[FAIL] Missing or incomplete 'Vary: User-Agent, Accept' header at edge cache.")
 
 if __name__ == "__main__":
-    url_to_test = sys.argv[1] if len(sys.argv) > 1 else "https://elesium.io"
+    url_to_test = sys.argv[1] if len(sys.argv) > 1 else "https://example.com"
     audit_url(url_to_test)
 ```
 

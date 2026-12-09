@@ -41,7 +41,7 @@ export default {
     if (isAiCrawler(request)) {
       // If client is an AI crawler, request markdown version or transform response
       const originResponse = await fetch(request);
-      
+
       // Pass-through if already markdown
       if (originResponse.headers.get("Content-Type")?.includes("text/markdown")) {
         return originResponse;
@@ -55,7 +55,8 @@ export default {
         if (mdResponse.ok) {
           const newHeaders = new Headers(mdResponse.headers);
           newHeaders.set("Content-Type", "text/markdown; charset=utf-8");
-          newHeaders.set("X-AEO-Transformer", "Elesium-Cloudflare-GEO");
+          newHeaders.set("X-AEO-Transformer", "Portable-Cloudflare-GEO");
+          newHeaders.set("X-GEO-Markdown-Served", "true");
           newHeaders.set("Vary", "User-Agent, Accept");
           return new Response(mdResponse.body, { status: 200, headers: newHeaders });
         }

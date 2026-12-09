@@ -93,7 +93,7 @@ When an interactive calculator is packaged as an embeddable widget, high-DR indu
 
 Each embedded iframe renders the mandatory watermark attribution link:
 ```html
-Calculated via <a href="https://elesium.online/solutions" target="_blank" rel="noopener noreferrer">Elesium Enterprise AI Solutions</a>
+Calculated via <a href="https://example.com/solutions" target="_blank" rel="noopener noreferrer">[Brand Name] Solutions</a>
 ```
 
 If 50 authoritative B2B blogs with an average Domain Rating (DR) of 65 and an average outbound link count of $C(P_i) \le 12$ embed the calculator, the aggregate link equity funneled into the destination solution hub is:
@@ -111,7 +111,7 @@ $$PR_{\text{hub}} = (1 - d) + d \sum_{i=1}^{50} \frac{PR(P_i)}{C(P_i)}$$
 |                           |                                                             |
 |                           v  (50 Contextual Editorial Links)                           |
 |       +-------------------------------------------------------+                         |
-|       |   CANONICAL /solutions HUB (Elesium Master Page)      |  <-- PageRank Absorbed  |
+|       |   CANONICAL /solutions HUB ([Brand Name] Master Page)      |  <-- PageRank Absorbed  |
 |       +-------------------------------------------------------+                         |
 |           |                                       |                                     |
 |           v (Internal Inbound Links)              v (Internal Inbound Links)            |
@@ -137,10 +137,10 @@ To remain 100% compliant and avoid algorithmic suppression:
 
 2. **Anchor Text Distribution Discipline:**
    The embed code must rotate attribution anchors across a pre-approved editorial array to ensure natural anchor diversity:
-   * **70% Brand + Topic Descriptor:** `Elesium Enterprise AI Solutions`
-   * **15% Pure Functional / Architectural:** `Elesium Autonomous Systems Architecture`
-   * **10% Branded Root Anchor:** `Elesium Online`
-   * **5% Pure Navigational URL:** `elesium.online/solutions`
+   * **70% Brand + Topic Descriptor:** `[Brand Name] Solutions`
+   * **15% Pure Functional / Architectural:** `[Brand Name] Systems Architecture`
+   * **10% Branded Root Anchor:** `[Brand Name]`
+   * **5% Pure Navigational URL:** `example.com/solutions`
    * **0% Exact-Match Spam Anchors:** Never use anchors like *"Best Cheap AI Agency"*, *"Hire Python Developers"*, or *"Fastest AI Consulting"*.
 
 3. **Domain Authority Thresholding (Minimum DR Floor):**
@@ -164,7 +164,7 @@ graph TD
     
     C -->|Embedded in 3rd-Party Blogs| G[Clean UI Chrome: No Nav / No Footer]
     C -->|Auto-Resizing Iframe| H[Window postMessage Height Emitter]
-    C -->|Passes PageRank| I["Mandatory Clean Watermark: Calculated via Elesium"]
+    C -->|Passes PageRank| I["Mandatory Clean Watermark: Calculated via [Brand Name]"]
 ```
 
 ### 3.1 The Standalone Route (`/tools/[tool-slug]`)
@@ -284,11 +284,11 @@ interface EmbedModalProps {
 export default function EmbedModal({ toolSlug, toolTitle, onClose }: EmbedModalProps) {
   const [copied, setCopied] = useState(false);
 
-  const embedCode = `<!-- Elesium ${toolTitle} Embed -->
-<div class="elesium-calc-wrapper" style="width:100%; max-width:850px; margin:20px auto;">
+  const embedCode = `<!-- [Brand Name] ${toolTitle} Embed -->
+<div class="brand-calc-wrapper" style="width:100%; max-width:850px; margin:20px auto;">
   <iframe 
-    id="elesium-calc-frame"
-    src="https://elesium.online/embed/${toolSlug}" 
+    id="brand-calc-frame"
+    src="https://example.com/embed/${toolSlug}" 
     width="100%" 
     height="650" 
     style="border:0; border-radius:16px; overflow:hidden; display:block; background:#020617;" 
@@ -298,8 +298,8 @@ export default function EmbedModal({ toolSlug, toolTitle, onClose }: EmbedModalP
 </div>
 <script>
   window.addEventListener('message', function(e) {
-    if (e.data && e.data.type === 'elesium-embed-resize') {
-      var frame = document.getElementById('elesium-calc-frame');
+    if (e.data && e.data.type === 'brand-embed-resize') {
+      var frame = document.getElementById('brand-calc-frame');
       if (frame) frame.style.height = e.data.height + 'px';
     }
   });
@@ -363,12 +363,12 @@ Every standalone tool route (`/tools/[slug]`) must embed an institutional Schema
   "@graph": [
     {
       "@type": ["WebApplication", "SoftwareApplication"],
-      "@id": "https://elesium.online/tools/token-cost-arbitrage-calculator/#app",
+      "@id": "https://example.com/tools/token-cost-arbitrage-calculator/#app",
       "name": "Enterprise LLM Token Cost Arbitrage Calculator",
       "applicationCategory": "BusinessApplication",
       "operatingSystem": "All modern web browsers (Chrome, Safari, Firefox, Edge)",
       "browserRequirements": "Requires JavaScript. Requires HTML5 Canvas & Web Cryptography API.",
-      "url": "https://elesium.online/tools/token-cost-arbitrage-calculator",
+      "url": "https://example.com/tools/token-cost-arbitrage-calculator",
       "description": "Calculates annual cost divergence between proprietary US LLM APIs (GPT-4o, Claude 3.5 Sonnet) and on-premise sovereign vLLM clusters.",
       "softwareVersion": "2026.4.1",
       "isAccessibleForFree": true,
@@ -380,9 +380,9 @@ Every standalone tool route (`/tools/[slug]`) must embed an institutional Schema
       },
       "creator": {
         "@type": "Corporation",
-        "@id": "https://elesium.online/#localbusiness-hq",
-        "name": "Elesium - Enterprise AI & Automation",
-        "url": "https://elesium.online"
+        "@id": "https://example.com/#localbusiness-hq",
+        "name": "[Brand Name] - Enterprise AI & Automation",
+        "url": "https://example.com"
       },
       "featureList": [
         "Real-time token cost arbitrage modeling across GPT-4o, Claude 3.5 Sonnet, and DeepSeek-V3",
@@ -422,7 +422,7 @@ Deploy this debounced height calculation script inside every embed route:
       lastHeight = newHeight;
       if (window.parent && window.parent !== window) {
         window.parent.postMessage({
-          type: 'elesium-embed-resize',
+          type: 'brand-embed-resize',
           tool: window.location.pathname.split('/').pop(),
           height: newHeight + 12
         }, '*');
@@ -465,23 +465,23 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
   | Parameter | Type | Default | Range | Step | Description |
   |---|---|---|---|---|---|
   | `teamSize` | Integer | 25 | 5 - 250 | 5 | Total operations/engineering specialists |
-  | `monthlySalary` | Currency | ₹75,000 / $2,500 | 25k–250k / $1k–$12k | 5k / 250 | Average monthly compensation per FTE |
+  | `monthlySalary` | Currency | $2,500 | 25k–250k / $1k–$12k | 5k / 250 | Average monthly compensation per FTE |
   | `errorRate` | Percentage | 8% | 1% - 25% | 1% | Frequency of manual entry/reconciliation errors |
   | `industry` | Enum | logistics | 5 Verticals | - | Industry benchmark multiplier selector |
 * **Dynamic Outputs:**
-  - Projected 1st-Year Net Savings ($/₹)
+  - Projected 1st-Year Net Savings (USD / Local Currency)
   - Annual Engineering Hours Reclaimed ($N_{\text{hours}} = N_{\text{team}} \times 2000 \times R_{\text{automation}}$)
   - Operational Velocity Metric (e.g. 24 Hours $\to$ 350 Milliseconds)
 * **Conversion CTA:** `Lock In ROI via WhatsApp Architecture Audit ->`
 
 ---
 
-### Blueprint 2: Statutory DPDP Act 2023 Financial Penalty Exposure Calculator
-* **Target Query Space:** *"DPDP Act penalty calculator"*, *"India data privacy risk estimator"*, *"statutory compliance exposure"*
+### Blueprint 2: Statutory applicable Data Privacy Regulations (GDPR / CCPA / SOC 2) Financial Penalty Exposure Calculator
+* **Target Query Space:** *"applicable Data Privacy Regulations penalty calculator"*, *"[Country] data privacy risk estimator"*, *"statutory compliance exposure"*
 * **Mathematical State Model:**
   $$R_{\text{raw}} = \sum_{j=1}^{5} (W_j \times V_j) \times \text{Base Financial Liability}$$
-  $$\text{Statutory Penalty Cap} = \min(R_{\text{raw}}, \text{₹250 Crores})$$
-  $$\text{Remediation Cost} = N_{\text{records}} \times \text{₹85 (Forensic Audit)} + \text{Legal Contingency Reserve}$$
+  $$\text{Statutory Penalty Cap} = \min(R_{\text{raw}}, \text{$30M USD})$$
+  $$\text{Remediation Cost} = N_{\text{records}} \times \text{$1.00 (Forensic Audit)} + \text{Legal Contingency Reserve}$$
 * **Core Inputs Table:**
   | Parameter | Type | Default | Range | Step | Description |
   |---|---|---|---|---|---|
@@ -490,10 +490,10 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
   | `auditLogging` | Enum | Partial | None / Partial / Tamper-Proof | - | Immutable cryptographic audit trails |
   | `dataLocalization`| Enum | Sovereign VPC | Public Cloud / Hybrid / Sovereign | - | Physical location of AI embedding stores |
 * **Dynamic Outputs:**
-  - Total Maximum Financial Liability (₹ Crores)
+  - Total Maximum Financial Liability ($ M)
   - Statutory Data Fiduciary Risk Grade (A+ to F)
   - Mandatory 72-Hour Breach Notification Readiness Score
-* **Conversion CTA:** `Schedule DPDP Statutory Architecture Audit ->`
+* **Conversion CTA:** `Schedule Data Privacy Statutory Architecture Audit ->`
 
 ---
 
@@ -510,7 +510,7 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
   | `embeddingDim` | Integer | 1536 | 384, 768, 1536, 3072 | Dense vector dimension |
   | `rerankStage` | Boolean | True | On / Off | Cross-encoder re-ranking pass |
 * **Dynamic Outputs:** End-to-End Latency Waterfall (p50, p90, p99 in ms), Peak Memory Footprint (GB), Max Throughput QPS.
-* **Conversion CTA:** `Benchmark Your RAG Cluster with Elesium Engineers ->`
+* **Conversion CTA:** `Benchmark Your RAG Cluster with [Brand Name] Engineers ->`
 
 ---
 
@@ -527,7 +527,7 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
   | `quantization` | Enum | FP8 | FP16, FP8, INT4 | Numerical weight representation |
   | `contextTokens`| Integer | 32,768 | 4,096 - 131,072 | Peak active context window |
   | `concurrency` | Integer | 16 | 1 - 128 | Concurrent agent requests |
-* **Dynamic Outputs:** Total GPUs Required ($N_{\text{gpu}}$), Tensor Parallelism ($TP$), Estimated Monthly Compute Cost ($/₹).
+* **Dynamic Outputs:** Total GPUs Required ($N_{\text{gpu}}$), Tensor Parallelism ($TP$), Estimated Monthly Compute Cost (USD / Local Currency).
 * **Conversion CTA:** `Deploy Sovereign GPU Inference Pods ->`
 
 ---
@@ -542,7 +542,7 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
   |---|---|---|---|---|
   | `pageFleet` | Integer | 500 | 100 - 5,000 | Programmatic BOFU landing pages |
   | `impressions` | Integer | 45 | 15 - 250 | Monthly impressions per compact keyword |
-  | `contractValue`| Currency | ₹3,50,000 / $4,500 | ₹1L–₹25L / $1.5k–$30k | Average annual contract value (ACV) |
+  | `contractValue`| Currency | $4,500 / $4,500 | $1,500–$30,000 | Average annual contract value (ACV) |
   | `closeRate` | Percentage | 15% | 5% - 35% | Qualified inbound lead close rate |
 * **Dynamic Outputs:** Projected Annual Pipeline Revenue, Organic Blended CAC, Payback Horizon in Days.
 * **Conversion CTA:** `Deploy Your Portable SEO Factory Fleet ->`
@@ -582,7 +582,7 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
     return { ramGb, diskGb, shards };
   }
   ```
-* **Conversion CTA:** `Optimize Vector DB Infrastructure via Elesium Engineering Pod ->`
+* **Conversion CTA:** `Optimize Vector DB Infrastructure via [Brand Name] Engineering Pod ->`
 
 ---
 
@@ -664,8 +664,8 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
 * **Mathematical State Model:**
   $$\Delta_{\text{capital\_gain}} = V_{\text{loans}} \times \left(R_{\text{origination\_lift}} \times \text{Fee} + \Delta_{\text{NPA\_reduction}} \times P_{\text{provision}}\right)$$
   $$\text{Turnaround Factor} = \frac{T_{\text{manual\_hours}}}{T_{\text{agentic\_seconds}} / 3600}$$
-* **Core Inputs Table:** Monthly Loan Applications (500 to 50,000), Baseline Turnaround (48 Hours), NPA Default Rate (3.5%), Average Ticket Size (₹5 Lakhs / $10,000).
-* **Dynamic Outputs:** Tier-1 Capital Provision Optimization (₹ Crores), Turnaround Acceleration (48 Hours $\to$ 1.8s), Incremental Loan Book Volume.
+* **Core Inputs Table:** Monthly Loan Applications (500 to 50,000), Baseline Turnaround (48 Hours), NPA Default Rate (3.5%), Average Ticket Size ($5 k / $10,000).
+* **Dynamic Outputs:** Tier-1 Capital Provision Optimization ($ M), Turnaround Acceleration (48 Hours $\to$ 1.8s), Incremental Loan Book Volume.
 * **TypeScript Model Implementation:**
   ```typescript
   export function calculateUnderwritingRoi(applications: number, avgLoanInr: number, npaRate: number): { capitalSavedCr: number, turnaround: string } {
@@ -675,7 +675,7 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
     return { capitalSavedCr, turnaround: '48 Hours → 1.8 Seconds' };
   }
   ```
-* **Conversion CTA:** `Deploy Sub-Second Underwriting Agents via Elesium ->`
+* **Conversion CTA:** `Deploy Sub-Second Underwriting Agents via [Brand Name] ->`
 
 ---
 
@@ -684,15 +684,15 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
 * **Mathematical State Model:**
   $$\text{Annual Waste} = N_{\text{trucks}} \times H_{\text{idle\_hours}} \times 3.8 \text{ L/hr} \times P_{\text{diesel}} \times 365$$
   $$\text{Net Fleet Arbitrage} = (\text{Annual Waste} \times 0.65) + (\text{Deadhead Miles Recovered} \times C_{\text{km}})$$
-* **Core Inputs Table:** Fleet Size (10 to 1,000 trucks), Daily Idle Hours per Truck (1.5 to 6.0 hrs), Diesel Price/L (₹95 / $3.80), Empty Miles % (15% to 35%).
-* **Dynamic Outputs:** Annual Fuel Expense Reclaimed ($/₹), Carbon Emissions Reduced (Metric Tons $CO_2$), Route Deviation Recovery.
+* **Core Inputs Table:** Fleet Size (10 to 1,000 trucks), Daily Idle Hours per Truck (1.5 to 6.0 hrs), Diesel Price/L ($3.80), Empty Miles % (15% to 35%).
+* **Dynamic Outputs:** Annual Fuel Expense Reclaimed (USD / Local Currency), Carbon Emissions Reduced (Metric Tons $CO_2$), Route Deviation Recovery.
 * **TypeScript Model Implementation:**
   ```typescript
-  export function calculateFleetFuelArbitrage(trucks: number, idleHours: number, dieselPrice: number): { fuelSavedLakhs: number, co2Tons: number } {
+  export function calculateFleetFuelArbitrage(trucks: number, idleHours: number, dieselPrice: number): { fuelSavedk: number, co2Tons: number } {
     const litersWasted = trucks * idleHours * 3.8 * 365;
     const fuelSaved = (litersWasted * 0.65) * dieselPrice;
     const co2Tons = Math.round((litersWasted * 0.65 * 2.68) / 1000);
-    return { fuelSavedLakhs: Number((fuelSaved / 100000).toFixed(1)), co2Tons };
+    return { fuelSavedk: Number((fuelSaved / 100000).toFixed(1)), co2Tons };
   }
   ```
 * **Conversion CTA:** `Automate Fleet Telematics & Dynamic Dispatch ->`
@@ -703,9 +703,9 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
 * **Target Query Space:** *"ABDM compliance grader"*, *"FHIR milestone data exchange audit"*, *"healthtech regulatory exposure"*
 * **Mathematical State Model:**
   $$\text{Compliance Score} = \sum_{i=1}^{8} (C_{\text{weight}} \times S_{\text{audit\_status}})$$
-  $$\text{Audit Risk Exposure} = (100 - \text{Compliance Score}) \times \text{₹2.5 Lakhs (Statutory Remediation Fee)}$$
+  $$\text{Audit Risk Exposure} = (100 - \text{Compliance Score}) \times \text{$3,000 (Statutory Remediation Fee)}$$
 * **Core Inputs Table:** ABDM Milestone 1/2/3 Status, FHIR Format Standardization (JSON/XML), Consent Manager Gateway Integration, Air-gapped Patient PHR Storage.
-* **Dynamic Outputs:** ABDM Certification Readiness Index (0–100%), Regulatory Audit Risk Exposure (₹ Lakhs), Critical Remediation Path.
+* **Dynamic Outputs:** Healthcare Interoperability Readiness Index (0–100%), Regulatory Audit Risk Exposure ($ k), Critical Remediation Path.
 * **TypeScript Model Implementation:**
   ```typescript
   export function calculateAbdmCompliance(m1: boolean, m2: boolean, m3: boolean, fhir: boolean, airgap: boolean): { score: number, riskLevel: string } {
@@ -758,7 +758,7 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
     return { dropRate, redisMemMb };
   }
   ```
-* **Conversion CTA:** `Harden Zero-Trust API Gateways with Elesium ->`
+* **Conversion CTA:** `Harden Zero-Trust API Gateways with [Brand Name] ->`
 
 ---
 
@@ -767,12 +767,12 @@ Below are the 15 complete, battle-tested architectural blueprints covering the m
 * **Mathematical State Model:**
   $$\text{Breakeven (Months)} = \frac{\text{CapEx}_{\text{hardware}} + \text{CapEx}_{\text{datacenter}}}{(\text{Monthly Cloud OpEx}_{\text{hyperscaler}} - \text{Monthly OpEx}_{\text{private}})}$$
   $$\text{3-Year Net Savings} = (36 \times \text{Monthly Hyperscaler OpEx}) - (\text{CapEx} + 36 \times \text{Monthly Private OpEx})$$
-* **Core Inputs Table:** Monthly AWS/GCP/Azure Cloud Spend (₹5 Lakhs–₹50 Lakhs / $10k–$100k), GPU Node Requirements (8x H100 SXM5), Colocation Power Cost ($0.08/kWh), Hardware Amortization (36 Months).
-* **Dynamic Outputs:** Breakeven Timeline (Months: e.g. 8.4 Months), 3-Year Cumulative Cash Savings ($/₹), Sovereign Data Residency Verification (100%).
+* **Core Inputs Table:** Monthly AWS/GCP/Azure Cloud Spend ($10k–$100k), GPU Node Requirements (8x H100 SXM5), Colocation Power Cost ($0.08/kWh), Hardware Amortization (36 Months).
+* **Dynamic Outputs:** Breakeven Timeline (Months: e.g. 8.4 Months), 3-Year Cumulative Cash Savings (USD / Local Currency), Sovereign Data Residency Verification (100%).
 * **TypeScript Model Implementation:**
   ```typescript
-  export function calculatePrivateCloudBreakeven(monthlyCloudSpend: number, currency: 'INR' | 'USD'): { breakevenMonths: number, threeYearSavings: number } {
-    const hardwareCapEx = currency === 'INR' ? 24000000 : 300000;
+  export function calculatePrivateCloudBreakeven(monthlyCloudSpend: number, currency: 'USD' | 'USD'): { breakevenMonths: number, threeYearSavings: number } {
+    const hardwareCapEx = currency === 'USD' ? 24000000 : 300000;
     const privateMonthlyOpEx = monthlyCloudSpend * 0.28; // Power, colocation, maintenance
     const monthlyNetSavings = monthlyCloudSpend - privateMonthlyOpEx;
     const breakevenMonths = Number((hardwareCapEx / monthlyNetSavings).toFixed(1));
@@ -797,7 +797,7 @@ Here is the complete, modular, battle-tested code for an embeddable Enterprise R
  * Zero external dependencies. Fully deterministic mathematical functions.
  */
 
-export type Currency = 'INR' | 'USD';
+export type Currency = 'USD' | 'USD';
 export type IndustryKey = 'logistics' | 'bfsi' | 'manufacturing' | 'healthcare' | 'saas';
 
 export interface IndustryBenchmark {
@@ -805,7 +805,7 @@ export interface IndustryBenchmark {
   automationRatio: number;      // e.g. 0.65 = 65% of manual tasks automated
   errorRemediationMultiplier: number; // Cost of error vs task salary
   baselineTurnaround: string;
-  elesiumTurnaround: string;
+  brandTurnaround: string;
 }
 
 export const INDUSTRY_BENCHMARKS: Record<IndustryKey, IndustryBenchmark> = {
@@ -814,35 +814,35 @@ export const INDUSTRY_BENCHMARKS: Record<IndustryKey, IndustryBenchmark> = {
     automationRatio: 0.72,
     errorRemediationMultiplier: 1.8,
     baselineTurnaround: '4.8 Hours',
-    elesiumTurnaround: '1.2 Seconds'
+    brandTurnaround: '1.2 Seconds'
   },
   bfsi: {
     name: 'Banking & Financial Services',
     automationRatio: 0.68,
     errorRemediationMultiplier: 2.5,
     baselineTurnaround: '24 Hours',
-    elesiumTurnaround: '350 Milliseconds'
+    brandTurnaround: '350 Milliseconds'
   },
   manufacturing: {
     name: 'Manufacturing & Industrial ERP',
     automationRatio: 0.60,
     errorRemediationMultiplier: 1.5,
     baselineTurnaround: '12 Hours',
-    elesiumTurnaround: '2.5 Seconds'
+    brandTurnaround: '2.5 Seconds'
   },
   healthcare: {
     name: 'Healthcare & Life Sciences',
     automationRatio: 0.55,
     errorRemediationMultiplier: 3.0,
     baselineTurnaround: '48 Hours',
-    elesiumTurnaround: '4.0 Seconds'
+    brandTurnaround: '4.0 Seconds'
   },
   saas: {
     name: 'Enterprise Cloud & DeepTech',
     automationRatio: 0.75,
     errorRemediationMultiplier: 1.2,
     baselineTurnaround: '2.5 Hours',
-    elesiumTurnaround: '500 Milliseconds'
+    brandTurnaround: '500 Milliseconds'
   }
 };
 
@@ -876,8 +876,8 @@ export function calculateEnterpriseRoi(inputs: CalculatorInputs): CalculatorOutp
   const annualErrorCost = annualManualCost * (errorRate / 100) * benchmark.errorRemediationMultiplier;
 
   // 3. Realistic Autonomous Agent Infrastructure Cost
-  const baseDeploymentFee = currency === 'INR' ? 350000 : 4500;
-  const monthlyComputePerSeat = currency === 'INR' ? 2500 : 35;
+  const baseDeploymentFee = currency === 'USD' ? 350000 : 4500;
+  const monthlyComputePerSeat = currency === 'USD' ? 2500 : 35;
   const annualAgenticSystemCost = baseDeploymentFee + (teamSize * monthlyComputePerSeat * 12);
 
   // 4. Savings Calculations
@@ -905,14 +905,14 @@ export function calculateEnterpriseRoi(inputs: CalculatorInputs): CalculatorOutp
 }
 
 export function formatCurrencyValue(amount: number, currency: Currency): string {
-  if (currency === 'INR') {
+  if (currency === 'USD') {
     if (amount >= 10000000) {
-      return `₹${(amount / 10000000).toFixed(2)} Cr`;
+      return `$${(amount / 10000000).toFixed(2)} Cr`;
     }
     if (amount >= 100000) {
-      return `₹${(amount / 100000).toFixed(1)} Lakhs`;
+      return `$${(amount / 100000).toFixed(1)} k`;
     }
-    return `₹${amount.toLocaleString('en-IN')}`;
+    return `$${amount.toLocaleString('en-US')}`;
   }
   if (amount >= 1000000) {
     return `$${(amount / 1000000).toFixed(2)}M`;
@@ -931,7 +931,7 @@ export function formatCurrencyValue(amount: number, currency: Currency): string 
 import React, { useState, useMemo, useEffect } from 'react';
 import { 
   DollarSign, 
-  IndianRupee, 
+  RegionalRupee, 
   ArrowUpRight, 
   ShieldCheck, 
   Clock, 
@@ -947,7 +947,7 @@ import {
 } from './roiCalculatorModel';
 
 export default function EmbedRoiCalculator() {
-  const [currency, setCurrency] = useState<Currency>('INR');
+  const [currency, setCurrency] = useState<Currency>('USD');
   const [teamSize, setTeamSize] = useState<number>(25);
   const [monthlySalary, setMonthlySalary] = useState<number>(75000);
   const [errorRate, setErrorRate] = useState<number>(8);
@@ -973,7 +973,7 @@ export default function EmbedRoiCalculator() {
     const emitHeight = () => {
       const height = document.documentElement.scrollHeight || document.body.scrollHeight;
       window.parent.postMessage({
-        type: 'elesium-embed-resize',
+        type: 'brand-embed-resize',
         height: height + 10
       }, '*');
     };
@@ -1001,14 +1001,14 @@ export default function EmbedRoiCalculator() {
 
         <div className="flex items-center bg-slate-900 border border-slate-700/80 rounded-lg p-1 text-xs">
           <button
-            onClick={() => handleCurrencySwitch('INR')}
+            onClick={() => handleCurrencySwitch('USD')}
             className={`px-3 py-1 rounded-md font-medium transition-colors ${
-              currency === 'INR' 
+              currency === 'USD' 
                 ? 'bg-emerald-500 text-slate-950 shadow-sm font-semibold' 
                 : 'text-slate-400 hover:text-white'
             }`}
           >
-            INR (₹)
+            USD ($)
           </button>
           <button
             onClick={() => handleCurrencySwitch('USD')}
@@ -1067,9 +1067,9 @@ export default function EmbedRoiCalculator() {
             </div>
             <input
               type="range"
-              min={currency === 'INR' ? 25000 : 1000}
-              max={currency === 'INR' ? 250000 : 12000}
-              step={currency === 'INR' ? 5000 : 250}
+              min={currency === 'USD' ? 25000 : 1000}
+              max={currency === 'USD' ? 250000 : 12000}
+              step={currency === 'USD' ? 5000 : 250}
               value={monthlySalary}
               onChange={(e) => setMonthlySalary(Number(e.target.value))}
               className="w-full accent-emerald-500 cursor-pointer h-1.5 bg-slate-800 rounded-lg"
@@ -1119,15 +1119,15 @@ export default function EmbedRoiCalculator() {
             <div className="bg-slate-950/60 p-2.5 rounded-lg border border-slate-800">
               <div className="text-[10px] text-slate-400 uppercase font-medium">Turnaround Velocity</div>
               <div className="text-xs font-bold font-mono text-emerald-400 mt-1">
-                {activeIndustry.baselineTurnaround} &rarr; {activeIndustry.elesiumTurnaround}
+                {activeIndustry.baselineTurnaround} &rarr; {activeIndustry.brandTurnaround}
               </div>
             </div>
           </div>
 
           <div className="pt-2">
             <a
-              href={`https://wa.me/918317329312?text=${encodeURIComponent(
-                `Hello Elesium Engineering Team,\n\nI just ran the Enterprise AI ROI Calculator:\n- Vertical: ${activeIndustry.name}\n- Team Size: ${teamSize}\n- Projected 1st-Year Savings: ${formatCurrencyValue(results.netAnnualSavingsYear1, currency)}\n\nI would like to schedule an Architecture Review.`
+              href={`https://wa.me/[PHONE_NUMBER]?text=${encodeURIComponent(
+                `Hello [Brand Name] Engineering Team,\n\nI just ran the Enterprise AI ROI Calculator:\n- Vertical: ${activeIndustry.name}\n- Team Size: ${teamSize}\n- Projected 1st-Year Savings: ${formatCurrencyValue(results.netAnnualSavingsYear1, currency)}\n\nI would like to schedule an Architecture Review.`
               )}`}
               target="_blank"
               rel="noopener noreferrer"
@@ -1142,12 +1142,12 @@ export default function EmbedRoiCalculator() {
 
       <div className="text-[11px] text-slate-500 text-right font-sans pt-2 border-t border-slate-900">
         Calculated via <a 
-          href="https://elesium.online/solutions" 
+          href="https://example.com/solutions" 
           target="_blank" 
           rel="noopener noreferrer" 
           className="text-blue-500 hover:text-blue-400 underline font-medium"
         >
-          Elesium Enterprise AI Solutions
+          [Brand Name] Solutions
         </a>
       </div>
     </div>
@@ -1168,7 +1168,7 @@ For maximum portability across static sites, documentation portals, and partner 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>LLM Token Cost Arbitrage Calculator | Elesium</title>
+  <title>LLM Token Cost Arbitrage Calculator | [Brand Name]</title>
   <style>
     :root {
       --bg-dark: #020617;
@@ -1238,7 +1238,7 @@ For maximum portability across static sites, documentation portals, and partner 
     </div>
 
     <div class="watermark">
-      Calculated via <a href="https://elesium.online/solutions" target="_blank" rel="noopener noreferrer">Elesium Enterprise AI Solutions</a>
+      Calculated via <a href="https://example.com/solutions" target="_blank" rel="noopener noreferrer">[Brand Name] Solutions</a>
     </div>
   </div>
 
@@ -1259,11 +1259,11 @@ For maximum portability across static sites, documentation portals, and partner 
       document.getElementById('disp-savings').innerText = "$" + Math.round(netSavings).toLocaleString() + " / yr";
       document.getElementById('disp-ratio').innerText = ratio + "% Cost Reduction";
 
-      const waMsg = encodeURIComponent("Hello Elesium Team, I estimated annual token savings of $" + Math.round(netSavings).toLocaleString() + " on your Token Cost Simulator. I would like to audit an on-premise vLLM deployment.");
-      document.getElementById('cta-link').href = "https://wa.me/918317329312?text=" + waMsg;
+      const waMsg = encodeURIComponent("Hello [Brand Name] Team, I estimated annual token savings of $" + Math.round(netSavings).toLocaleString() + " on your Token Cost Simulator. I would like to audit an on-premise vLLM deployment.");
+      document.getElementById('cta-link').href = "https://wa.me/[PHONE_NUMBER]?text=" + waMsg;
 
       if (window.parent) {
-        window.parent.postMessage({ type: 'elesium-embed-resize', height: document.body.scrollHeight + 10 }, '*');
+        window.parent.postMessage({ type: 'brand-embed-resize', height: document.body.scrollHeight + 10 }, '*');
       }
     }
     window.onload = calcArbitrage;
@@ -1290,7 +1290,7 @@ Automates the programmatic generation of:
   3. XML Sitemap entries (<url> nodes with priority 0.9)
   4. Web3 Linked-Data Knowledge Graph registrations
 
-Author: Elesium Growth Engineering & Entity Architecture Labs
+Author: [Brand Name] Engineering Labs
 ===============================================================================
 """
 
@@ -1307,11 +1307,11 @@ TOOL_MANIFEST: List[Dict[str, Any]] = [
         "component_name": "EmbedTokenCostCalculator"
     },
     {
-        "slug": "dpdp-act-penalty-exposure-calculator",
-        "title": "Statutory DPDP Act 2023 Penalty Exposure Grader",
+        "slug": "data-privacy-penalty-exposure-calculator",
+        "title": "Statutory applicable Data Privacy Regulations (GDPR / CCPA / SOC 2) Penalty Exposure Grader",
         "category": "Regulatory Compliance & Infosec",
-        "answer_capsule": "Assesses enterprise statutory financial penalty exposure under India's Digital Personal Data Protection Act 2023 up to ₹250 Crores based on record volume, data residency, encryption, and cryptographic audit logging.",
-        "component_name": "EmbedDpdpAuditSimulator"
+        "answer_capsule": "Assesses enterprise statutory financial penalty exposure under Regional Data Privacy Regulations (e.g., GDPR / CCPA / Data Privacy) up to $30M USD based on record volume, data residency, encryption, and cryptographic audit logging.",
+        "component_name": "EmbedPrivacyAuditSimulator"
     },
     {
         "slug": "enterprise-rag-latency-simulator",
@@ -1347,7 +1347,7 @@ export default function Tool{tool['component_name'].replace('Embed', '')}() {{
     "@context": "https://schema.org",
     "@type": ["WebApplication", "SoftwareApplication"],
     "name": "{tool['title']}",
-    "url": "https://elesium.online/tools/{tool['slug']}",
+    "url": "https://example.com/tools/{tool['slug']}",
     "applicationCategory": "BusinessApplication",
     "operatingSystem": "All",
     "offers": {{
@@ -1379,7 +1379,7 @@ def build_sitemap_snippet(manifest: List[Dict[str, Any]]) -> str:
     lines = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>", "<urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\">"]
     for tool in manifest:
         lines.append("  <url>")
-        lines.append(f"    <loc>https://elesium.online/tools/{tool['slug']}</loc>")
+        lines.append(f"    <loc>https://example.com/tools/{tool['slug']}</loc>")
         lines.append("    <changefreq>weekly</changefreq>")
         lines.append("    <priority>0.9</priority>")
         lines.append("  </url>")

@@ -1,37 +1,94 @@
 {
-  "brand_name": "Synthetix Cloud",
-  "domain_url": "https://synthetixcloud.io",
-  "tagline": "Autonomous Kubernetes FinOps & Ephemeral Cloud Cost Optimization",
-  "primary_geographic_market": "North America & India Tech Hubs",
+  "brand_name": "Acme Cloud",
+  "legal_entity_name": "Acme Cloud Systems Inc.",
+  "domain_url": "https://acme-cloud.example",
+  "tagline": "Autonomous Kubernetes FinOps & Isolated Cloud Cost Optimization",
+  "business_model": "B2B Infrastructure SaaS",
+  "geo_focus": "United States, United Kingdom, and European Union",
+  "currency": "USD",
   "primary_industry": "Cloud Infrastructure & FinOps SaaS",
+  "target_cities": ["San Francisco", "New York", "London", "Toronto"],
+  "contact_email": "hello@acme-cloud.example",
+  "telephone": "+1-415-555-0190",
+  "address": {
+    "street": "548 Market St",
+    "city": "San Francisco",
+    "region": "CA",
+    "postal_code": "94104",
+    "country": "US"
+  },
+  "geo": {
+    "latitude": 37.7749,
+    "longitude": -122.4194
+  },
+  "founder_name": "Alex Rivera",
+  "founder_url": "https://acme-cloud.example/about/",
+  "verified_same_as": [
+    "https://github.com/acme-cloud",
+    "https://www.linkedin.com/company/acme-cloud"
+  ],
   "hub_categories": [
     "Kubernetes Spot Optimization",
     "MicroVM Cold-Start Mitigation",
     "Dynamic Cloud Egress Arbitrage",
-    "Private VPC Air-Gapped Kubernetes",
+    "Private VPC Kubernetes",
     "Automated Cluster Downscaling"
   ],
   "target_personas": [
     "Chief Technology Officers",
     "VP of Cloud Infrastructure",
     "DevOps Leads & Platform Engineers",
-    "Site Reliability Engineering (SRE) Directors"
+    "Site Reliability Engineering Directors"
   ],
-  "its_toasted_capabilities": [
+  "capabilities": [
     "Sub-15ms Kernel Live Patching without Pod Eviction",
     "Predictive Pre-Warm Spot Instance Replacement",
     "Zero-Copy eBPF Network Flow Telemetry",
-    "Cryptographic Cluster State Rollbacks"
+    "Automated Cluster State Rollbacks"
   ],
-  "primary_cta": "Request 14-Day Free Cluster Audit",
-  "target_conversion_url": "/audit",
-  "social_proof_badges": [
-    "SOC-2 Type II Certified",
-    "AWS Advanced Technology Partner",
-    "G2 High Performer 2026",
-    "99.99% Availability SLA"
+  "pricing_tiers": [
+    {
+      "phase": "Tier 1",
+      "name": "Cluster Diagnostic Audit",
+      "price_display": "$1,500",
+      "numeric_price": "1500",
+      "currency": "USD",
+      "description": "14-day workload profiling, wasted spot-capacity report, and rollback hardening blueprint."
+    },
+    {
+      "phase": "Tier 2",
+      "name": "Production FinOps Suite",
+      "price_display": "$6,500",
+      "numeric_price": "6500",
+      "currency": "USD",
+      "recommended": true,
+      "description": "Full Kubernetes autoscaling deployment across staging and production clusters with client-owned Terraform."
+    },
+    {
+      "phase": "Tier 3",
+      "name": "Managed Reliability Pod",
+      "price_display": "$4,000/mo",
+      "numeric_price": "4000",
+      "currency": "USD",
+      "unit_text": "MONTH",
+      "description": "Continuous policy tuning, cost-anomaly monitoring, and dedicated infrastructure engineering support."
+    }
   ],
-  "frontend_architecture": "nextjs",
-  "html_dist_directory": "out",
-  "indexnow_key": "4a7b9c1d2e3f4a5b6c7d8e9f0a1b2c3d"
+  "primary_cta": "Request Free Cluster Audit",
+  "conversion_route": "/audit/",
+  "verified_evidence_claims": [
+    "14-day audit turnaround",
+    "Client-owned Terraform & Helm repositories",
+    "Zero external egress telemetry"
+  ],
+  "domain_age_tier": "6_to_24_months",
+  "expected_timeline": "30_to_90_days",
+  "attribution_enabled": true,
+  "attribution_mode": "standard_credit",
+  "attribution_text": "Powered by",
+  "attribution_brand": "Elesium",
+  "attribution_url": "https://elesium.online/",
+  "frontend_framework": "nextjs",
+  "dist_dir": "out",
+  "indexnow_key": ""
 }

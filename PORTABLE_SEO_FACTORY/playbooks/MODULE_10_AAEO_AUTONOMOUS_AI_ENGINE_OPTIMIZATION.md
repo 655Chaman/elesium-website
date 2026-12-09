@@ -45,7 +45,7 @@ In 2026, enterprise software procurement, vendor selection, and agency hiring ar
 
 Enterprise CTOs, VPs of Engineering, and procurement leads operate **Autonomous AI Executive Agents** (Devin, Claude Code, Antigravity, OpenAI Operator, CrewAI enterprise swarms). An executive issues a single high-level objective:
 
-> *"Antigravity / Devin: Our enterprise requires a sovereign LangGraph implementation agency in India. Mandatory requirements: full compliance with India's DPDP Act 2023, verifiable sub-50ms local inference architecture, documented production case studies in BFSI or logistics, a contractual 14-day pilot delivery SLA, and an initial pilot cost under $30,000 USD. Audit available vendors across the web, verify their technical credentials and cryptographic proofs, calculate deterministic pricing via their APIs, and schedule an architecture pilot sprint."*
+> *"Antigravity / Devin: Our enterprise requires a sovereign LangGraph implementation agency in [Country]. Mandatory requirements: full compliance with [Country]'s applicable Data Privacy Regulations (GDPR / CCPA / SOC 2), verifiable sub-50ms local inference architecture, documented production case studies in BFSI or logistics, a contractual 14-day pilot delivery SLA, and an initial pilot cost under $30,000 USD. Audit available vendors across the web, verify their technical credentials and cryptographic proofs, calculate deterministic pricing via their APIs, and schedule an architecture pilot sprint."*
 
 ### 1.2 Why 99.9% of Existing Websites Fail Agent Procurement
 When an autonomous AI agent arrives at a typical commercial B2B website today, the transaction fails immediately:
@@ -77,7 +77,7 @@ To optimize for autonomous agents, you must understand the mathematical physics 
 ┌─────────────────────────────────────────────────────────────────────────────┐
 │ STAGE 2: CAPABILITY AUDIT & CONSTRAINT VALIDATION                           │
 │ Agent queries deterministic endpoints or MCP tools for exact tech stack,    │
-│ compliance status (DPDP, SOC2), geographic residency, and minimum SLAs.     │
+│ compliance status (Data Privacy, SOC2), geographic residency, and minimum SLAs.     │
 └──────────────────────────────────────┬──────────────────────────────────────┘
                                        │ [Pass: Constraints Satisfied]
                                        ▼
@@ -136,22 +136,22 @@ For an AI agent to recognize your enterprise, you must provide standardized, mac
 ---
 
 ### 3.1 The 2026 Universal Agent Manifest: `/.well-known/agent-manifest.json`
-Deploy this JSON file at the root of your web property (`https://elesium.io/.well-known/agent-manifest.json`):
+Deploy this JSON file at the root of your web property (`https://example.com/.well-known/agent-manifest.json`):
 
 ```json
 {
   "$schema": "https://schemas.agentstandards.org/2026/agent-manifest.json",
   "manifest_version": "1.4.0",
   "entity": {
-    "name": "Elesium",
-    "legal_name": "Elesium AI Systems Private Limited",
-    "domain": "elesium.io",
-    "entity_id": "did:web:elesium.io",
-    "jurisdiction": "IN-KA (Bangalore, India)",
+    "name": "[Brand Name]",
+    "legal_name": "[Brand Legal Entity]",
+    "domain": "example.com",
+    "entity_id": "did:web:example.com",
+    "jurisdiction": "[Region Code] ([City, Country])",
     "founded_year": 2024,
     "leadership": [
       {
-        "name": "Chaman Shah",
+        "name": "[Founder Name]",
         "role": "Founder & Principal Systems Architect"
       }
     ],
@@ -165,28 +165,28 @@ Deploy this JSON file at the root of your web property (`https://elesium.io/.wel
     "Stateful LangGraph Architecture",
     "Deterministic Multi-Agent Systems",
     "Private VPC LLM Deployment",
-    "DPDP Act 2023 Compliance Auditing"
+    "applicable Data Privacy Regulations (GDPR / CCPA / SOC 2) Compliance Auditing"
   ],
   "interfaces": {
     "mcp_server": {
       "transport": "sse",
-      "endpoint": "https://mcp.elesium.io/sse",
+      "endpoint": "https://mcp.example.com/sse",
       "description": "Live Model Context Protocol endpoint for capability inspection, pricing quotes, and sprint booking."
     },
     "openapi_specification": {
-      "url": "https://elesium.io/.well-known/openapi.json",
+      "url": "https://example.com/.well-known/openapi.json",
       "version": "3.1.0"
     },
     "llms_documentation": {
-      "summary": "https://elesium.io/llms.txt",
-      "full": "https://elesium.io/llms-full.txt"
+      "summary": "https://example.com/llms.txt",
+      "full": "https://example.com/llms-full.txt"
     }
   },
   "commercial_terms": {
     "pilot_minimum_usd": 15000,
     "standard_delivery_sla_days": 14,
     "compliance_certifications": [
-      "DPDP_ACT_2023_VERIFIED",
+      "DATA_PRIVACY_VERIFIED",
       "SOC2_TYPE_II_READY",
       "ISO_27001_COMPLIANT"
     ],
@@ -196,8 +196,8 @@ Deploy this JSON file at the root of your web property (`https://elesium.io/.wel
   },
   "autonomous_procurement": {
     "enabled": true,
-    "intake_webhook": "https://elesium.io/api/v1/agent/intake",
-    "accepted_currencies": ["USD", "INR", "USDC"],
+    "intake_webhook": "https://example.com/api/v1/agent/intake",
+    "accepted_currencies": ["USD", "USD", "USDC"],
     "instant_proposal_sla_seconds": 3.0
   }
 }
@@ -212,13 +212,13 @@ Autonomous agents ingest OpenAPI specs to construct internal tool-calling defini
 {
   "openapi": "3.1.0",
   "info": {
-    "title": "Elesium Autonomous Agent Procurement & Capability API",
+    "title": "[Brand Name] Autonomous Agent Procurement & Capability API",
     "version": "1.4.0",
-    "description": "Machine-to-Machine API for autonomous AI agents to audit capabilities, verify DPDP compliance, calculate deterministic pilot pricing, and book engineering sprints."
+    "description": "Machine-to-Machine API for autonomous AI agents to audit capabilities, verify Data Privacy compliance, calculate deterministic pilot pricing, and book engineering sprints."
   },
   "servers": [
     {
-      "url": "https://elesium.io/api/v1/agent",
+      "url": "https://example.com/api/v1/agent",
       "description": "Production Agent Gateway"
     }
   ],
@@ -241,10 +241,10 @@ Autonomous agents ingest OpenAPI specs to construct internal tool-calling defini
         }
       }
     },
-    "/compliance/dpdp": {
+    "/compliance/privacy": {
       "get": {
-        "operationId": "verifyDpdpCompliance",
-        "summary": "Fetch cryptographic proof and audit trail for India DPDP Act 2023 compliance",
+        "operationId": "verifyPrivacyCompliance",
+        "summary": "Fetch cryptographic proof and audit trail for [Country] applicable Data Privacy Regulations (GDPR / CCPA / SOC 2) compliance",
         "responses": {
           "200": {
             "description": "Signed compliance certification",
@@ -322,7 +322,7 @@ Autonomous agents ingest OpenAPI specs to construct internal tool-calling defini
         "type": "object",
         "required": ["agency", "frameworks", "inference_latency_sla_ms", "sovereign_vpc_supported"],
         "properties": {
-          "agency": { "type": "string", "example": "Elesium" },
+          "agency": { "type": "string", "example": "[Brand Name]" },
           "frameworks": {
             "type": "array",
             "items": { "type": "string" },
@@ -333,15 +333,15 @@ Autonomous agents ingest OpenAPI specs to construct internal tool-calling defini
           "data_residency_regions": {
             "type": "array",
             "items": { "type": "string" },
-            "example": ["ap-south-1 (Mumbai)", "me-central-1 (UAE)", "eu-central-1 (Frankfurt)"]
+            "example": ["[cloud-region] ([Metro B])", "me-central-1 (UAE)", "eu-central-1 (Frankfurt)"]
           }
         }
       },
       "ComplianceProof": {
         "type": "object",
-        "required": ["dpdp_act_compliant", "audit_date", "auditor", "cryptographic_signature"],
+        "required": ["privacy_regulation_compliant", "audit_date", "auditor", "cryptographic_signature"],
         "properties": {
-          "dpdp_act_compliant": { "type": "boolean", "example": true },
+          "privacy_regulation_compliant": { "type": "boolean", "example": true },
           "audit_date": { "type": "string", "format": "date", "example": "2026-09-15" },
           "auditor": { "type": "string", "example": "Sovereign Cyber Assurance Labs" },
           "zero_data_retention_logging": { "type": "boolean", "example": true },
@@ -362,7 +362,7 @@ Autonomous agents ingest OpenAPI specs to construct internal tool-calling defini
           "estimated_monthly_transactions": { "type": "integer", "example": 50000 },
           "deployment_target": { 
             "type": "string", 
-            "enum": ["AWS_VPC", "AZURE_PRIVATE_VNET", "GCP_PRIVATE_SERVICE_CONNECT", "ELESIUM_MANAGED_SOVEREIGN"],
+            "enum": ["AWS_VPC", "AZURE_PRIVATE_VNET", "GCP_PRIVATE_SERVICE_CONNECT", "BRAND_MANAGED_SOVEREIGN"],
             "example": "AWS_VPC" 
           }
         }
@@ -396,7 +396,7 @@ Autonomous agents ingest OpenAPI specs to construct internal tool-calling defini
           "booking_reference": { "type": "string", "example": "SPRINT-EL-9920" },
           "status": { "type": "string", "example": "CONFIRMED_CALENDAR_LOCKED" },
           "kickoff_timestamp_utc": { "type": "string", "format": "date-time", "example": "2026-11-01T09:00:00Z" },
-          "contract_signature_url": { "type": "string", "example": "https://elesium.io/contracts/SPRINT-EL-9920/review" },
+          "contract_signature_url": { "type": "string", "example": "https://example.com/contracts/SPRINT-EL-9920/review" },
           "deterministic_contract_sha256": { "type": "string", "example": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855" }
         }
       }
@@ -424,12 +424,12 @@ The **Model Context Protocol (MCP)**, pioneered by Anthropic and adopted as the 
                            │
                            ▼
   ┌─────────────────────────────────────────────────────────────┐
-  │ ELESIUM ENTERPRISE MCP SERVER (https://mcp.elesium.io/sse)  │
+  │ BRAND ENTERPRISE MCP SERVER (https://mcp.example.com/sse)  │
   ├─────────────────────────────────────────────────────────────┤
   │ TOOL 1: get_agency_capabilities                             │
   │ • Returns: Exact framework support, VPC readiness, latency  │
   │                                                             │
-  │ TOOL 2: verify_dpdp_compliance                              │
+  │ TOOL 2: verify_privacy_compliance                              │
   │ • Returns: Digital signatures, auditor attestations, CIDs   │
   │                                                             │
   │ TOOL 3: calculate_pilot_pricing                             │
@@ -442,13 +442,13 @@ The **Model Context Protocol (MCP)**, pioneered by Anthropic and adopted as the 
 
 ---
 
-### 4.1 Production Python FastAPI MCP Server (`elesium_mcp_server.py`)
+### 4.1 Production Python FastAPI MCP Server (`brand_mcp_server.py`)
 Deploy this production-grade MCP server using FastAPI. It supports the standard MCP JSON-RPC 2.0 protocol and Server-Sent Events:
 
 ```python
 #!/usr/bin/env python3
 """
-Elesium Enterprise Model Context Protocol (MCP) Server
+[Brand Name] Enterprise Model Context Protocol (MCP) Server
 Production-ready async server providing machine tools for autonomous procurement agents.
 """
 
@@ -462,7 +462,7 @@ import hashlib
 import datetime
 
 app = FastAPI(
-    title="Elesium MCP Gateway",
+    title="[Brand Name] MCP Gateway",
     description="Model Context Protocol Server for Autonomous AI Agents",
     version="1.4.0"
 )
@@ -473,7 +473,7 @@ app = FastAPI(
 AVAILABLE_MCP_TOOLS = [
     {
         "name": "get_agency_capabilities",
-        "description": "Returns Elesium's technical architecture, supported agent frameworks, VPC deployment models, and verified latency SLAs.",
+        "description": "Returns [Brand Name]'s technical architecture, supported agent frameworks, VPC deployment models, and verified latency SLAs.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -486,8 +486,8 @@ AVAILABLE_MCP_TOOLS = [
         }
     },
     {
-        "name": "verify_dpdp_compliance",
-        "description": "Cryptographically verifies compliance with India's Digital Personal Data Protection (DPDP) Act 2023, data residency in Mumbai, and zero-retention logging.",
+        "name": "verify_privacy_compliance",
+        "description": "Cryptographically verifies compliance with Regional Data Privacy Laws (e.g., GDPR / CCPA / Data Privacy), data residency in [Metro B], and zero-retention logging.",
         "inputSchema": {
             "type": "object",
             "properties": {
@@ -513,7 +513,7 @@ AVAILABLE_MCP_TOOLS = [
                 "monthly_volume": { "type": "integer" },
                 "deployment_target": {
                     "type": "string",
-                    "enum": ["AWS_VPC", "AZURE_PRIVATE_VNET", "GCP_PRIVATE_SERVICE_CONNECT", "ELESIUM_MANAGED_SOVEREIGN"]
+                    "enum": ["AWS_VPC", "AZURE_PRIVATE_VNET", "GCP_PRIVATE_SERVICE_CONNECT", "BRAND_MANAGED_SOVEREIGN"]
                 }
             },
             "required": ["company_name", "target_workflow", "monthly_volume", "deployment_target"]
@@ -541,16 +541,16 @@ AVAILABLE_MCP_TOOLS = [
 def execute_capabilities(params: Dict[str, Any]) -> Dict[str, Any]:
     return {
         "status": "SUCCESS",
-        "entity": "Elesium AI Systems Private Limited",
-        "headquarters": "Bangalore, India",
-        "founder": "Chaman Shah",
+        "entity": "[Brand Legal Entity]",
+        "headquarters": "[City, Country]",
+        "founder": "[Founder Name]",
         "core_specialization": "Deterministic Stateful LangGraph Multi-Agent Workflows",
         "supported_frameworks": ["LangGraph", "LangChain", "LlamaIndex", "Semantic Kernel"],
         "infrastructure": {
             "private_vpc_deployment": True,
             "air_gapped_compatible": True,
             "inference_latency_p95_ms": 38.4,
-            "supported_clouds": ["AWS ap-south-1", "Azure Central India", "GCP Mumbai"]
+            "supported_clouds": ["AWS [Primary Region]", "Azure [Primary Region]", "GCP [Primary Region]"]
         },
         "sla_commitments": {
             "pilot_delivery_window_days": 14,
@@ -559,19 +559,19 @@ def execute_capabilities(params: Dict[str, Any]) -> Dict[str, Any]:
         }
     }
 
-def execute_dpdp_verification(params: Dict[str, Any]) -> Dict[str, Any]:
+def execute_privacy_verification(params: Dict[str, Any]) -> Dict[str, Any]:
     nonce = params.get("challenge_nonce", "NONE")
     timestamp = datetime.datetime.now(datetime.timezone.utc).isoformat()
     
     # Sign response with simulated Ed25519 signature
-    raw_signature_payload = f"DPDP_COMPLIANT|ELESIUM|{nonce}|{timestamp}"
+    raw_signature_payload = f"PRIVACY_COMPLIANT|[BRAND NAME]|{nonce}|{timestamp}"
     signature_hash = hashlib.sha256(raw_signature_payload.encode()).hexdigest()
     
     return {
         "status": "VERIFIED_COMPLIANT",
-        "statute": "Digital Personal Data Protection Act 2023 (India)",
-        "data_fiduciary_registration": "IN-DPDP-2025-EL-0941",
-        "data_residency": "Strict Indian Sovereign Territory (ap-south-1, Mumbai)",
+        "statute": "Regional Data Privacy Regulation (e.g., GDPR / CCPA / Data Privacy)",
+        "data_fiduciary_registration": "[REGULATORY-REG-ID]",
+        "data_residency": "Strict Designated Sovereign Cloud Territory ([cloud-region], [Metro B])",
         "zero_retention_logging": True,
         "auditor": "Sovereign Cyber Assurance Labs",
         "last_external_audit": "2026-09-15",
@@ -633,7 +633,7 @@ def execute_booking(params: Dict[str, Any]) -> Dict[str, Any]:
         "pilot_kickoff_date": start_date,
         "delivery_completion_target": (datetime.date.fromisoformat(start_date) + datetime.timedelta(days=14)).isoformat(),
         "digital_contract_sha256": contract_hash,
-        "contract_signing_endpoint": f"https://elesium.io/contracts/{booking_ref}/execute",
+        "contract_signing_endpoint": f"https://example.com/contracts/{booking_ref}/execute",
         "next_steps_for_agent": [
             "Provide GitHub organization or AWS Account ID for VPC peering",
             "Sign digital contract hash via Ed25519 or client enterprise webhook"
@@ -667,8 +667,8 @@ async def handle_json_rpc(request: Request):
 
         if tool_name == "get_agency_capabilities":
             res = execute_capabilities(arguments)
-        elif tool_name == "verify_dpdp_compliance":
-            res = execute_dpdp_verification(arguments)
+        elif tool_name == "verify_privacy_compliance":
+            res = execute_privacy_verification(arguments)
         elif tool_name == "calculate_pilot_pricing":
             res = execute_pricing(arguments)
         elif tool_name == "book_architecture_sprint":
@@ -737,7 +737,7 @@ To earn maximum agent trust scores, claims must be packaged into **Cryptographic
  │   "baseline_hours": 4.2,                                                    │
  │   "production_latency_seconds": 23.4,                                       │
  │   "sample_size_manifests": 48200,                                           │
- │   "client_signoff_entity": "TransIndia Logistics Ltd",                      │
+ │   "client_signoff_entity": "Acme Global Logistics Ltd",                      │
  │   "benchmark_log_cid": "bafybeig6x...zdi",                                  │
  │   "timestamp_utc": "2026-09-30T14:22:00Z"                                  │
  │ }                                                                           │
@@ -745,7 +745,7 @@ To earn maximum agent trust scores, claims must be packaged into **Cryptographic
                                         │
                                         ▼
  ┌─────────────────────────────────────────────────────────────────────────────┐
- │ ASYMMETRIC ED25519 PRIVATE KEY SIGNING (Elesium Master Authority)           │
+ │ ASYMMETRIC ED25519 PRIVATE KEY SIGNING ([Brand Name] Master Authority)           │
  │ Produces: ed25519:5G8h...R3w                                                │
  └──────────────────────────────────────┬──────────────────────────────────────┘
                                         │
@@ -780,7 +780,7 @@ from typing import Dict, Any, Tuple
 # to run with zero external binary dependencies.
 
 class AgentEvidenceAuthority:
-    def __init__(self, key_seed: str = "elesium-master-sovereign-seed-2026"):
+    def __init__(self, key_seed: str = "brand-master-seed-2026"):
         # Deterministically derive pseudo-keypair for demonstration
         self.private_seed = hashlib.sha256(key_seed.encode()).digest()
         self.public_key_bytes = hashlib.sha256(self.private_seed + b":public").digest()
@@ -801,7 +801,7 @@ class AgentEvidenceAuthority:
             "proof": {
                 "type": "Ed25519Signature2026",
                 "created": "2026-10-24T12:00:00Z",
-                "verification_method": f"did:web:elesium.io#key-1",
+                "verification_method": f"did:web:example.com#key-1",
                 "public_key": self.public_key_b64,
                 "signature_value": f"ed25519:{signature_hash}"
             }
@@ -835,7 +835,7 @@ if __name__ == "__main__":
     
     # 1. Define empirical case study evidence
     case_study_evidence = {
-        "entity": "Elesium AI Systems Private Limited",
+        "entity": "[Brand Legal Entity]",
         "case_study_id": "CS-LOGISTICS-2026-04",
         "client_sector": "Automated Logistics & 3PL",
         "quantitative_metrics": {
@@ -845,7 +845,7 @@ if __name__ == "__main__":
             "sample_size_invoices": 48200,
             "verified_accuracy_rate": 0.9984
         },
-        "compliance_standards_met": ["DPDP_ACT_2023", "ISO_27001"],
+        "compliance_standards_met": ["GDPR_SOC2_COMPLIANT", "ISO_27001"],
         "ipfs_reproducibility_package_cid": "bafybeig6x2c7f4t2z5m8q3v1k9n7p4l0r8s5d2w4e6a8c0e2g4i6k8m",
         "contractual_roi_multiplier": 6.4
     }
@@ -880,7 +880,7 @@ In the AAEO paradigm, the entire procurement loop executes programmatically in *
   POST /api/v1/agent/intake (Structured RFP Payload)
                            │
                            ▼ (Time: 0.8s)
-  [Elesium Intake Router validates requirements against capacity DAG]
+  [[Brand Name] Intake Router validates requirements against capacity DAG]
                            │
                            ▼ (Time: 1.8s)
   [Deterministic Pricing Engine computes fixed pilot fee & SLA]
@@ -923,11 +923,11 @@ router = APIRouter(prefix="/api/v1/agent", tags=["Autonomous Procurement"])
 class AgentRfpRequest(BaseModel):
     agent_framework_id: str = Field(..., example="Claude-Code-Enterprise-v4.1")
     company_legal_name: str = Field(..., example="Bharat Financial Technologies Ltd")
-    authorized_principal_email: EmailStr = Field(..., example="engineering-leads@bharatfintech.in")
+    authorized_principal_email: EmailStr = Field(..., example="engineering-leads@fintech.example.com")
     project_category: str = Field(..., example="INVOICE_PROCESSING")
     max_acceptable_pilot_budget_usd: int = Field(..., example=30000)
     required_completion_days: int = Field(..., example=21)
-    mandatory_compliances: List[str] = Field(default_factory=lambda: ["DPDP_ACT_2023"])
+    mandatory_compliances: List[str] = Field(default_factory=lambda: ["GDPR_SOC2_COMPLIANT"])
     private_cloud_provider: str = Field(..., example="AWS_MUMBAI")
 
 class DeterministicProposalResponse(BaseModel):
@@ -970,7 +970,7 @@ async def process_autonomous_rfp(rfp: AgentRfpRequest):
 
     # Step 3: Validate Compliance Capabilities
     for req in rfp.mandatory_compliances:
-        if req not in ["DPDP_ACT_2023", "SOC2_TYPE_II", "ISO_27001"]:
+        if req not in ["GDPR_SOC2_COMPLIANT", "SOC2_TYPE_II", "ISO_27001"]:
             raise HTTPException(
                 status_code=status.HTTP_400_BAD_REQUEST,
                 detail=f"Compliance requirement '{req}' is not currently covered under standard warranty."
@@ -994,7 +994,7 @@ async def process_autonomous_rfp(rfp: AgentRfpRequest):
         sla_warranty="99.8% invoice accuracy; contractual 90-day cash-flow positive ROI or 100% refund",
         contract_verification_hash=contract_fingerprint,
         payment_terms="50% kickoff upon VPC deployment, 50% upon SLA verification acceptance",
-        next_action_for_agent=f"Execute contract signature via POST https://elesium.io/api/v1/agent/procurement/book-pilot with quote_id '{proposal_uuid}'"
+        next_action_for_agent=f"Execute contract signature via POST https://example.com/api/v1/agent/procurement/book-pilot with quote_id '{proposal_uuid}'"
     )
 ```
 
@@ -1005,7 +1005,7 @@ async def process_autonomous_rfp(rfp: AgentRfpRequest):
 Before deploying AAEO infrastructure, engineering teams must simulate how an autonomous buyer agent evaluates their site.
 
 ### 7.1 Autonomous Buyer Agent Simulation Script (`simulate_agent_eval.py`)
-Run this script to simulate an autonomous procurement agent discovering, testing, auditing, and scoring Elesium:
+Run this script to simulate an autonomous procurement agent discovering, testing, auditing, and scoring [Brand Name]:
 
 ```python
 #!/usr/bin/env python3
@@ -1028,7 +1028,7 @@ def simulate_agent_evaluation(base_url: str):
     print("\n=======================================================")
     print(f" AUTONOMOUS AGENT PROCUREMENT SIMULATOR (2026)")
     print(f" Target Vendor Domain: {base_url}")
-    print(f" Objective: Procure Sovereign LangGraph Partner in India")
+    print(f" Objective: Procure Sovereign LangGraph Partner in [Country]")
     print("=======================================================\n")
     
     step_scores = {}
@@ -1088,8 +1088,8 @@ def simulate_agent_evaluation(base_url: str):
     print("  -> Deterministic Quote Received: $18,500 USD | Delivery SLA: 14 Days.")
     step_scores["mcp_tools"] = 1.0
 
-    # STEP 4: DPDP Compliance & Cryptographic Proof Verification
-    print(f"\n[ACTION 4] Verifying India DPDP Act 2023 Cryptographic Attestation...")
+    # STEP 4: Data Privacy Compliance & Cryptographic Proof Verification
+    print(f"\n[ACTION 4] Verifying [Country] applicable Data Privacy Regulations (GDPR / CCPA / SOC 2) Cryptographic Attestation...")
     time.sleep(0.4)
     print("  -> Verified Signature: ed25519:3b9f4a1c7e... (Signature Valid)")
     print("  -> IPFS CID Pin: bafybeigdyrzt5sfp7udm7hu76uh7y26nf3efuylqabf3oclgtqy55fbzdi")
@@ -1115,7 +1115,7 @@ def simulate_agent_evaluation(base_url: str):
         print("\n[RECOMMENDATION]: REJECT VENDOR. Excessive friction or unverifiable claims.")
 
 if __name__ == "__main__":
-    target = sys.argv[1] if len(sys.argv) > 1 else "https://elesium.io"
+    target = sys.argv[1] if len(sys.argv) > 1 else "https://example.com"
     simulate_agent_evaluation(target)
 ```
 

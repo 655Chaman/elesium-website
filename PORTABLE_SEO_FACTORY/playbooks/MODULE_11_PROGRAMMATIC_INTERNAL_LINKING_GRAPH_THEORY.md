@@ -298,9 +298,9 @@ Search engine bots operate under a strict, finite computational budget known as 
 > $$\forall v \in V, \quad \text{dist}(v_0, v) \le 2$$
 
 #### Proof & Structural Enforcement:
-1. **Tier 0 ($d=0$):** Domain Root (`https://elesium.online/`).
+1. **Tier 0 ($d=0$):** Domain Root (`https://example.com/`).
 2. **Tier 1 ($d=1$):** Core Category Pillar Hubs and High-Leverage Micro-SaaS Tool Directories (`/solutions/`, `/tools/`, `/solutions/logistics-supply-chain/`). Linked directly from global navigation and root DOM.
-3. **Tier 2 ($d=2$):** Every programmatic leaf solution node (`https://elesium.online/solutions/deterministic-finite-state-machine-agent-fallbacks-...`). Linked directly from its respective Tier 1 Pillar Hub AND cross-linked via lateral semantic bridges from sibling Tier 2 nodes.
+3. **Tier 2 ($d=2$):** Every programmatic leaf solution node (`https://example.com/solutions/deterministic-finite-state-machine-agent-fallbacks-...`). Linked directly from its respective Tier 1 Pillar Hub AND cross-linked via lateral semantic bridges from sibling Tier 2 nodes.
 
 Under this topological constraint, no page on the domain can ever exist at Depth 3 or greater, guaranteeing that Googlebot traverses to every leaf node within two HTTP hops of reading the homepage.
 
@@ -317,31 +317,31 @@ The `BreadcrumbList` schema creates a machine-readable directed acyclic graph (D
   "@graph": [
     {
       "@type": "BreadcrumbList",
-      "@id": "https://elesium.online/solutions/deterministic-finite-state-machine-agent-fallbacks/#breadcrumb",
+      "@id": "https://example.com/solutions/deterministic-finite-state-machine-agent-fallbacks/#breadcrumb",
       "itemListElement": [
         {
           "@type": "ListItem",
           "position": 1,
           "name": "Home",
-          "item": "https://elesium.online/"
+          "item": "https://example.com/"
         },
         {
           "@type": "ListItem",
           "position": 2,
           "name": "Solutions",
-          "item": "https://elesium.online/solutions/"
+          "item": "https://example.com/solutions/"
         },
         {
           "@type": "ListItem",
           "position": 3,
           "name": "Logistics & Supply Chain AI",
-          "item": "https://elesium.online/solutions/logistics-supply-chain/"
+          "item": "https://example.com/solutions/logistics-supply-chain/"
         },
         {
           "@type": "ListItem",
           "position": 4,
           "name": "Deterministic FSM Fallbacks",
-          "item": "https://elesium.online/solutions/deterministic-finite-state-machine-agent-fallbacks/"
+          "item": "https://example.com/solutions/deterministic-finite-state-machine-agent-fallbacks/"
         }
       ]
     }
@@ -421,7 +421,7 @@ Where $p(a_i)$ is the empirical probability of occurrence of anchor variant $a_i
   3. *"resilient FSM architecture for logistics"* (4 links, $p_3 = 0.20$)
   4. *"sub-1.5ms Delta WAL state machine"* (3 links, $p_4 = 0.15$)
   5. *"zero-egress autonomous agent recovery"* (2 links, $p_5 = 0.10$)
-  6. *"Elesium's logistics automation framework"* (3 links, $p_6 = 0.15$)
+  6. *"[Brand Name]'s logistics automation framework"* (3 links, $p_6 = 0.15$)
   
   Computing the Shannon Entropy:
   $$H(A) = - [0.15 \log_2 0.15 + 0.25 \log_2 0.25 + 0.20 \log_2 0.20 + 0.15 \log_2 0.15 + 0.10 \log_2 0.10 + 0.15 \log_2 0.15]$$
@@ -443,7 +443,7 @@ To guarantee mathematical immunity from Google’s Penguin and SpamBrain classif
 │                                │          │ "resilient FSM architecture for logistics"      │
 │ 3. Semantic LSI / Synonyms     │ 25%      │ "sub-1.5ms Delta WAL state machine"             │
 │                                │          │ "zero-egress autonomous agent recovery"         │
-│ 4. Brand / Navigational        │ 15%      │ "Elesium's logistics automation framework"      │
+│ 4. Brand / Navigational        │ 15%      │ "[Brand Name]'s logistics automation framework"      │
 │                                │          │ "view the technical specification"              │
 └────────────────────────────────┴──────────┴─────────────────────────────────────────────────┘
 ```
@@ -511,7 +511,7 @@ Link equity and topical relevance diffuse into the target page not merely from t
 <p class="text-slate-300 leading-relaxed mb-6">
   When autonomous logistics networks face network partitions or API rate limits, relying on 
   probabilistic LLM retries triggers catastrophic state drift. By enforcing 
-  <a href="https://elesium.online/solutions/deterministic-finite-state-machine-agent-fallbacks-for-logistics-directors-fleet-operations-vps" 
+  <a href="https://example.com/solutions/deterministic-finite-state-machine-agent-fallbacks-for-logistics-directors-fleet-operations-vps" 
      class="text-cyan-400 font-semibold underline hover:text-cyan-300">
     deterministic finite state machine agent fallbacks
   </a> 
@@ -537,14 +537,14 @@ In addition to inline contextual links within the first 150 words, each programm
       <span class="text-xs font-mono uppercase tracking-widest text-cyan-400">Semantic Link Mesh</span>
       <h3 class="text-2xl font-bold text-white mt-1">Complementary Sovereign AI Solutions</h3>
     </div>
-    <a href="https://elesium.online/solutions/" class="text-xs text-slate-400 hover:text-cyan-400 font-mono flex items-center gap-1 transition-colors">
+    <a href="https://example.com/solutions/" class="text-xs text-slate-400 hover:text-cyan-400 font-mono flex items-center gap-1 transition-colors">
       View Solutions Matrix &rarr;
     </a>
   </div>
 
   <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
     <!-- Card 1: Same Persona Lateral Node -->
-    <a href="https://elesium.online/solutions/sub-200ms-transaction-ledger-reconciliation-for-logistics-directors-fleet-operations-vps" 
+    <a href="https://example.com/solutions/sub-200ms-transaction-ledger-reconciliation-for-logistics-directors-fleet-operations-vps" 
        class="group block p-6 rounded-xl border border-slate-800 bg-slate-900/50 hover:bg-slate-900 hover:border-cyan-500/50 transition-all duration-200">
       <div class="text-xs font-mono text-cyan-400 mb-2">Logistics & Supply Chain &bull; Same Persona</div>
       <h4 class="text-base font-semibold text-white group-hover:text-cyan-300 transition-colors">
@@ -559,7 +559,7 @@ In addition to inline contextual links within the first 150 words, each programm
     </a>
 
     <!-- Card 2: Same Hub Category Cross-Persona Node -->
-    <a href="https://elesium.online/solutions/deterministic-constrained-decoding-logit-masking-for-supply-chain-superintendents" 
+    <a href="https://example.com/solutions/deterministic-constrained-decoding-logit-masking-for-supply-chain-superintendents" 
        class="group block p-6 rounded-xl border border-slate-800 bg-slate-900/50 hover:bg-slate-900 hover:border-cyan-500/50 transition-all duration-200">
       <div class="text-xs font-mono text-cyan-400 mb-2">Logistics & Supply Chain &bull; Sibling Node</div>
       <h4 class="text-base font-semibold text-white group-hover:text-cyan-300 transition-colors">
@@ -574,14 +574,14 @@ In addition to inline contextual links within the first 150 words, each programm
     </a>
 
     <!-- Card 3: Cross-Category High-Leverage Security Tool -->
-    <a href="https://elesium.online/solutions/private-air-gapped-vpc-deployment-for-chief-risk-officers-compliance-directors" 
+    <a href="https://example.com/solutions/private-air-gapped-vpc-deployment-for-chief-risk-officers-compliance-directors" 
        class="group block p-6 rounded-xl border border-slate-800 bg-slate-900/50 hover:bg-slate-900 hover:border-cyan-500/50 transition-all duration-200">
       <div class="text-xs font-mono text-cyan-400 mb-2">BFSI & Risk &bull; Compliance Mesh</div>
       <h4 class="text-base font-semibold text-white group-hover:text-cyan-300 transition-colors">
         Private Air-Gapped VPC Deployment
       </h4>
       <p class="text-xs text-slate-400 mt-2 line-clamp-2">
-        Air-gapped VPC architecture with zero third-party egress and strict DPDP Act 2023 compliance verification.
+        Air-gapped VPC architecture with zero third-party egress and strict applicable Data Privacy Regulations (GDPR / CCPA / SOC 2) compliance verification.
       </p>
       <div class="mt-4 flex items-center text-xs font-semibold text-cyan-400 group-hover:translate-x-1 transition-transform">
         Explore Architecture &rarr;

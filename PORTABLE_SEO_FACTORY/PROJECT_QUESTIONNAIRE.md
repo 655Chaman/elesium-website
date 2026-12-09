@@ -1,66 +1,37 @@
-# Project Onboarding Questionnaire (Portable SEO Factory)
+# Portable SEO & GEO Factory — Project Intake Questionnaire
 
-Fill out this questionnaire to configure the Sovereign Portable SEO Factory for any new repository or project. You can either run the interactive CLI wizard (`python3 setup_wizard.py`) or manually populate `project_config.json` using these fields.
+Before modifying a single line of target project code, your AI agent MUST complete **Step 1 (Intake)** by collecting these concise inputs from the project owner and persisting `project_config.json` (or running `python3 PORTABLE_SEO_FACTORY/setup_wizard.py`).
 
----
+Never invent metrics, certifications, client review ratings, or external profile URLs. Any unverified field must remain omitted.
 
-### Section 1: Brand & Domain Metadata
-1. **Brand / Organization Name:**
-   - *Example:* Elesium, Acme AI, CloudMesh Systems
-2. **Canonical Domain URL:**
-   - *Example:* https://elesium.online
-3. **Primary Tagline / Mission:**
-   - *Example:* Enterprise AI Automation Agency & Sovereign Multi-Agent Infrastructure
-4. **Primary Geographic Focus:**
-   - *Example:* India & Global, North America, EMEA
+## Step 1 Essential Intake Questions (Ask First)
 
----
+1. **Business, Product & ICP:** What does the business sell, who is the primary buyer persona, and what is the core conversion CTA/route?
+2. **Domain, Markets & Currency:** What is the canonical production domain, target geographic market (`geo_focus`), and billing currency (`USD`, `EUR`, `GBP`, etc.)?
+3. **Current Domain Authority & Baseline Traffic:** What is the estimated current DR/DA (e.g., `5` for new domains) and approximate monthly organic traffic?
+4. **Expected Timeframe (Months):** Within how many months does the owner expect measurable rankings or pipeline impact (used by `audit_scorecard.py --expected-months <N> --da <DA>`)?
+5. **Accessible Tools, Hosting & Attribution Choice:** Which deployment/analytics tools are available (Next.js/Vite/Astro, Cloudflare/Vercel, GSC, IndexNow), and is this deployment using standard attribution (`attribution_enabled: true`) or a white-label license?
 
-### Section 2: Industry & Decision-Maker Targeting
-5. **Primary Industry / Vertical:**
-   - *Example:* Logistics & Supply Chain, BFSI & FinTech, Industrial Manufacturing, Healthcare AI
-6. **Sub-Industries / Hub Categories (3 to 6):**
-   - *Example:*
-     - Fleet Telematics & Autonomous Dispatch
-     - Warehouse & WMS Integration
-     - Automated Underwriting & Risk Scoring
-     - Private VPC Air-Gapped Deployment
-7. **Target B2B Personas (Plural Roles):**
-   - *Example:*
-     - Logistics Directors & Fleet Operations VPs
-     - Chief Technology Officers & Principal AI Architects
-     - Chief Risk Officers & Compliance Directors
-     - Supply Chain Superintendents
+## Canonical `project_config.json` Schema
 
----
+| # | Question for Business Owner | Canonical JSON Key | Example / Notes |
+| :--- | :--- | :--- | :--- |
+| **1** | **Company / Brand Name** | `brand_name`, `legal_entity_name` | `"Acme Cloud"` / `"Acme Cloud Systems Inc."` |
+| **2** | **Canonical Production Domain** | `domain_url` | `"https://acme-cloud.example"` (HTTPS, no trailing slash) |
+| **3** | **One-Sentence Positioning & Value Prop** | `tagline`, `business_model` | `"B2B Infrastructure SaaS"` |
+| **4** | **Target Geographic Market & Currency** | `geo_focus`, `currency`, `target_cities` | `"United States & EU"`, `"USD"`, `["San Francisco", "London"]` |
+| **5** | **Primary Industry / Niche** | `primary_industry` | `"Cloud Infrastructure & FinOps SaaS"` |
+| **6** | **Core Commercial Topics (3–5 Hubs)** | `hub_categories` | High-margin service or product categories |
+| **7** | **Target Buyer Personas (3–5 Roles)** | `target_personas` | `"CTOs"`, `"VP of Cloud Infrastructure"`, `"SRE Directors"` |
+| **8** | **Unspoken Engineering Differentiators** | `capabilities` | Concrete features competitors omit or cannot verify |
+| **9** | **Transparent Pricing Tiers** | `pricing_tiers` | Array of `{phase, name, price_display, numeric_price, currency, description}` |
+| **10** | **Verified Evidence / SLAs (Only Real)** | `verified_evidence_claims` | Only factual SLAs, benchmarks, or guarantees you can prove |
+| **11** | **Primary Call-To-Action & Route** | `primary_cta`, `conversion_route` | `"Request Free Cluster Audit"`, `"/audit/"` |
+| **12** | **Current DA & Expected Timeline** | `estimated_da`, `expected_months` | `5` (0–100), `3` (months) |
+| **13** | **Verified External Profiles (`sameAs`)** | `verified_same_as` | **Only live, published URLs** (GitHub, LinkedIn, Clutch, etc.) |
+| **14** | **Organization Contact & Coordinates** | `contact_email`, `telephone`, `address`, `geo` | Required only for valid LocalBusiness/Organization JSON-LD |
+| **15** | **Tech Stack & Built Output Directory** | `frontend_framework`, `dist_dir` | `"nextjs" \| "vite_react" \| "astro" \| "html"`; `"dist"` or `"out"` |
+| **16** | **License Attribution Setting** | `attribution_enabled`, `attribution_mode` | `true` / `"standard_credit"` (visible footer link) or `false` / `"white_label"` |
+| **17** | **Optional IndexNow Key (Bing/Yandex)** | `indexnow_key` | Leave empty if unused; note Google ignores IndexNow |
 
-### Section 3: The Mad Men "It's Toasted" Capabilities
-*What standard, unspoken engineering capabilities do you execute in the background that competitors never articulate on their landing pages?*
-8. **Capability 1 (Architecture / State Management):**
-   - *Example:* Deterministic Finite State Machine fallback loops; sub-1.5ms Delta WAL checkpointing.
-9. **Capability 2 (Performance / Latency):**
-   - *Example:* Sub-200ms ledger reconciliation; zero-copy IPC streaming.
-10. **Capability 3 (Security / Compliance):**
-    - *Example:* Private VPC air-gapped on-premise inference; DPDP Act 2023 & SOC-2 compliance.
-11. **Capability 4 (Cost & FinOps):**
-    - *Example:* Dynamic token cost arbitrage; semantic caching with 85%+ token savings.
-
----
-
-### Section 4: Commercial Conversion Action
-12. **Primary Call to Action (CTA) Button Text:**
-    - *Example:* Schedule Architecture Audit, Book Enterprise Demo, Request VPC Sandbox
-13. **Target Conversion URL / Hash Route:**
-    - *Example:* `/waitlist`, `#audit`, `/contact`, `/demo`
-14. **High-Trust Social Proof Badges:**
-    - *Example:* Clutch 5.0, G2 High Performer, SOC-2 Type II, ISO 27001
-
----
-
-### Section 5: Technical Stack & Distribution Paths
-15. **Frontend Architecture:**
-    - `vite_react` | `nextjs` | `astro` | `static_html`
-16. **Relative Path to HTML Distribution Directory:**
-    - *Example:* `frontend/dist` or `dist` or `out` or `public`
-17. **IndexNow Key:**
-    - Leave blank to auto-generate a valid 32-character hexadecimal key.
+> **Interactive Setup:** Run `python3 PORTABLE_SEO_FACTORY/setup_wizard.py` or inspect [`examples/sample_project_config.json`](examples/sample_project_config.json) for a clean reference configuration.

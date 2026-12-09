@@ -630,10 +630,10 @@ Below is the turnkey, production-grade template implementing all physical and ne
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Sovereign Multi-Agent Architecture | Enterprise Systems</title>
   <meta name="description" content="Deterministic multi-agent automation systems with sub-1.5ms Delta WAL and private VPC deployment.">
-  <link rel="canonical" href="https://elesium.online/solutions/sovereign-architecture">
+  <link rel="canonical" href="https://example.com/solutions/sovereign-architecture">
 
   <!-- 1. Preconnect to Mission-Critical Origins Only -->
-  <link rel="preconnect" href="https://assets.elesium.online" crossorigin>
+  <link rel="preconnect" href="https://assets.example.com" crossorigin>
 
   <!-- 2. Preload LCP Candidate with High Priority -->
   <link 
@@ -767,7 +767,7 @@ Below is the turnkey, production-grade template implementing all physical and ne
       <!-- Edward Sturm 40-50 Word Answer Capsule -->
       <section class="answer-capsule" role="region" aria-label="Direct Architectural Answer">
         <p>
-          Elesium's sovereign multi-agent architecture executes deterministic state machine automation for enterprise supply chain operations. By enforcing sub-1.5ms Delta WAL checkpointing and private VPC isolation, the platform eliminates LLM execution hallucinations while delivering sub-200ms transaction reconciliation with a guaranteed 90-day cash-flow ROI.
+          [Brand Name]'s sovereign multi-agent architecture executes deterministic state machine automation for enterprise supply chain operations. By enforcing sub-1.5ms Delta WAL checkpointing and private VPC isolation, the platform eliminates LLM execution hallucinations while delivering sub-200ms transaction reconciliation with a guaranteed 90-day cash-flow ROI.
         </p>
       </section>
 

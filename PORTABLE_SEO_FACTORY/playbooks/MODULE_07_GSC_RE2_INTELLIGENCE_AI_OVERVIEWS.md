@@ -253,11 +253,11 @@ These filters isolate high-intent corporate buyers with allocated budgets search
 
 These filters track regional demand and vertical-specific jargon across global and metropolitan hubs.
 
-#### 21. Indian Silicon Corridor Metros (Local Pack & Regional AEO)
+#### 21. Target Regional Tech Corridor Metros (Local Pack & Regional AEO)
 ```regex
-(?i)\b(in|near|at)\s+(bangalore|bengaluru|mumbai|delhi|gurugram|gurgaon|noida|pune|hyderabad|chennai)\b
+(?i)\b(in|near|at)\s+([city-a]|[city-b]|[city-c]|[city-d])\b
 ```
-* **Intent:** Isolates regional service queries targeting India's primary tech and corporate clusters.
+* **Intent:** Isolates regional service queries targeting [Country]'s primary tech and corporate clusters.
 * **Telemetry Signal:** Triggers Google's Local 3-Pack and Maps integrations.
 * **Prescriptive Action:** Cross-reference against your `LocalBusiness` schema and verify decimal CID coordinate links.
 
@@ -311,7 +311,7 @@ These filters track regional demand and vertical-specific jargon across global a
 
 #### 28. CleanTech, Energy & Decarbonization
 ```regex
-(?i)\b(clean tech|decarbonization|hydrogen|electrolysis|solar|grid storage|esg reporting|carbon audit)\b
+(?i)\b(saas billing|erp sync|workflow automation|cloud infrastructure|inventory audit|compliance reporting|fleet routing)\b
 ```
 * **Intent:** Energy sector operators navigating regulatory decarbonization mandates.
 * **Telemetry Signal:** Strong growth trajectories across government-incentivized initiatives.
@@ -325,7 +325,7 @@ Navigational and branded queries represent Google's primary measure of **Entity 
 
 #### 29. Exact Brand Entity Navigation
 ```regex
-(?i)^(elesium|elesium online|elesium ai|elesium tech)$
+(?i)^([brand]|[brand] online|[brand] ai|[brand] tech)$
 ```
 * **Intent:** Pure direct navigation.
 * **Telemetry Signal:** Position must be 1.0; CTR should exceed 50–70%.
@@ -333,7 +333,7 @@ Navigational and branded queries represent Google's primary measure of **Entity 
 
 #### 30. Executive & Founder Leadership Telemetry
 ```regex
-(?i)\b(krishna deeksha|deeksha kr|founder of elesium|ceo of elesium)\b
+(?i)\b([Founder Name]|[Founder Name]|founder of [brand]|ceo of [brand])\b
 ```
 * **Intent:** Entity validation by investors, enterprise clients, and journalists.
 * **Telemetry Signal:** Feeds Google's Person Knowledge Graph and Author Authority (EEAT).
@@ -341,7 +341,7 @@ Navigational and branded queries represent Google's primary measure of **Entity 
 
 #### 31. Brand Commercial & Pricing Inquiries
 ```regex
-(?i)\b(elesium pricing|elesium cost|elesium enterprise|elesium retainers|elesium contract)\b
+(?i)\b([brand] pricing|[brand] cost|[brand] enterprise|[brand] retainers|[brand] contract)\b
 ```
 * **Intent:** High-intent buyers ready to purchase, verifying final budget expectations.
 * **Telemetry Signal:** High CTR to `/pricing` or `/waitlist`.
@@ -349,7 +349,7 @@ Navigational and branded queries represent Google's primary measure of **Entity 
 
 #### 32. Brand Reputation & Legitimacy Queries
 ```regex
-(?i)\b(elesium reviews|is elesium legit|elesium case studies|elesium testimonials|elesium scam)\b
+(?i)\b([brand] reviews|is [brand] legit|[brand] case studies|[brand] testimonials|[brand] scam)\b
 ```
 * **Intent:** Defense against hesitation. Enterprise risk committees conducting vendor background checks.
 * **Telemetry Signal:** Any appearance of negative keywords demands immediate proactive response.
@@ -357,7 +357,7 @@ Navigational and branded queries represent Google's primary measure of **Entity 
 
 #### 33. Brand vs Competitor Comparison Queries
 ```regex
-(?i)\b(elesium vs|compared to elesium|alternative to elesium|elesium or)\b
+(?i)\b([brand] vs|compared to [brand]|alternative to [brand]|[brand] or)\b
 ```
 * **Intent:** Direct bake-offs in corporate boardrooms.
 * **Telemetry Signal:** Growing volume indicates market penetration and competitor awareness.
@@ -365,7 +365,7 @@ Navigational and branded queries represent Google's primary measure of **Entity 
 
 #### 34. Brand Documentation, API & Developer Lookups
 ```regex
-(?i)\b(elesium docs|elesium api|elesium github|elesium sdk|elesium documentation)\b
+(?i)\b([brand] docs|[brand] api|[brand] github|[brand] sdk|[brand] documentation)\b
 ```
 * **Intent:** Developers actively attempting to integrate or pilot your software.
 * **Telemetry Signal:** Rapid growth correlates with developer ecosystem adoption.
@@ -403,7 +403,7 @@ Keyword cannibalization occurs when multiple URLs on your domain compete for the
 
 #### 38. Regional City Collisions
 ```regex
-(?i)\b(bangalore|mumbai|delhi|hyderabad|pune)\b.*\b(agency|company|services)\b
+(?i)\b([city-a]|[city-b]|[city-c]|[city-d])\b.*\b(agency|company|services)\b
 ```
 * **Intent:** Queries where a general regional page competes with a city-specific programmatic page.
 * **Telemetry Signal:** Google randomly rotates which city page ranks for broad regional searches.
@@ -419,7 +419,7 @@ Keyword cannibalization occurs when multiple URLs on your domain compete for the
 
 #### 40. Cross-Brand Multi-Product Collisions
 ```regex
-(?i)\b(elesium|sovereign)\b.*\b(automation|orchestrator|factory|crawler)\b
+(?i)\b([brand]|sovereign)\b.*\b(automation|orchestrator|factory|crawler)\b
 ```
 * **Intent:** Branded searches splitting between the corporate brand page and individual product tool pages.
 * **Telemetry Signal:** Impressions split 50/50 across sibling URLs.
@@ -514,7 +514,7 @@ Google's Query Deserves Freshness (QDF) algorithm boosts pages that demonstrate 
 (?i)\b(fy25|fy26|q1|q2|q3|q4|annual budget|budget allocation|end of year spend)\b
 ```
 * **Intent:** Corporate finance and IT directors spending expiring annual budget.
-* **Telemetry Signal:** Massive surges in November/December (US fiscal year) and February/March (India/UK fiscal year).
+* **Telemetry Signal:** Massive surges in November/December (US fiscal year) and February/March ([Country]/UK fiscal year).
 * **Prescriptive Action:** Run dedicated enterprise pilot offers emphasizing immediate fiscal deduction and contract closing.
 
 #### 51. Technology Stack Sunsetting & Discontinuation
@@ -754,7 +754,7 @@ class GSCTelemetryRadar:
 def main():
     parser = argparse.ArgumentParser(description="GSC API Telemetry Radar")
     parser.add_argument("--key", required=True, help="Path to Google Service Account JSON key")
-    parser.add_argument("--site", required=True, help="Site URL in GSC (e.g., https://elesium.online or sc-domain:elesium.online)")
+    parser.add_argument("--site", required=True, help="Site URL in GSC (e.g., https://example.com or sc-domain:example.com)")
     parser.add_argument("--days", type=int, default=28, help="Number of historical days to analyze")
     parser.add_argument("--out", default="GSC_TELEMETRY_RADAR_WEEKLY.md", help="Output markdown path")
     args = parser.parse_args()
@@ -884,7 +884,7 @@ Inject this semantic Answer Capsule and `TechArticle` / `DefinedTerm` schema blo
     Executive Summary & Direct Architecture Answer
   </p>
   <p style="font-size:16px;line-height:1.6;color:#e6edf3;margin:0;font-weight:400;">
-    <strong>Elesium's sovereign multi-agent architecture</strong> executes deterministic state machine automation for enterprise supply chain operations. By enforcing sub-1.5ms Delta WAL checkpointing and private VPC isolation, the platform eliminates LLM execution hallucinations while delivering sub-200ms transaction reconciliation with a guaranteed 90-day cash-flow ROI.
+    <strong>[Brand Name]'s sovereign multi-agent architecture</strong> executes deterministic state machine automation for enterprise supply chain operations. By enforcing sub-1.5ms Delta WAL checkpointing and private VPC isolation, the platform eliminates LLM execution hallucinations while delivering sub-200ms transaction reconciliation with a guaranteed 90-day cash-flow ROI.
   </p>
 </div>
 
@@ -897,8 +897,8 @@ Inject this semantic Answer Capsule and `TechArticle` / `DefinedTerm` schema blo
   "description": "Deterministic state machine automation with sub-1.5ms Delta WAL checkpointing and private VPC isolation.",
   "author": {
     "@type": "Organization",
-    "name": "Elesium",
-    "url": "https://elesium.online"
+    "name": "[Brand Name]",
+    "url": "https://example.com"
   },
   "speakable": {
     "@type": "SpeakableSpecification",
@@ -918,7 +918,7 @@ Your content is fully relevant and trusted by Google's initial retrieval phase, 
 1. **Title Tag Rewrite (Click-Magnet Formula):**
 ```html
 <!-- BEFORE (Generic & Ignored): -->
-<title>Enterprise Multi-Agent Systems | Elesium</title>
+<title>Enterprise Multi-Agent Systems | [Brand Name]</title>
 
 <!-- AFTER (Striking Distance CTR Magnet with Proof & Currency): -->
 <title>[2026 Audit] Sovereign Multi-Agent Infrastructure: Sub-1.5ms Benchmarks</title>

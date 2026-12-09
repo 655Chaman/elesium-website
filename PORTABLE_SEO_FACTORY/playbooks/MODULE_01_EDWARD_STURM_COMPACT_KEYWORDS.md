@@ -339,7 +339,7 @@ The following master taxonomy contains **135 production-grade compact keywords**
 | 46 | `Automated Anti-Money Laundering Structuring Detection on Graph Databases` | Head of AML Compliance | Real-time cycle and smurfing detection over 5-degree transaction graphs | `/solutions/aml-graph-structuring-detection` |
 | 47 | `PCI-DSS 4.0 Tokenization Gateway with Hardware Security Module Integration` | Payments Security Officer | Format-preserving encryption (FPE) eliminating raw PAN storage | `/solutions/pci-dss-4-hsm-tokenization-gateway` |
 | 48 | `Dynamic Interchange Fee Optimization for High-Volume Card Gateways` | VP of Merchant Processing | Intelligent BIN routing reducing average card processing fees by 32 bps | `/solutions/dynamic-interchange-fee-optimization` |
-| 49 | `Automated RBI DPDP Compliance Engine for FinTech Customer Data Purging` | Chief Compliance Officer | Cryptographically certified database erasure within 48 hours of mandate | `/solutions/rbi-dpdp-compliance-data-purging` |
+| 49 | `Automated SOC 2 & Statutory Data Privacy Compliance Engine for FinTech Customer Data Purging` | Chief Compliance Officer | Cryptographically certified database erasure within 48 hours of mandate | `/solutions/rbi-privacy-compliance-data-purging` |
 | 50 | `Real-Time Fraud Prevention for Instant UPI and Faster Payments` | Fraud Risk Director | Sub-40ms machine learning scoring flagging anomalous device fingerprints | `/solutions/realtime-upi-fraud-prevention` |
 | 51 | `Automated Corporate Treasury Cash Sweep Engine via REST APIs` | Corporate Treasurer | End-of-day multi-currency zero-balance account (ZBA) pooling | `/solutions/corporate-treasury-cash-sweep` |
 | 52 | `Cryptographic Zero-Knowledge Proofs for Accredited Investor Verification` | WealthTech Compliance Lead | Proof of liquid wealth > $1M without exposing bank statements or tax returns | `/solutions/zk-proof-investor-verification` |
@@ -347,7 +347,7 @@ The following master taxonomy contains **135 production-grade compact keywords**
 | 54 | `Automated NACH Mandate Ingestion and Re-Presentment Workflow` | NBFC Collections VP | Dynamic retry pacing maximizing debit settlement rates on bounce | `/solutions/nach-mandate-re-presentment-engine` |
 | 55 | `Private Banking Client Document Vault with Time-Locked Shamir Secret Sharing` | Family Office CIO | M-of-N threshold decryption for estate planning transfer files | `/solutions/shamir-secret-sharing-client-vault` |
 | 56 | `High-Frequency FIX Protocol Gateway with Sub-10 Microsecond Jitter` | Head of Quantitative Trading | Kernel-bypass Solarflare NIC integration processing 100k msgs/sec | `/solutions/low-jitter-fix-protocol-gateway` |
-| 57 | `Automated GST Invoicing Reconciliation against GSTR-2B Tax Credit Feeds` | Enterprise Finance Director | 100% invoice matching identifying unclaimed input tax credit in minutes | `/solutions/gst-invoicing-gstr-2b-reconciliation` |
+| 57 | `Automated Tax Invoicing Reconciliation against ERP General Ledger Feeds` | Enterprise Finance Director | 100% invoice matching identifying unclaimed tax credits and ledger drift in minutes | `/solutions/automated-tax-invoicing-reconciliation` |
 | 58 | `Automated Escrow Milestone Settlement Engine for Commercial Real Estate` | Commercial Real Estate COO | Multi-signature programmatic release upon verified oracle inspection | `/solutions/automated-escrow-milestone-settlement` |
 | 59 | `Synthetic Identity Theft Detection via Credit Bureau Inconsistency Graphs` | Fraud Prevention Lead | Detection of fabricated SSN/identity combinations at application stage | `/solutions/synthetic-identity-theft-detection` |
 | 60 | `Automated Loan Syndication Allocation and Servicing Waterfall Engine` | Capital Markets VP | Multi-lender principal and interest distribution according to pari-passu tranches | `/solutions/loan-syndication-waterfall-engine` |
@@ -437,7 +437,7 @@ The following master taxonomy contains **135 production-grade compact keywords**
 | # | Compact Keyword String | Target Persona | Verified Capability Metric / SLA | Slug |
 |---|------------------------|----------------|----------------------------------|------|
 | 126 | `Microgrid Battery Storage Arbitrage Dispatch via Day-Ahead Spot Pricing` | Renewable Energy VP | Automated charge/discharge optimization capturing peak price spreads | `/solutions/battery-storage-arbitrage-spot-pricing` |
-| 127 | `Clean Hydrogen Electrolysis Cell Voltage Degradation Monitoring via Modbus` | Green Hydrogen Plant Director | Individual cell voltage monitoring identifying membrane pinholes before failure | `/solutions/hydrogen-electrolysis-voltage-degradation` |
+| 127 | `Predictive Fleet Maintenance Sensor Monitoring via MQTT` | Fleet Operations Director | Real-time telemetry anomaly detection preventing unscheduled downtime | `/solutions/fleet-predictive-maintenance-mqtt` |
 | 128 | `Solar PV String Inverter MPPT Shading Curve Anomaly Detection` | Solar Asset Operations Lead | High-resolution I-V curve tracing segregating diode failure from dirt soiling | `/solutions/solar-mppt-shading-curve-anomaly` |
 | 129 | `Wind Turbine Gearbox High-Speed Bearing Demodulated Resonance Vibration` | Wind Farm Asset Manager | Envelope acceleration analysis detecting inner race spalling 9 months early | `/solutions/wind-turbine-gearbox-bearing-vibration` |
 | 130 | `Offshore LNG Boil-Off Gas (BOG) Compressor Re-Liquefaction Thermodynamic Optimization` | LNG Carrier Chief Engineer | Automated pressure regulation keeping cargo tank pressure within 0.25 bar | `/solutions/offshore-lng-bog-compressor-optimization` |
@@ -513,7 +513,7 @@ In the Edward Sturm Compact Keywords Engine, **the Primary Call-to-Action (CTA) 
 ```html
 <!-- CORRECT COMPACT DOM STRUCTURE -->
 <header class="hero-container">
-  <h1 class="compact-h1">Sub-2ms Redis WAL Checkpointing | Elesium</h1>
+  <h1 class="compact-h1">Sub-2ms Redis WAL Checkpointing | [Brand Name]</h1>
   
   <div class="answer-capsule">
     <p>Sub-2ms Redis WAL Checkpointing is an in-memory persistence architecture that writes state transitions to an append-only log with sub-2 millisecond latency, eliminating database rollback locks during high-throughput microservice failovers.</p>
@@ -992,9 +992,9 @@ if __name__ == "__main__":
     <!DOCTYPE html>
     <html lang="en">
     <head>
-      <title>Sub-2ms Redis WAL Checkpointing | Elesium</title>
+      <title>Sub-2ms Redis WAL Checkpointing | [Brand Name]</title>
       <meta name="description" content="Sub-2ms Redis WAL Checkpointing enables in-memory append-only persistence with zero transaction loss." />
-      <link rel="canonical" href="https://elesium.online/solutions/sub-2ms-redis-wal-checkpointing" />
+      <link rel="canonical" href="https://example.com/solutions/sub-2ms-redis-wal-checkpointing" />
     </head>
     <body>
       <nav><a href="/solutions">Solutions Hub</a></nav>
@@ -1131,9 +1131,9 @@ Total Campaign Cost               $180,000                    $4,800
 
 ---
 
-### Case Study 2: Sovereign AI Systems & Automation Agency (Elesium Deployment)
-* **Subject:** Elesium (`https://elesium.online`) — Enterprise AI Systems & Multi-Agent Infrastructure.
-* **Target Objective:** Capture high-ticket ($25k–$100k) corporate AI architecture audits from Tier-1 Indian and Global enterprise CTOs without paid search ads.
+### Case Study 2: Sovereign AI Systems & Automation Agency ([Brand Name] Deployment)
+* **Subject:** [Brand Name] (`https://example.com`) — Enterprise AI Systems & Multi-Agent Infrastructure.
+* **Target Objective:** Capture high-ticket ($25k–$100k) corporate AI architecture audits from Tier-1 Domestic and Global enterprise CTOs without paid search ads.
 * **Compact Strategy Implemented:**
   - Programmatically generated **48 compact landing pages** targeting unexploited bottom-of-funnel queries:
     - `Deterministic Finite State Machine Fallbacks for Autonomous AI Agents`
@@ -1166,7 +1166,7 @@ Organic Pipeline Value            $250,000                    $1,352,000
 * **Initial Problem:** Competing against Thomson Reuters, Moody's, and legacy consultancies for *"AML Software"* and *"KYC Solutions"*. Domain was entirely invisible on Google.
 * **Compact Strategy Implemented:**
   - Extracted 18 hyper-specific regulatory operational capabilities using the "It's Toasted" protocol:
-    - `Automated RBI DPDP Compliance Engine for Customer Data Purging`
+    - `Automated SOC 2 & Statutory Data Privacy Compliance Engine for Customer Data Purging`
     - `Sub-40ms UPI Machine Learning Fraud Detection Gateway`
     - `PCI-DSS 4.0 Tokenization Gateway with Hardware Security Module Integration`
   - Integrated 3-tier transparent pricing tables and honest qualification trade-off boxes (*"Our solution is NOT for you if you process < 10,000 transactions/day"*).

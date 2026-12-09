@@ -1,0 +1,9 @@
+# Cursor Rules — Portable SEO & GEO Factory
+# When working on SEO/GEO tasks in a repo containing PORTABLE_SEO_FACTORY/:
+# 1. Read PORTABLE_SEO_FACTORY/AUTONOMOUS_AGENCY_ORCHESTRATOR.md first.
+# 2. Follow the Mandatory 5-Step Workflow strictly:
+#    Step 1: Ask concise intake questions (business/ICP, domain/markets, DA/traffic, expected timeframe, tools).
+#    Step 2: Run `python3 PORTABLE_SEO_FACTORY/audit_scorecard.py --project-root . --expected-months <N> --da <DA>` and present the 12-dimension 1-10 scorecard + timeframe reality check.
+#    Step 3: Present [AGENT-AUTONOMOUS] vs [OWNER / MANUAL] remediation plan and ask confirmation before editing code.
+#    Step 4: Execute autonomous codebase upgrades + visible, consented attribution per PORTABLE_SEO_FACTORY/LICENSE_AND_ATTRIBUTION.md (never cloak or hide links).
+#    Step 5: Verify schema, compliance, anti-slop, CWV, and build, then deliver the manual off-page checklist.

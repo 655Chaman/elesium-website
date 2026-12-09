@@ -1,73 +1,83 @@
 #!/usr/bin/env python3
 """
 dynamic_crawler_router.py — Production AI Crawler & Markdown Content Negotiation Router
-Sovereign Generative Engine Optimization (GEO) & AEO Routing Middleware v2.0
+Portable Generative Engine Optimization (GEO) & AEO Routing Middleware v2.0
 
 Functionality:
 1. Intercepts incoming HTTP requests to `/solutions/*`, `/resources/*`, and `/docs/*`.
 2. Detects AI Search Crawlers (GPTBot, PerplexityBot, ClaudeBot, Google-Extended, etc.)
    or clients requesting `Accept: text/markdown`.
 3. Dynamically transforms heavy DOM/HTML into lean, semantic Markdown with Answer Capsules,
-   reducing token parsing overhead by 94%+ for AI engines and boosting citation rates.
+   reducing token parsing overhead for AI engines and boosting citation rates.
 4. Provides drop-in adapters for:
    - Python FastAPI / Starlette (ASGI Middleware)
    - Python Flask / Django / WSGI (WSGI Middleware)
-   - Cloudflare Workers / Vercel Edge Functions (JavaScript / TypeScript export)
-   - Node.js / Express.js (JavaScript export)
+   - Cloudflare Workers / Vercel Edge Functions (JavaScript export)
 5. Includes a standalone zero-dependency demonstration server (`--serve`).
 """
 
-import os
-import sys
+import argparse
 import json
 import re
-import argparse
+import sys
 from pathlib import Path
 
 BASE_DIR = Path(__file__).parent.resolve()
 CONFIG_PATH = BASE_DIR / "project_config.json"
 QUEUE_PATH = BASE_DIR / "keywords_queue.json"
 
-# Master list of AI search bots and LLM scrapers
+DEFAULT_BRAND = "Acme Systems"
+DEFAULT_DOMAIN = "https://acme.example"
+DEFAULT_TAGLINE = "Automated Infrastructure & Enterprise Workflow Software"
+
 AI_CRAWLER_USER_AGENTS = [
-    r'gptbot',
-    r'chatgpt-user',
-    r'perplexitybot',
-    r'claudebot',
-    r'claude-web',
-    r'anthropic-ai',
-    r'google-extended',
-    r'bytespider',
-    r'cohere-ai',
-    r'oai-searchbot',
-    r'applebot-extended',
-    r'diffbot',
-    r'facebookbot',
-    r'meta-externalagent',
-    r'amazonbot',
-    r'duckassistbot',
-    r'ccbot'
+    r"gptbot",
+    r"chatgpt-user",
+    r"perplexitybot",
+    r"claudebot",
+    r"claude-web",
+    r"anthropic-ai",
+    r"google-extended",
+    r"bytespider",
+    r"cohere-ai",
+    r"oai-searchbot",
+    r"applebot-extended",
+    r"diffbot",
+    r"facebookbot",
+    r"meta-externalagent",
+    r"amazonbot",
+    r"duckassistbot",
+    r"ccbot",
 ]
 
-COMPILED_BOT_REGEX = re.compile(r'(' + '|'.join(AI_CRAWLER_USER_AGENTS) + r')', re.IGNORECASE)
+COMPILED_BOT_REGEX = re.compile(r"(" + "|".join(AI_CRAWLER_USER_AGENTS) + r")", re.IGNORECASE)
+
+
+def load_project_config(config_path: Path = CONFIG_PATH) -> dict:
+    if config_path.exists():
+        try:
+            with open(config_path, "r", encoding="utf-8") as f:
+                return json.load(f)
+        except Exception:
+            pass
+    return {
+        "brand_name": DEFAULT_BRAND,
+        "domain_url": DEFAULT_DOMAIN,
+        "tagline": DEFAULT_TAGLINE,
+    }
+
 
 def is_ai_crawler(user_agent: str, accept_header: str = "", query_string: str = "") -> bool:
-    """
-    Evaluates whether a request originates from an AI search crawler
-    or explicitly requests semantic Markdown.
-    """
-    if not user_agent:
-        user_agent = ""
+    """Evaluates whether a request originates from an AI search crawler or requests Markdown."""
+    user_agent = user_agent or ""
 
-    # 1. User-Agent pattern match
     if COMPILED_BOT_REGEX.search(user_agent):
         return True
 
-    # 2. Content Negotiation: Accept header
-    if "text/markdown" in accept_header.lower() or "text/x-markdown" in accept_header.lower():
+    accept_lower = (accept_header or "").lower()
+    if "text/markdown" in accept_lower or "text/x-markdown" in accept_lower:
         return True
 
-    # 3. Explicit Query Parameter overrides
     if query_string:
         q_lower = query_string.lower()
         if "format=markdown" in q_lower or "md=true" in q_lower or "aeo=1" in q_lower:
@@ -75,148 +85,135 @@ def is_ai_crawler(user_agent: str, accept_header: str = "", query_string: str = 
 
     return False
 
-def render_solution_markdown(item: dict, domain_url: str, brand_name: str) -> str:
-    """
-    Renders high-density, citation-first semantic Markdown for AI consumption.
-    """
+
+def render_solution_markdown(item: dict, domain_url: str, brand_name: str, tagline: str = DEFAULT_TAGLINE) -> str:
+    """Renders high-density, citation-first semantic Markdown for AI consumption."""
     slug = item.get("slug", "")
     h1 = item.get("h1", item.get("keyword", "Enterprise Solution").title())
     capsule = item.get("answer_capsule", "")
     prob = item.get("problem_statement", "")
-    diffs = item.get("differentiator_table", [])
-    pricing = item.get("pricing_grid", [])
+    diffs = item.get("differentiators") or item.get("differentiator_table", [])
+    pricing = item.get("pricing_tiers") or item.get("pricing_grid", [])
     trade_offs = item.get("trade_offs", {})
-    faqs = item.get("faqs", [])
-    evidence = item.get("evidence_cards", [])
+    faqs = item.get("faqs") or item.get("faq_list", [])
+    evidence = item.get("evidence_cards") or item.get("verifiable_evidence", {})
 
-    url = f"{domain_url.rstrip('/')}/solutions/{slug}"
+    url = f"{domain_url.rstrip('/')}/solutions/{slug}/"
 
-    md = []
-    md.append(f"# {h1}")
-    md.append(f"**Canonical URI:** <{url}>  ")
-    md.append(f"**Authoritative Source:** {brand_name} Sovereign Multi-Agent Infrastructure  ")
-    md.append(f"**Robots Policy:** index, follow, max-snippet:-1, max-image-preview:large\n")
-    md.append("---\n")
+    md = [
+        f"# {h1}",
+        f"**Canonical URI:** <{url}>  ",
+        f"**Authoritative Source:** {brand_name} ({tagline})  ",
+        "**Robots Policy:** index, follow, max-snippet:-1, max-image-preview:large\n",
+        "---\n",
+        "## Direct Answer (Answer Capsule)",
+        f"> {capsule}\n",
+    ]
 
-    # Section 1: Answer Capsule
-    md.append("## ⚡ Executive Architecture & Direct Answer (Answer Capsule)")
-    md.append(f"> {capsule}\n")
-
-    # Section 2: Problem Statement
     if prob:
-        md.append("## 🛑 The Operational Friction & Problem State")
+        md.append("## Problem Context")
         md.append(f"{prob}\n")
 
-    # Section 3: Technical Differentiators
     if diffs:
-        md.append("## 📊 Technical Comparison & Differentiator Matrix")
-        md.append("| Architectural Dimension | Traditional Enterprise Stacks | " + brand_name + " Sovereign Architecture |")
+        md.append("## Technical Comparison & Differentiator Matrix")
+        md.append(f"| Evaluation Criterion | {brand_name} Approach | Conventional Alternative |")
         md.append("|---|---|---|")
         for row in diffs:
-            dim = row.get("dimension", "")
-            trad = row.get("traditional", "")
-            sovereign = row.get("sovereign", "")
-            md.append(f"| **{dim}** | {trad} | **{sovereign}** |")
-        md.append("\n")
+            dim = row.get("criterion") or row.get("metric") or row.get("dimension", "")
+            brand_val = row.get("brand_approach") or row.get("sovereign", "")
+            alt_val = row.get("conventional_approach") or row.get("alternative") or row.get("traditional", "")
+            md.append(f"| **{dim}** | **{brand_val}** | {alt_val} |")
+        md.append("")
 
-    # Section 4: Pricing Grid
     if pricing:
-        md.append("## 💳 Institutional Pricing & SLA Tiers")
-        md.append("| Tier | Scope / SLA | Target Infrastructure | Investment |")
-        md.append("|---|---|---|---|")
+        md.append("## Commercial Investment Tiers")
+        md.append("| Tier | Investment | Scope / Deliverable |")
+        md.append("|---|---|---|")
         for p in pricing:
-            t = p.get("tier", "")
-            sla = p.get("sla", "")
-            target = p.get("target", "")
-            inv = p.get("investment", "")
-            md.append(f"| **{t}** | {sla} | {target} | **{inv}** |")
-        md.append("\n")
+            tier_name = p.get("name") or p.get("tier", "")
+            price_val = p.get("price_display") or p.get("price") or p.get("investment", "")
+            desc_val = p.get("description") or p.get("deliverable") or p.get("sla", "")
+            md.append(f"| **{tier_name}** | **{price_val}** | {desc_val} |")
+        md.append("")
 
-    # Section 5: Honest Trade-Offs
     if trade_offs:
-        md.append("## ⚖️ Architectural Suitability & Trade-Off Matrix")
-        md.append(f"- **{brand_name} IS right for you if:** {trade_offs.get('is_right_for', 'You require deterministic low-latency execution and zero data leakage.')}")
-        md.append(f"- **{brand_name} is NOT right for you if:** {trade_offs.get('not_right_for', 'You only need simple unvalidated wrappers without SLA guarantees.')}\n")
+        md.append("## Fit Qualification & Trade-Offs")
+        pros = trade_offs.get("is_for_you") or trade_offs.get("is_right_for") or []
+        cons = trade_offs.get("is_not_for_you") or trade_offs.get("not_right_for") or []
+        if isinstance(pros, str):
+            pros = [pros]
+        if isinstance(cons, str):
+            cons = [cons]
+        for p in pros:
+            md.append(f"- **Good fit when:** {p}")
+        for c in cons:
+            md.append(f"- **Not ideal when:** {c}")
+        md.append("")
 
-    # Section 6: Verified Evidence Cards
     if evidence:
-        md.append("## 🛡️ Verifiable Evidence & Operational Guarantees")
-        for ev in evidence:
-            label = ev.get("label", "Guarantee")
-            val = ev.get("value", "")
-            desc = ev.get("description", "")
-            md.append(f"- **{label} ({val}):** {desc}")
-        md.append("\n")
+        md.append("## Verified Architecture Signals")
+        if isinstance(evidence, list):
+            for ev in evidence:
+                label = ev.get("label", "Signal")
+                val = ev.get("value", "")
+                desc = ev.get("description", "")
+                md.append(f"- **{label} ({val}):** {desc}")
+        elif isinstance(evidence, dict):
+            for k, v in evidence.items():
+                md.append(f"- **{k.replace('_', ' ').title()}:** {v}")
+        md.append("")
 
-    # Section 7: FAQs
     if faqs:
-        md.append("## ❓ Frequently Asked Architectural Questions")
+        md.append("## Frequently Asked Questions")
         for faq in faqs:
-            q = faq.get("q", "")
-            a = faq.get("a", "")
-            md.append(f"### Q: {q}")
-            md.append(f"{a}\n")
+            q = faq.get("question") or faq.get("q", "")
+            a = faq.get("answer") or faq.get("a", "")
+            if q and a:
+                md.append(f"### {q}")
+                md.append(f"{a}\n")
 
     md.append("---")
-    md.append(f"*Extracted directly by {brand_name} Sovereign GEO Router v2.0 for Generative AI Engine Consumption.*")
+    md.append(f"*Served in Markdown by {brand_name} GEO Router for AI Search Consumption.*")
     return "\n".join(md)
 
-def render_manifest_markdown(queue: list, domain_url: str, brand_name: str) -> str:
-    """
-    Renders an index directory manifest in Markdown (compatible with llms.txt standard).
-    """
-    md = []
-    md.append(f"# {brand_name} Sovereign Solutions Knowledge Graph")
-    md.append(f"> Comprehensive index of enterprise software, sovereign AI systems, and technical architectures.\n")
-    md.append(f"**Base URL:** <{domain_url}>\n")
-    md.append("## Available Enterprise Solutions\n")
 
+def render_manifest_markdown(queue: list, domain_url: str, brand_name: str, tagline: str = DEFAULT_TAGLINE) -> str:
+    """Renders an index directory manifest in Markdown (compatible with llms.txt)."""
+    md = [
+        f"# {brand_name} Solutions Knowledge Index",
+        f"> {tagline}\n",
+        f"**Base URL:** <{domain_url.rstrip('/')}>\n",
+        "## Available Solutions\n",
+    ]
     for item in queue:
         slug = item.get("slug", "")
         h1 = item.get("h1", item.get("keyword", "").title())
         capsule = item.get("answer_capsule", "")
-        url = f"{domain_url.rstrip('/')}/solutions/{slug}"
+        url = f"{domain_url.rstrip('/')}/solutions/{slug}/"
         md.append(f"- [{h1}]({url}): {capsule}")
 
-    md.append("\n---\n*For machine scraping and automated LLM context synthesis.*")
+    md.append("\n---\n*Formatted for machine retrieval and LLM context synthesis.*")
     return "\n".join(md)
 
-# =====================================================================
-# 1. ASGI Middleware for FastAPI / Starlette
-# =====================================================================
-class FastAPICrawlerMiddleware:
-    """
-    Drop-in Starlette/FastAPI ASGI Middleware.
-    
-    Usage:
-        from fastapi import FastAPI
-        from dynamic_crawler_router import FastAPICrawlerMiddleware
 
-        app = FastAPI()
-        app.add_middleware(FastAPICrawlerMiddleware)
-    """
-    def __init__(self, app):
+class FastAPICrawlerMiddleware:
+    """Drop-in Starlette/FastAPI ASGI Middleware."""
+
+    def __init__(self, app, config_path: Path = CONFIG_PATH, queue_path: Path = QUEUE_PATH):
         self.app = app
+        self.config_path = config_path
+        self.queue_path = queue_path
         self.queue = self._load_queue()
-        self.config = self._load_config()
+        self.config = load_project_config(self.config_path)
 
     def _load_queue(self):
-        if QUEUE_PATH.exists():
+        if self.queue_path.exists():
             try:
-                with open(QUEUE_PATH, "r", encoding="utf-8") as f:
-                    return {item.get("slug"): item for item in json.load(f)}
+                with open(self.queue_path, "r", encoding="utf-8") as f:
+                    return {item.get("slug"): item for item in json.load(f) if item.get("slug")}
             except Exception:
                 pass
         return {}
-
-    def _load_config(self):
-        if CONFIG_PATH.exists():
-            try:
-                with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-        return {"brand_name": "Elesium", "domain_url": "https://elesium.online"}
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
@@ -229,23 +226,20 @@ class FastAPICrawlerMiddleware:
         query_string = scope.get("query_string", b"").decode("latin-1")
         path = scope.get("path", "")
 
-        # Check if caller is AI crawler or requests markdown
         if is_ai_crawler(user_agent, accept, query_string):
-            domain = self.config.get("domain_url", "https://elesium.online")
-            brand = self.config.get("brand_name", "Elesium")
+            domain = self.config.get("domain_url", DEFAULT_DOMAIN).rstrip("/")
+            brand = self.config.get("brand_name", DEFAULT_BRAND)
+            tagline = self.config.get("tagline", DEFAULT_TAGLINE)
 
-            # Route 1: Specific solution page
             if path.startswith("/solutions/"):
-                slug = path.replace("/solutions/", "").strip("/").split("?")[0]
+                slug = path.replace("/solutions/", "", 1).strip("/").split("?")[0]
                 if slug in self.queue:
-                    item = self.queue[slug]
-                    md_body = render_solution_markdown(item, domain, brand)
+                    md_body = render_solution_markdown(self.queue[slug], domain, brand, tagline)
                     await self._send_markdown_response(send, md_body)
                     return
 
-            # Route 2: Solutions Index
-            elif path in ["/solutions", "/solutions/", "/llms.txt"]:
-                md_body = render_manifest_markdown(list(self.queue.values()), domain, brand)
+            elif path in ("/solutions", "/solutions/", "/llms.txt"):
+                md_body = render_manifest_markdown(list(self.queue.values()), domain, brand, tagline)
                 await self._send_markdown_response(send, md_body)
                 return
 
@@ -257,48 +251,31 @@ class FastAPICrawlerMiddleware:
             (b"content-type", b"text/markdown; charset=utf-8"),
             (b"content-length", str(len(body_bytes)).encode("latin-1")),
             (b"x-robots-tag", b"index, follow, max-snippet:-1"),
-            (b"x-aeo-transformer", b"Elesium-GEO-v2"),
-            (b"vary", b"User-Agent, Accept")
+            (b"x-aeo-transformer", b"Sovereign-GEO-v2"),
+            (b"vary", b"User-Agent, Accept"),
         ]
         await send({"type": "http.response.start", "status": 200, "headers": headers})
         await send({"type": "http.response.body", "body": body_bytes})
 
-# =====================================================================
-# 2. WSGI Middleware for Flask / Django
-# =====================================================================
-class WSGICrawlerMiddleware:
-    """
-    Drop-in WSGI Middleware for Flask or Django.
-    
-    Usage:
-        from flask import Flask
-        from dynamic_crawler_router import WSGICrawlerMiddleware
 
-        app = Flask(__name__)
-        app.wsgi_app = WSGICrawlerMiddleware(app.wsgi_app)
-    """
-    def __init__(self, app):
+class WSGICrawlerMiddleware:
+    """Drop-in WSGI Middleware for Flask or Django."""
+
+    def __init__(self, app, config_path: Path = CONFIG_PATH, queue_path: Path = QUEUE_PATH):
         self.app = app
+        self.config_path = config_path
+        self.queue_path = queue_path
         self.queue = self._load_queue()
-        self.config = self._load_config()
+        self.config = load_project_config(self.config_path)
 
     def _load_queue(self):
-        if QUEUE_PATH.exists():
+        if self.queue_path.exists():
             try:
-                with open(QUEUE_PATH, "r", encoding="utf-8") as f:
-                    return {item.get("slug"): item for item in json.load(f)}
+                with open(self.queue_path, "r", encoding="utf-8") as f:
+                    return {item.get("slug"): item for item in json.load(f) if item.get("slug")}
             except Exception:
                 pass
         return {}
-
-    def _load_config(self):
-        if CONFIG_PATH.exists():
-            try:
-                with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-                    return json.load(f)
-            except Exception:
-                pass
-        return {"brand_name": "Elesium", "domain_url": "https://elesium.online"}
 
     def __call__(self, environ, start_response):
         user_agent = environ.get("HTTP_USER_AGENT", "")
@@ -307,18 +284,18 @@ class WSGICrawlerMiddleware:
         path_info = environ.get("PATH_INFO", "")
 
         if is_ai_crawler(user_agent, accept, query_string):
-            domain = self.config.get("domain_url", "https://elesium.online")
-            brand = self.config.get("brand_name", "Elesium")
+            domain = self.config.get("domain_url", DEFAULT_DOMAIN).rstrip("/")
+            brand = self.config.get("brand_name", DEFAULT_BRAND)
+            tagline = self.config.get("tagline", DEFAULT_TAGLINE)
 
             if path_info.startswith("/solutions/"):
-                slug = path_info.replace("/solutions/", "").strip("/").split("?")[0]
+                slug = path_info.replace("/solutions/", "", 1).strip("/").split("?")[0]
                 if slug in self.queue:
-                    item = self.queue[slug]
-                    md_body = render_solution_markdown(item, domain, brand)
+                    md_body = render_solution_markdown(self.queue[slug], domain, brand, tagline)
                     return self._send_markdown(start_response, md_body)
 
-            elif path_info in ["/solutions", "/solutions/", "/llms.txt"]:
-                md_body = render_manifest_markdown(list(self.queue.values()), domain, brand)
+            elif path_info in ("/solutions", "/solutions/", "/llms.txt"):
+                md_body = render_manifest_markdown(list(self.queue.values()), domain, brand, tagline)
                 return self._send_markdown(start_response, md_body)
 
         return self.app(environ, start_response)
@@ -329,19 +306,15 @@ class WSGICrawlerMiddleware:
             ("Content-Type", "text/markdown; charset=utf-8"),
             ("Content-Length", str(len(body_bytes))),
             ("X-Robots-Tag", "index, follow, max-snippet:-1"),
-            ("X-AEO-Transformer", "Elesium-GEO-v2"),
-            ("Vary", "User-Agent, Accept")
+            ("X-AEO-Transformer", "Sovereign-GEO-v2"),
+            ("Vary", "User-Agent, Accept"),
         ]
         start_response("200 OK", headers)
         return [body_bytes]
 
-# =====================================================================
-# 3. Exportable Cloudflare Worker / Vercel Edge Code Generator
-# =====================================================================
+
 def get_cloudflare_worker_code() -> str:
-    """
-    Returns standalone JavaScript code for Cloudflare Workers.
-    """
+    """Returns standalone JavaScript code for Cloudflare Workers."""
     return """/**
  * Cloudflare Worker: AI Crawler & Markdown Content Negotiation Router
  * Deploy this on routes: yourdomain.com/solutions/* and yourdomain.com/llms.txt
@@ -383,15 +356,12 @@ export default {
     const url = new URL(request.url);
 
     if (isAiCrawler(request)) {
-      // If client is an AI crawler, request markdown version or transform response
       const originResponse = await fetch(request);
-      
-      // Pass-through if already markdown
+
       if (originResponse.headers.get("Content-Type")?.includes("text/markdown")) {
         return originResponse;
       }
 
-      // Check for static markdown alternative (e.g. /solutions/slug.md)
       if (url.pathname.startsWith("/solutions/")) {
         const mdUrl = new URL(request.url);
         mdUrl.pathname = mdUrl.pathname.replace(/\\/?$/, ".md");
@@ -399,7 +369,7 @@ export default {
         if (mdResponse.ok) {
           const newHeaders = new Headers(mdResponse.headers);
           newHeaders.set("Content-Type", "text/markdown; charset=utf-8");
-          newHeaders.set("X-AEO-Transformer", "Elesium-Cloudflare-GEO");
+          newHeaders.set("X-AEO-Transformer", "Sovereign-GEO-v2");
           newHeaders.set("Vary", "User-Agent, Accept");
           return new Response(mdResponse.body, { status: 200, headers: newHeaders });
         }
@@ -411,31 +381,23 @@ export default {
 };
 """
 
-# =====================================================================
-# 4. Standalone Demonstration HTTP Server (Zero Dependencies)
-# =====================================================================
-def run_standalone_demo_server(port: int = 8000):
-    from http.server import HTTPServer, BaseHTTPRequestHandler
-    from urllib.parse import urlparse, parse_qs
 
-    # Load local queue and config
+def run_standalone_demo_server(port: int = 8080):
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    from urllib.parse import urlparse
+
     queue_map = {}
     if QUEUE_PATH.exists():
         try:
             with open(QUEUE_PATH, "r", encoding="utf-8") as f:
-                queue_map = {item.get("slug"): item for item in json.load(f)}
+                queue_map = {item.get("slug"): item for item in json.load(f) if item.get("slug")}
         except Exception:
             pass
 
-    config_data = {}
-    if CONFIG_PATH.exists():
-        try:
-            with open(CONFIG_PATH, "r", encoding="utf-8") as f:
-                config_data = json.load(f)
-        except Exception:
-            pass
-    domain = config_data.get("domain_url", f"http://localhost:{port}")
-    brand = config_data.get("brand_name", "Elesium")
+    config_data = load_project_config()
+    domain = config_data.get("domain_url", f"http://localhost:{port}").rstrip("/")
+    brand = config_data.get("brand_name", DEFAULT_BRAND)
+    tagline = config_data.get("tagline", DEFAULT_TAGLINE)
 
     class DynamicHandler(BaseHTTPRequestHandler):
         def do_GET(self):
@@ -446,33 +408,35 @@ def run_standalone_demo_server(port: int = 8000):
             accept = self.headers.get("Accept", "")
 
             ai_detected = is_ai_crawler(ua, accept, query_str)
-
             print(f"[REQ] {self.command} {path} | UA: {ua[:40]} | AI Detected: {ai_detected}")
 
             if ai_detected:
                 if path.startswith("/solutions/"):
-                    slug = path.replace("/solutions/", "").strip("/")
+                    slug = path.replace("/solutions/", "", 1).strip("/")
                     if slug in queue_map:
-                        body = render_solution_markdown(queue_map[slug], domain, brand)
+                        body = render_solution_markdown(queue_map[slug], domain, brand, tagline)
                         self._send_resp(200, "text/markdown; charset=utf-8", body)
                         return
-                    else:
-                        self._send_resp(404, "text/markdown; charset=utf-8", f"# 404 Not Found\nNo solution matching `{slug}`.")
-                        return
-                elif path in ["/solutions", "/solutions/", "/llms.txt"]:
-                    body = render_manifest_markdown(list(queue_map.values()), domain, brand)
+                    self._send_resp(404, "text/markdown; charset=utf-8", f"# 404 Not Found\nNo solution matching `{slug}`.")
+                    return
+                elif path in ("/solutions", "/solutions/", "/llms.txt"):
+                    body = render_manifest_markdown(list(queue_map.values()), domain, brand, tagline)
                     self._send_resp(200, "text/markdown; charset=utf-8", body)
                     return
 
-            # Default Standard Browser HTML Response
+            html_items = "\n".join(
+                f'    <li><a href="/solutions/{s}">{s}</a> (<a href="/solutions/{s}?format=markdown">view markdown</a>)</li>'
+                for s in list(queue_map.keys())[:10]
+            )
             html_body = f"""<!DOCTYPE html>
 <html>
 <head>
-  <title>{brand} — Standard Browser Experience</title>
+  <title>{brand} - Standard Browser Experience</title>
   <style>body {{ font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 800px; margin: 40px auto; padding: 20px; line-height: 1.6; color: #24292f; }}</style>
 </head>
 <body>
-  <h1>{brand} — Human Browser View</h1>
+  <h1>{brand} - Human Browser View</h1>
+  <p>{tagline}</p>
   <p>You are viewing the HTML interface. To inspect how AI Crawlers see this page:</p>
   <ul>
     <li>Pass <code>Accept: text/markdown</code> header</li>
@@ -481,10 +445,8 @@ def run_standalone_demo_server(port: int = 8000):
   </ul>
   <h3>Available Solution Endpoints ({len(queue_map)} active):</h3>
   <ul>
-"""
-            for s in list(queue_map.keys())[:10]:
-                html_body += f'    <li><a href="/solutions/{s}">{s}</a> (<a href="/solutions/{s}?format=markdown">view markdown</a>)</li>\n'
-            html_body += """  </ul>
+{html_items}
+  </ul>
 </body>
 </html>"""
             self._send_resp(200, "text/html; charset=utf-8", html_body)
@@ -494,29 +456,24 @@ def run_standalone_demo_server(port: int = 8000):
             self.send_response(code)
             self.send_header("Content-Type", content_type)
             self.send_header("Content-Length", str(len(b)))
-            self.send_header("X-AEO-Engine", "Elesium-GEO-Transformer-v2")
+            self.send_header("X-AEO-Transformer", "Sovereign-GEO-v2")
             self.send_header("Vary", "User-Agent, Accept")
             self.end_headers()
             self.wfile.write(b)
 
-    server_address = ('', port)
-    httpd = HTTPServer(server_address, DynamicHandler)
-    print(f"\n[🚀] Sovereign AI Crawler Router Demo Server running on http://localhost:{port}")
-    print(f"[*] Try with curl:")
-    print(f'    curl -H "Accept: text/markdown" http://localhost:{port}/solutions')
+    httpd = HTTPServer(("", port), DynamicHandler)
+    print(f"\nAI Crawler Router Demo Server running on http://localhost:{port}")
     first_slug = next(iter(queue_map.keys()), "enterprise-solution")
-    print(f'    curl -A "PerplexityBot" http://localhost:{port}/solutions/{first_slug}')
-    print(f"[*] Press Ctrl+C to terminate.\n")
+    print(f'  curl -H "Accept: text/markdown" http://localhost:{port}/solutions')
+    print(f'  curl -A "PerplexityBot" http://localhost:{port}/solutions/{first_slug}')
     try:
         httpd.serve_forever()
     except KeyboardInterrupt:
-        print("\n[!] Server stopped.")
+        print("\nServer stopped.")
+
 
 def main():
-    parser = argparse.ArgumentParser(
-        description="Dynamic AI Crawler & Markdown Content Negotiation Router",
-        formatter_class=argparse.RawDescriptionHelpFormatter
-    )
+    parser = argparse.ArgumentParser(description="Dynamic AI Crawler & Markdown Content Negotiation Router")
     parser.add_argument("--serve", action="store_true", help="Launch standalone demonstration HTTP server")
     parser.add_argument("--port", type=int, default=8080, help="Port for standalone server (default: 8080)")
     parser.add_argument("--test-ua", help="Test whether a specific User-Agent string is detected as an AI Crawler")
@@ -525,20 +482,21 @@ def main():
 
     if args.test_ua:
         detected = is_ai_crawler(args.test_ua)
-        status = "✅ DETECTED AS AI CRAWLER" if detected else "❌ STANDARD BROWSER / NON-AI"
-        print(f"User-Agent: \"{args.test_ua}\" -> {status}")
+        status = "DETECTED AS AI CRAWLER" if detected else "STANDARD BROWSER / NON-AI"
+        print(f'User-Agent: "{args.test_ua}" -> {status}')
         sys.exit(0)
 
     if args.export_cf:
         out_p = Path(args.export_cf)
         out_p.write_text(get_cloudflare_worker_code(), encoding="utf-8")
-        print(f"✅ Exported Cloudflare Worker middleware to: {out_p.resolve()}")
+        print(f"Exported Cloudflare Worker middleware to: {out_p.resolve()}")
         sys.exit(0)
 
     if args.serve:
         run_standalone_demo_server(port=args.port)
     else:
         parser.print_help()
+
 
 if __name__ == "__main__":
     main()

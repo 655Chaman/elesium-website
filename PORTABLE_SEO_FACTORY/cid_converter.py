@@ -3,7 +3,7 @@
 ===============================================================================
 Google Maps Permanent Decimal CID & Knowledge Graph Node Converter
 ===============================================================================
-Mathematical derivation and bidirectional conversion between Google Maps 
+Mathematical derivation and bidirectional conversion between Google Maps
 hexadecimal coordinates/hashes and 64-bit signed/unsigned decimal Customer IDs (CID).
 
 Extracts and validates:
@@ -13,18 +13,38 @@ Extracts and validates:
   4. Generates canonical Knowledge Graph URLs and Place Review Direct Modals
   5. Outputs ready-to-inject Schema.org JSON-LD nodes
 
-Author: Elesium Growth Engineering & Entity Architecture Labs
-License: MIT / Apache 2.0 (Portable SEO Factory Tooling)
+Author: Portable SEO Factory Tooling
+License: MIT / Apache 2.0
 ===============================================================================
 """
 
-import sys
-import re
+from __future__ import annotations
+
 import argparse
 import json
-import urllib.request
+import re
+import sys
 import urllib.error
-from typing import Optional, Dict, Any, Tuple
+import urllib.request
+from pathlib import Path
+from typing import Any, Dict, Optional
+
+BASE_DIR = Path(__file__).parent.resolve()
+DEFAULT_CONFIG_PATH = BASE_DIR / "project_config.json"
+
+
+def load_defaults_from_config() -> tuple[str, str]:
+    if DEFAULT_CONFIG_PATH.exists():
+        try:
+            with open(DEFAULT_CONFIG_PATH, "r", encoding="utf-8") as f:
+                cfg = json.load(f)
+                return (
+                    cfg.get("brand_name", "Acme Systems"),
+                    cfg.get("domain_url", "https://acme.example").rstrip("/"),
+                )
+        except Exception:
+            pass
+    return "Acme Systems", "https://acme.example"
 
 
 def hex_to_decimal_cid(hex_str: str) -> int:
@@ -33,13 +53,12 @@ def hex_to_decimal_cid(hex_str: str) -> int:
     into its 64-bit unsigned integer decimal representation.
     """
     clean_hex = hex_str.strip().lower()
-    if clean_hex.startswith('0x'):
+    if clean_hex.startswith("0x"):
         clean_hex = clean_hex[2:]
-    
-    # Validate hexadecimal characters
-    if not re.match(r'^[0-9a-f]+$', clean_hex):
+
+    if not re.match(r"^[0-9a-f]+$", clean_hex):
         raise ValueError(f"Invalid hexadecimal string: '{hex_str}'")
-        
+
     return int(clean_hex, 16)
 
 
@@ -65,11 +84,10 @@ def extract_from_maps_url(url: str) -> Dict[str, Any]:
         "decimal_cid": None,
         "permanent_cid_url": None,
         "review_url": None,
-        "extraction_method": None
+        "extraction_method": None,
     }
 
-    # Pattern 1: Direct cid parameter (?cid=16839201948572019482)
-    cid_param = re.search(r'[?&]cid=(\d{15,22})', url)
+    cid_param = re.search(r"[?&]cid=(\d{15,22})", url)
     if cid_param:
         dec = int(cid_param.group(1))
         result["decimal_cid"] = dec
@@ -78,9 +96,7 @@ def extract_from_maps_url(url: str) -> Dict[str, Any]:
         result["extraction_method"] = "direct_cid_query_parameter"
         return result
 
-    # Pattern 2: Hex coordinate pair in URL data parameter (!1s0xHEX1:0xHEX2)
-    # Example: !1s0x3bbba9b123456789:0xe9af6b490f23a81a
-    hex_pair = re.search(r'0x([0-9a-fA-F]+):(0x[0-9a-fA-F]+)', url)
+    hex_pair = re.search(r"0x([0-9a-fA-F]+):(0x[0-9a-fA-F]+)", url)
     if hex_pair:
         centroid_hex = "0x" + hex_pair.group(1).lower()
         cid_hex = hex_pair.group(2).lower()
@@ -92,8 +108,7 @@ def extract_from_maps_url(url: str) -> Dict[str, Any]:
         result["extraction_method"] = "url_data_hex_coordinate_pair"
         return result
 
-    # Pattern 3: ludocid in page source or redirect parameter
-    ludo_match = re.search(r'ludocid(?:\\u003d|=)(\d{15,22})', url)
+    ludo_match = re.search(r"ludocid(?:\\u003d|=)(\d{15,22})", url)
     if ludo_match:
         dec = int(ludo_match.group(1))
         result["decimal_cid"] = dec
@@ -102,8 +117,7 @@ def extract_from_maps_url(url: str) -> Dict[str, Any]:
         result["extraction_method"] = "url_ludocid_parameter"
         return result
 
-    # Pattern 4: Place ID in URL
-    place_match = re.search(r'place_id:([A-Za-z0-9_-]{20,})', url)
+    place_match = re.search(r"place_id:([A-Za-z0-9_-]{20,})", url)
     if place_match:
         place_id = place_match.group(1)
         result["place_id"] = place_id
@@ -118,30 +132,28 @@ def fetch_and_scrape_cid(url: str, timeout: int = 10) -> Dict[str, Any]:
     to discover the true underlying ludocid.
     """
     headers = {
-        'User-Agent': (
-            'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) '
-            'AppleWebKit/537.36 (KHTML, like Gecko) '
-            'Chrome/124.0.0.0 Safari/537.36'
+        "User-Agent": (
+            "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/124.0.0.0 Safari/537.36"
         ),
-        'Accept-Language': 'en-US,en;q=0.9',
+        "Accept-Language": "en-US,en;q=0.9",
     }
     req = urllib.request.Request(url, headers=headers)
-    
+
     try:
         with urllib.request.urlopen(req, timeout=timeout) as response:
             final_url = response.geturl()
-            html = response.read().decode('utf-8', errors='ignore')
+            html = response.read().decode("utf-8", errors="ignore")
     except urllib.error.URLError as e:
         raise ConnectionError(f"Failed to fetch Google Maps URL '{url}': {e}")
 
-    # First check final redirected URL
     result = extract_from_maps_url(final_url)
     if result["decimal_cid"] is not None:
         result["final_url"] = final_url
         return result
 
-    # If not in final URL, search HTML source for ludocid
-    ludocid_match = re.search(r'ludocid(?:\\u003d|=)(\d{15,22})', html)
+    ludocid_match = re.search(r"ludocid(?:\\u003d|=)(\d{15,22})", html)
     if ludocid_match:
         dec = int(ludocid_match.group(1))
         result["decimal_cid"] = dec
@@ -151,8 +163,7 @@ def fetch_and_scrape_cid(url: str, timeout: int = 10) -> Dict[str, Any]:
         result["extraction_method"] = "html_source_ludocid_regex"
         return result
 
-    # Check for hex pair in HTML body
-    hex_pair = re.search(r'0x[0-9a-fA-F]{12,18}:(0x[0-9a-fA-F]{12,18})', html)
+    hex_pair = re.search(r"0x[0-9a-fA-F]{12,18}:(0x[0-9a-fA-F]{12,18})", html)
     if hex_pair:
         cid_hex = hex_pair.group(1).lower()
         dec = hex_to_decimal_cid(cid_hex)
@@ -163,7 +174,6 @@ def fetch_and_scrape_cid(url: str, timeout: int = 10) -> Dict[str, Any]:
         result["extraction_method"] = "html_source_hex_pair_regex"
         return result
 
-    # Check for Place ID in HTML body
     place_match = re.search(r'["\'](ChIJ[A-Za-z0-9_-]{20,})["\']', html)
     if place_match:
         result["place_id"] = place_match.group(1)
@@ -173,7 +183,12 @@ def fetch_and_scrape_cid(url: str, timeout: int = 10) -> Dict[str, Any]:
     return result
 
 
-def generate_schema_snippet(business_name: str, site_url: str, decimal_cid: int, place_id: Optional[str] = None) -> Dict[str, Any]:
+def generate_schema_snippet(
+    business_name: str,
+    site_url: str,
+    decimal_cid: int,
+    place_id: Optional[str] = None,
+) -> Dict[str, Any]:
     """
     Generates a production-grade Schema.org ProfessionalService node
     binding the business entity to its permanent Google Knowledge Graph CID.
@@ -186,9 +201,7 @@ def generate_schema_snippet(business_name: str, site_url: str, decimal_cid: int,
         "name": business_name,
         "url": site_url,
         "hasMap": cid_url,
-        "sameAs": [
-            cid_url
-        ]
+        "sameAs": [cid_url],
     }
     if place_id:
         snippet["sameAs"].append(f"https://search.google.com/local/writereview?placeid={place_id}")
@@ -197,10 +210,9 @@ def generate_schema_snippet(business_name: str, site_url: str, decimal_cid: int,
 
 def run_tests() -> bool:
     """
-    Built-in test suite verifying mathematical conversion across known Google Maps entities.
+    Built-in test suite verifying mathematical conversion across sample Google Maps entities.
     """
     test_cases = [
-        # (hex_cid, expected_decimal)
         ("0xe9af6b490f23a81a", 16838795493292353562),
         ("0x3bbba9b123456789", 4304220447148697481),
         ("0x123456789abcdef0", 1311768467463790320),
@@ -216,8 +228,10 @@ def run_tests() -> bool:
         assert actual_hex.lower() == hex_val.lower(), f"Hex mismatch: {actual_hex} != {hex_val}"
         print(f"  [PASS] {hex_val} <---> {expected_dec}")
 
-    # URL parser test
-    sample_url = "https://www.google.com/maps/place/Elesium/@13.9299,75.5681,15z/data=!4m6!3m5!1s0x3bbba9b123456789:0xe9af6b490f23a81a!8m2!3d13.9299!4d75.5681"
+    sample_url = (
+        "https://www.google.com/maps/place/Acme+Systems+HQ/@37.7749,-122.4194,15z/"
+        "data=!4m6!3m5!1s0x3bbba9b123456789:0xe9af6b490f23a81a!8m2!3d37.7749!4d-122.4194"
+    )
     parsed = extract_from_maps_url(sample_url)
     assert parsed["decimal_cid"] == 16838795493292353562
     assert parsed["permanent_cid_url"] == "https://maps.google.com/?cid=16838795493292353562"
@@ -227,6 +241,8 @@ def run_tests() -> bool:
 
 
 def main() -> None:
+    default_name, default_domain = load_defaults_from_config()
+
     parser = argparse.ArgumentParser(
         description="Google Maps Permanent Decimal CID & Knowledge Graph Node Converter"
     )
@@ -238,8 +254,8 @@ def main() -> None:
 
     parser.add_argument("--scrape", action="store_true", help="Perform live HTTP scrape if URL cannot be parsed statically")
     parser.add_argument("--schema", action="store_true", help="Output ready-to-use Schema.org JSON-LD snippet")
-    parser.add_argument("--name", type=str, default="Enterprise AI Agency", help="Business name for schema generation")
-    parser.add_argument("--domain", type=str, default="https://elesium.online", help="Site domain for schema generation")
+    parser.add_argument("--name", type=str, default=default_name, help="Business name for schema generation")
+    parser.add_argument("--domain", type=str, default=default_domain, help="Site domain for schema generation")
 
     args = parser.parse_args()
 
@@ -262,7 +278,7 @@ def main() -> None:
         if parsed["decimal_cid"] is None and args.scrape:
             print(f"Static parse yielded no CID. Initiating live HTTP scrape for {args.url}...", file=sys.stderr)
             parsed = fetch_and_scrape_cid(args.url)
-        
+
         decimal_cid = parsed.get("decimal_cid")
         hex_cid = parsed.get("cid_hex")
         place_id = parsed.get("place_id")
@@ -279,7 +295,7 @@ def main() -> None:
         "decimal_cid": str(decimal_cid),
         "hex_cid": hex_cid,
         "permanent_cid_url": permanent_url,
-        "direct_review_modal": f"https://search.google.com/local/writereview?placeid={place_id}" if place_id else "Requires Place ID"
+        "direct_review_modal": f"https://search.google.com/local/writereview?placeid={place_id}" if place_id else "Requires Place ID",
     }
 
     if args.schema and decimal_cid:
@@ -287,7 +303,7 @@ def main() -> None:
             business_name=args.name,
             site_url=args.domain,
             decimal_cid=decimal_cid,
-            place_id=place_id
+            place_id=place_id,
         )
 
     print(json.dumps(output, indent=2))
