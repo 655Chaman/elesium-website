@@ -9591,8 +9591,16 @@ def generate_ssg():
     posts = load_posts_via_node()
     base_html = get_pristine_base_html()
 
+    pruned_signals_path = BASE_DIR / "automation" / "pruned_signal_slugs.json"
+    pruned_signal_slugs = set()
+    if pruned_signals_path.exists():
+        pruned_signal_slugs = set(json.loads(pruned_signals_path.read_text(encoding="utf-8")))
+
     def is_pruned_signal_slug(s: str) -> bool:
-        return bool(re.search(r'-\d+$', s or "") and not re.search(r'-(2024|2025|2026)$', s or ""))
+        return bool(
+            (re.search(r'-\d+$', s or "") and not re.search(r'-(2024|2025|2026)$', s or ""))
+            or (s in pruned_signal_slugs)
+        )
 
     indexed_posts = [p for p in posts if not is_pruned_signal_slug(p.get("slug", ""))]
     print(f"Starting SSG Generation for {len(posts)} posts ({len(indexed_posts)} indexed, {len(posts) - len(indexed_posts)} pruned noindex)...")
@@ -11203,8 +11211,9 @@ def generate_ssg():
 
         v_seo_title = compact_seo_title(v_title)
         v_html = base_html
-        if v_slug == "enterprise-agent-snn-neuromorphic-simulator":
-            v_html = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', v_html)
+        # All /videos/ pages currently have zero embedded video players (text-only stubs).
+        # Keep accessible to users/crawlers with noindex, follow until real videos are embedded.
+        v_html = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', v_html)
         v_html = re.sub(r"<title>.*?</title>", f"<title>{v_seo_title}</title>", v_html)
         v_html = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', f'<meta name="description" content="{html.escape(v_desc)}" />', v_html)
         v_html = replace_canonical(v_html, v_canonical)
@@ -11293,6 +11302,7 @@ def generate_ssg():
     gallery_out_file = gallery_out_dir / "index.html"
 
     gallery_html = base_html
+    gallery_html = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', gallery_html)
     gallery_html = re.sub(r"<title>.*?</title>", f"<title>{gallery_title}</title>", gallery_html)
     gallery_html = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', f'<meta name="description" content="{gallery_desc}" />', gallery_html)
     gallery_html = replace_canonical(gallery_html, gallery_canonical)

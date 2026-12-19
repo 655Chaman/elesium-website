@@ -198,10 +198,15 @@ def generate_sitemap():
         blocks = re.findall(r'["\']?slug["\']?\s*:\s*["\']([^"\']+)["\'][\s\S]*?["\']?date["\']?\s*:\s*["\']([^"\']+)["\']', content)
         blog_file_date = date_map.get("frontend/src/data/blogPosts.ts", fallback_date)
         
-        # Exclude auto-generated numbered B2B outbound/dealflow stubs from sitemap-core.xml
+        # Exclude auto-generated numbered stubs AND curated off-topic/GPU-kernel pruned signals
+        pruned_signals_path = BASE_DIR / "pruned_signal_slugs.json"
+        pruned_signal_slugs = set()
+        if pruned_signals_path.exists():
+            pruned_signal_slugs = set(json.loads(pruned_signals_path.read_text(encoding="utf-8")))
+
         indexed_signal_count = 0
         for slug, date_str in blocks:
-            if re.search(r'-\d+$', slug) and not re.search(r'-(2024|2025|2026)$', slug):
+            if (re.search(r'-\d+$', slug) and not re.search(r'-(2024|2025|2026)$', slug)) or slug in pruned_signal_slugs:
                 continue
             try:
                 date_clean = date_str.strip()
@@ -357,26 +362,9 @@ def generate_sitemap():
                 dt = date_m.group(1).split("T")[0] if date_m else fallback_date
                 video_entries.append((s, dt))
 
-    # Video gallery hub page
-    video_mirror_date = date_map.get("frontend/src/components/pages/VideoMirror.tsx", fallback_date)
-    core_urls.append({
-        "loc": f"{BASE_URL}/videos/",
-        "priority": "0.8",
-        "changefreq": "weekly",
-        "lastmod": video_mirror_date
-    })
-
-    # Add curated architecture walkthrough pages (/videos/{slug}/) directly to sitemap-core.xml
-    for v_slug, v_dt in video_entries:
-        if v_slug in excluded_tool_slugs:
-            continue
-        core_urls.append({
-            "loc": f"{BASE_URL}/videos/{v_slug}/",
-            "priority": "0.7",
-            "changefreq": "monthly",
-            "lastmod": v_dt
-        })
-    print(f"Mapped {len(video_entries)} architecture walkthrough pages into sitemap-core.xml (retired synthetic sitemap-videos.xml).")
+    # All /videos/ pages currently contain 0 embedded video players (text-only stubs)
+    # and are excluded from sitemap-core.xml until real playable walkthroughs are added.
+    print(f"Excluded {len(video_entries)} video-less /videos/ stub pages and /videos/ hub from sitemap-core.xml.")
 
     # Read dynamic solution slugs (System 2 Compact Keywords)
     # If retained_solution_slugs.json exists, load ONLY the 100 retained enterprise solutions
