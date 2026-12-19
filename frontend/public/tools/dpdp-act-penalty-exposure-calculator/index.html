@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>DPDP Act Penalty Exposure Grader | Elesium</title>
-  <meta name="description" content="Assess enterprise statutory financial penalty exposure under India's DPDP Act 2023 up to ₹250 Crores. Model cross-border LLM egress, consent logs, and audit readiness.">
+  <meta name="description" content="Assess enterprise statutory financial penalty exposure under India's DPDP Act 2023 up to ₹250 Crores. Model cross-border LLM egress, consent logs, and...">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#020617">
@@ -375,6 +375,9 @@
     .site-footer a { color: var(--text-dim); text-decoration: none; margin: 0 10px; }
     .site-footer a:hover { color: #fff; }
   </style>
+
+  <meta property="og:image" content="https://elesium.online/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
@@ -424,7 +427,7 @@
     <div class="calculator-canvas">
       <div class="calculator-container" id="widget">
   <div class="header">
-    <h1>⚖️ DPDP Act 2023 Statutory Penalty Exposure Calculator</h1>
+    <h2 style="font-size:1.5rem;font-weight:700;margin:0 0 0.75rem 0;">⚖️ DPDP Act 2023 Statutory Penalty Exposure Calculator</h2>
     <p>Estimate regulatory financial liability under Section 33 & The Schedule (Penalties up to ₹250 Crores).</p>
   </div>
 
@@ -433,24 +436,24 @@
       <span>Customer Data Records Processed:</span>
       <span id="recordsDisplay" style="color: var(--accent);">2,500,000 Records</span>
     </div>
-    <input type="range" min="10" max="500" value="25" class="slider" id="recordsSlider">
+    <input type="range" min="10" max="500" value="25" class="slider" id="recordsSlider" aria-label="Number of Indian Personal Data Records">
   </div>
 
   <div class="checkbox-grid">
     <label class="checkbox-card">
-      <input type="checkbox" id="thirdPartyAi" checked>
+      <input type="checkbox" id="thirdPartyAi" checked aria-label="Shares data with third-party public AI APIs">
       <span>Customer Data Sent to US Cloud LLMs</span>
     </label>
     <label class="checkbox-card">
-      <input type="checkbox" id="missingConsent" checked>
+      <input type="checkbox" id="missingConsent" checked aria-label="Missing granular DPDP consent management">
       <span>Missing Granular Multi-lingual Consent</span>
     </label>
     <label class="checkbox-card">
-      <input type="checkbox" id="noDpo">
+      <input type="checkbox" id="noDpo" aria-label="No designated Data Protection Officer">
       <span>No Designated Data Protection Officer</span>
     </label>
     <label class="checkbox-card">
-      <input type="checkbox" id="childrenData">
+      <input type="checkbox" id="childrenData" aria-label="Processes minors personal data">
       <span>Processing Data of Minor Individuals</span>
     </label>
   </div>

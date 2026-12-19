@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enterprise RAG Latency Simulator | Elesium</title>
-  <meta name="description" content="Simulate end-to-end RAG latency across Qdrant, Milvus, pgvector, and sovereign vLLM clusters. Evaluate embedding, ANN search, re-ranking, and TTFT generation waterfalls.">
+  <meta name="description" content="Simulate end-to-end RAG latency across Qdrant, Milvus, pgvector, and sovereign vLLM clusters. Evaluate embedding, ANN search, re-ranking, and TTFT...">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#020617">
@@ -377,6 +377,9 @@
     .site-footer a { color: var(--text-dim); text-decoration: none; margin: 0 10px; }
     .site-footer a:hover { color: #fff; }
   </style>
+
+  <meta property="og:image" content="https://elesium.online/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
@@ -426,14 +429,14 @@
     <div class="calculator-canvas">
       <div class="calculator-container" id="widget">
   <div class="header">
-    <h1>⏱️ Enterprise RAG Pipeline Latency Simulator</h1>
+    <h2 style="font-size:1.5rem;font-weight:700;margin:0 0 0.75rem 0;">⏱️ Enterprise RAG Pipeline Latency Simulator</h2>
     <p>Simulate p50, p90, and p99 end-to-end retrieval and generation latency across enterprise architectures.</p>
   </div>
 
   <div class="input-row">
     <div>
       <label class="select-label">Vector Database Engine:</label>
-      <select class="select-box" id="vectorDb">
+      <select class="select-box" id="vectorDb" aria-label="Vector Database Engine">
         <option value="qdrant">Qdrant (HNSW / Memory-mapped): Sub-10ms</option>
         <option value="milvus">Milvus (Cluster Distributed): Sub-15ms</option>
         <option value="pgvector">pgvector (HNSW Index on Postgres): Sub-25ms</option>
@@ -442,7 +445,7 @@
     </div>
     <div>
       <label class="select-label">Inference Model & Serving:</label>
-      <select class="select-box" id="llmEngine">
+      <select class="select-box" id="llmEngine" aria-label="Inference Model and Serving Engine">
         <option value="vllm_deepseek">On-Prem vLLM (DeepSeek-V3 FP8): Sub-200ms TTFT</option>
         <option value="vllm_llama">On-Prem vLLM (Llama-3.3-70B): Sub-150ms TTFT</option>
         <option value="cloud_gpt4o">OpenAI GPT-4o API (Cloud Tier-1): 450-700ms TTFT</option>
@@ -456,7 +459,7 @@
       <span>Knowledge Chunks Retrieved (Top-K):</span>
       <span id="topKDisplay" style="color: var(--accent);">5 Chunks</span>
     </div>
-    <input type="range" min="1" max="25" value="5" class="slider" id="topKSlider">
+    <input type="range" min="1" max="25" value="5" class="slider" id="topKSlider" aria-label="Top-K Retrieved Chunks">
   </div>
 
   <div class="slider-group">
@@ -464,7 +467,7 @@
       <span>Target Generation Tokens:</span>
       <span id="genTokensDisplay" style="color: var(--accent);">250 Tokens</span>
     </div>
-    <input type="range" min="50" max="1000" step="50" value="250" class="slider" id="tokensSlider">
+    <input type="range" min="50" max="1000" step="50" value="250" class="slider" id="tokensSlider" aria-label="Output Tokens Generated">
   </div>
 
   <div class="latency-breakdown">

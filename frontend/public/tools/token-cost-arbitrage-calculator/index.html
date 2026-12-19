@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Enterprise LLM Token Cost Arbitrage Calculator | Elesium</title>
-  <meta name="description" content="Calculate enterprise token cost divergence between GPT-4o, Claude 3.5 Sonnet, and sovereign on-premise vLLM clusters. Amortize hardware and reduce TCO by up to 86%.">
+  <meta name="description" content="Calculate enterprise token cost divergence between GPT-4o, Claude 3.5 Sonnet, and sovereign on-premise vLLM clusters. Amortize hardware and reduce TCO...">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#020617">
@@ -387,6 +387,9 @@
     .site-footer a { color: var(--text-dim); text-decoration: none; margin: 0 10px; }
     .site-footer a:hover { color: #fff; }
   </style>
+
+  <meta property="og:image" content="https://elesium.online/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
@@ -436,7 +439,7 @@
     <div class="calculator-canvas">
       <div class="calculator-container" id="widget">
   <div class="header">
-    <h1>⚡ Enterprise LLM Token Cost Arbitrage Model</h1>
+    <h2 style="font-size:1.5rem;font-weight:700;margin:0 0 0.75rem 0;">⚡ Enterprise LLM Token Cost Arbitrage Model</h2>
     <p>Simulate monthly operating costs: Proprietary APIs vs On-Premise DeepSeek-V3 / vLLM cluster.</p>
   </div>
 
@@ -445,7 +448,7 @@
       <span>Monthly Input Tokens:</span>
       <span id="inputTokensDisplay" style="color: var(--accent);">50,000,000 (50M)</span>
     </div>
-    <input type="range" min="1" max="500" value="50" class="slider" id="inputSlider">
+    <input type="range" min="1" max="500" value="50" class="slider" id="inputSlider" aria-label="Monthly Input Tokens in Millions">
   </div>
 
   <div class="input-group">
@@ -453,7 +456,7 @@
       <span>Monthly Output Tokens:</span>
       <span id="outputTokensDisplay" style="color: var(--accent);">15,000,000 (15M)</span>
     </div>
-    <input type="range" min="1" max="200" value="15" class="slider" id="outputSlider">
+    <input type="range" min="1" max="200" value="15" class="slider" id="outputSlider" aria-label="Monthly Output Tokens in Millions">
   </div>
 
   <div class="results-grid">

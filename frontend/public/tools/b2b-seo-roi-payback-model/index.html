@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>B2B Programmatic SEO ROI & CAC Payback Model | Elesium</title>
-  <meta name="description" content="Calculate B2B programmatic SEO pipeline revenue, customer acquisition cost (CAC), and payback horizon. Model Edward Sturm economic sigmoid curves for BOFU search.">
+  <meta name="description" content="Calculate B2B programmatic SEO pipeline revenue, customer acquisition cost (CAC), and payback horizon. Model Edward Sturm economic sigmoid curves for...">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="googlebot" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
   <meta name="theme-color" content="#020617">
@@ -371,6 +371,9 @@
     .site-footer a { color: var(--text-dim); text-decoration: none; margin: 0 10px; }
     .site-footer a:hover { color: #fff; }
   </style>
+
+  <meta property="og:image" content="https://elesium.online/og-image.png" />
+  <meta name="twitter:card" content="summary_large_image" />
 </head>
 <body>
 
@@ -420,7 +423,7 @@
     <div class="calculator-canvas">
       <div class="calculator-container" id="widget">
   <div class="header">
-    <h1>📈 B2B Programmatic SEO ROI & CAC Payback Model</h1>
+    <h2 style="font-size:1.5rem;font-weight:700;margin:0 0 0.75rem 0;">📈 B2B Programmatic SEO ROI & CAC Payback Model</h2>
     <p>Model pipeline generated via Edward Sturm Compact BOFU Pages vs Traditional Agency Retainers.</p>
   </div>
 
@@ -429,7 +432,7 @@
       <span>Deployed BOFU Solution Pages:</span>
       <span id="pagesDisplay" style="color: var(--accent);">150 Pages</span>
     </div>
-    <input type="range" min="25" max="500" step="25" value="150" class="slider" id="pagesSlider">
+    <input type="range" min="25" max="500" step="25" value="150" class="slider" id="pagesSlider" aria-label="Number of Programmatic Landing Pages">
   </div>
 
   <div class="slider-group">
@@ -437,7 +440,7 @@
       <span>Average Contract Value (Annual ACV):</span>
       <span id="acvDisplay" style="color: var(--accent);">$35,000 / year</span>
     </div>
-    <input type="range" min="5" max="150" step="5" value="35" class="slider" id="acvSlider">
+    <input type="range" min="5" max="150" step="5" value="35" class="slider" id="acvSlider" aria-label="Average Contract Value">
   </div>
 
   <div class="slider-group">
@@ -445,7 +448,7 @@
       <span>Demo-to-Closed-Won Win Rate:</span>
       <span id="winRateDisplay" style="color: var(--accent);">20% Close Rate</span>
     </div>
-    <input type="range" min="5" max="50" step="5" value="20" class="slider" id="winRateSlider">
+    <input type="range" min="5" max="50" step="5" value="20" class="slider" id="winRateSlider" aria-label="Lead-to-Close Win Rate Percentage">
   </div>
 
   <div class="results-grid">

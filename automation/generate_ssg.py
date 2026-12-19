@@ -1453,7 +1453,7 @@ def render_commercial_directory_semantic_html(items):
       <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-gray-400">
         <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
       </div>
-      <input type="text" placeholder="Search 100 enterprise solutions by keyword, metro, or regulation..." class="w-full pl-11 pr-10 py-3.5 bg-gray-50/70 dark:bg-white/[0.02] border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-sm focus:outline-none focus:border-black dark:focus:border-white/40 transition-all" />
+      <input type="text" aria-label="Search enterprise solutions by keyword, metro, or regulation" placeholder="Search 100 enterprise solutions by keyword, metro, or regulation..." class="w-full pl-11 pr-10 py-3.5 bg-gray-50/70 dark:bg-white/[0.02] border border-gray-200 dark:border-white/10 rounded-xl text-gray-900 dark:text-white placeholder-gray-400 dark:placeholder-gray-500 text-sm focus:outline-none focus:border-black dark:focus:border-white/40 transition-all" />
     </div>
     <div class="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
       <a href="#all" class="px-4 py-2 rounded-full text-xs font-mono whitespace-nowrap border bg-black text-white dark:bg-white dark:text-black border-black dark:border-white font-medium shadow-sm">All (100)</a>
@@ -9512,6 +9512,49 @@ def _normalize_internal_trailing_slashes(html_str: str) -> str:
 
     return re.sub(r'(href=["\'])(/[a-zA-Z0-9][a-zA-Z0-9_/-]*)([?#][^"\']*)?(["\'])', _fix_href, html_str)
 
+def _enforce_social_and_meta_hygiene(html_str: str, canonical_url: str) -> str:
+    """
+    Ensures every non-redirect page has:
+      - Fallback og:image and twitter:card tags
+      - Meta descriptions trimmed cleanly to <= 158 chars at a word boundary
+    """
+    if 'http-equiv="refresh"' in html_str.lower():
+        return html_str
+
+    def _trim_attr(match):
+        prefix, val, suffix = match.group(1), match.group(2), match.group(3)
+        if len(val) <= 158:
+            return match.group(0)
+        cut = val[:152].rsplit(" ", 1)[0].rstrip(" ,;:-") + "..."
+        return f"{prefix}{cut}{suffix}"
+
+    html_str = re.sub(r'(<meta\s+name=["\']description["\']\s+content=["\'])([^"\']*)(["\'])', _trim_attr, html_str, flags=re.IGNORECASE)
+    html_str = re.sub(r'(<meta\s+property=["\']og:description["\']\s+content=["\'])([^"\']*)(["\'])', _trim_attr, html_str, flags=re.IGNORECASE)
+    html_str = re.sub(r'(<meta\s+name=["\']twitter:description["\']\s+content=["\'])([^"\']*)(["\'])', _trim_attr, html_str, flags=re.IGNORECASE)
+
+    # Also enforce <= 62 char <title> on overly long programmatic solution titles
+    def _trim_title(match):
+        t = re.sub(r"\s+", " ", match.group(1)).strip()
+        if len(t) <= 62:
+            return f"<title>{t}</title>"
+        base = re.sub(r"\s*[|\-–]\s*Elesium\s*$", "", t).strip()
+        if len(base) > 51:
+            base = base[:51].rsplit(" ", 1)[0].rstrip(" ,;:-|–")
+        return f"<title>{base} | Elesium</title>"
+
+    html_str = re.sub(r"<title>(.*?)</title>", _trim_title, html_str, count=1, flags=re.DOTALL | re.IGNORECASE)
+
+    inject = []
+    if not re.search(r'<meta\s+property=["\']og:image["\']', html_str, flags=re.IGNORECASE):
+        inject.append('<meta property="og:image" content="https://elesium.online/og-image.png" />')
+    if not re.search(r'<meta\s+name=["\']twitter:card["\']', html_str, flags=re.IGNORECASE):
+        inject.append('<meta name="twitter:card" content="summary_large_image" />')
+    if inject and "</head>" in html_str:
+        html_str = html_str.replace("</head>", "\n  " + "\n  ".join(inject) + "\n</head>", 1)
+
+    return html_str
+
+
 def finalize_html_output(html_str: str, canonical_url: str) -> str:
     html_str = (
         html_str.replace("\u2014", " - ")
@@ -9522,6 +9565,7 @@ def finalize_html_output(html_str: str, canonical_url: str) -> str:
         .replace("&ndash;", "-")
     )
     html_str = _normalize_internal_trailing_slashes(html_str)
+    html_str = _enforce_social_and_meta_hygiene(html_str, canonical_url)
     html_str = ensure_main_landmark(html_str)
     html_str = consolidate_and_canonicalize_json_ld(html_str, canonical_url)
     return html_str
@@ -11139,10 +11183,17 @@ def generate_ssg():
     print(f"Loaded {len(videos)} architecture walkthrough dossiers for SSG pre-rendering.")
 
     # 1. Individual Walkthrough Detail Pages (/videos/:slug/)
+    def compact_meta_desc(text: str, limit: int = 152) -> str:
+        clean = re.sub(r"\s+", " ", (text or "")).strip()
+        if len(clean) <= limit:
+            return clean
+        cut = clean[:limit].rsplit(" ", 1)[0].rstrip(" ,;:-")
+        return cut + "..."
+
     for video in videos:
         v_slug = video.get("slug")
         v_title = video.get("title", "Architecture Masterclass")
-        v_desc = video.get("executiveSummary", "")
+        v_desc = compact_meta_desc(video.get("executiveSummary", ""), 152)
         v_canonical = f"https://elesium.online/videos/{v_slug}/"
         v_upload_date = video.get("uploadDate", "2026-03-15T09:00:00+05:30")
 
@@ -11152,6 +11203,8 @@ def generate_ssg():
 
         v_seo_title = compact_seo_title(v_title)
         v_html = base_html
+        if v_slug == "enterprise-agent-snn-neuromorphic-simulator":
+            v_html = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', v_html)
         v_html = re.sub(r"<title>.*?</title>", f"<title>{v_seo_title}</title>", v_html)
         v_html = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', f'<meta name="description" content="{html.escape(v_desc)}" />', v_html)
         v_html = replace_canonical(v_html, v_canonical)
@@ -12717,10 +12770,9 @@ def generate_ssg():
 
         elif route == "ai-automation-agency-india":
             pricing_answer_capsule = (
-                "The average cost of enterprise AI automation in India ranges from ₹1,50,000 for deterministic "
-                "pilot architectures to ₹15,00,000+ for comprehensive multi-agent enterprise systems, backed by a hard "
-                "90-day ROI mandate, private VPC zero-retention deployments, and sub-2s automated latency across SAP, "
-                "Oracle, and legacy databases."
+                "Enterprise AI automation pricing in India typically ranges from ₹45,000-₹1,50,000 for scoped single-workflow builds "
+                "and ₹1,50,000-₹3,50,000 for pilot agents, up to ₹6,00,000-₹15,00,000+ for multi-agent private VPC suites "
+                "with transparent build-vs-run economics, DPDP Act 2023 alignment, and client-owned code repositories."
             )
 
             service_schema = {
@@ -12813,7 +12865,7 @@ def generate_ssg():
                         "name": "How long does AI automation implementation take?",
                         "acceptedAnswer": {
                             "@type": "Answer",
-                            "text": "Unlike legacy IT firms quoting 6 to 12 months, Elesium deploys production-ready pilot agents in 14 business days. Full multi-agent enterprise orchestration across SAP ERP, core banking, and CRM databases reaches complete production scale within 6 to 12 weeks, backed by 99.9% uptime SLAs and a strict 90-day cash-flow positive ROI guarantee."
+                            "text": "Unlike legacy IT firms quoting 6 to 12 months, Elesium targets production-ready pilot agents in 14 business days. Full multi-agent enterprise orchestration across SAP ERP, core banking, and CRM databases typically reaches production within 6 to 12 weeks, with explicit monitoring, rollback paths, and a scoped 90-day ROI measurement model."
                         }
                     },
                     {
@@ -12920,7 +12972,7 @@ def generate_ssg():
       <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1rem;">
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
           <h3 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">Agentic AI Workflows</h3>
-          <p style="color:#4b5563;font-size:0.9rem;line-height:1.5;">Deterministic Python LangGraph state machines replacing fragile low-code scripts. Handles multi-step ERP reasoning with zero human intervention.</p>
+          <p style="color:#4b5563;font-size:0.9rem;line-height:1.5;">Deterministic Python LangGraph state machines replacing fragile low-code scripts. Handles multi-step ERP workflows with schema validation and human-in-the-loop escalation.</p>
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
           <h3 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">Private VPC LLM Integration</h3>
@@ -12928,12 +12980,29 @@ def generate_ssg():
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
           <h3 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">Automated Process Pipelines</h3>
-          <p style="color:#4b5563;font-size:0.9rem;line-height:1.5;">Sub-200ms document extraction, invoice OCR, and ledger reconciliation syncing directly with SAP, Oracle, and Tally Prime databases.</p>
+          <p style="color:#4b5563;font-size:0.9rem;line-height:1.5;">Low-latency document extraction, invoice OCR, and ledger reconciliation syncing directly with SAP, Oracle, and Tally Prime databases.</p>
         </div>
         <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
           <h3 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">WhatsApp Enterprise Routing</h3>
           <p style="color:#4b5563;font-size:0.9rem;line-height:1.5;">Omnichannel customer triage and conversational checkout compliant with RBI digital lending guidelines and DPDP Act 2023.</p>
         </div>
+      </div>
+    </section>
+    <section style="margin:2.5rem 0;border-top:1px solid #e5e7eb;padding-top:2rem;">
+      <h2 style="font-size:1.5rem;font-weight:700;color:#111827;margin:0 0 1rem 0;">Representative Architecture Previews</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;">
+        <figure style="margin:0;border:1px solid #e5e7eb;border-radius:0.5rem;overflow:hidden;background:#ffffff;">
+          <img src="/case-studies/portfolio_1_bfsi_thumb.png" alt="BFSI private-VPC compliance and reconciliation dashboard preview" width="400" height="240" loading="lazy" style="width:100%;height:auto;display:block;" />
+          <figcaption style="padding:0.65rem 0.85rem;font-size:0.84rem;color:#374151;">BFSI KYC &amp; ledger reconciliation workflow</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid #e5e7eb;border-radius:0.5rem;overflow:hidden;background:#ffffff;">
+          <img src="/case-studies/portfolio_2_sap_supplychain_thumb.png" alt="SAP RFC and supply chain workflow orchestration dashboard preview" width="400" height="240" loading="lazy" style="width:100%;height:auto;display:block;" />
+          <figcaption style="padding:0.65rem 0.85rem;font-size:0.84rem;color:#374151;">SAP / Tally ERP &amp; supply chain automation</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid #e5e7eb;border-radius:0.5rem;overflow:hidden;background:#ffffff;">
+          <img src="/case-studies/portfolio_3_saas_onboarding_thumb.png" alt="B2B SaaS onboarding and CRM workflow orchestration preview" width="400" height="240" loading="lazy" style="width:100%;height:auto;display:block;" />
+          <figcaption style="padding:0.65rem 0.85rem;font-size:0.84rem;color:#374151;">B2B SaaS onboarding &amp; CRM agent console</figcaption>
+        </figure>
       </div>
     </section>
     <section style="margin:2.5rem 0;border-top:1px solid #e5e7eb;padding-top:2rem;">
@@ -15925,6 +15994,7 @@ def generate_ssg():
             html_out = html_out.replace("</head>", f'\n<script type="application/ld+json">{json.dumps(memristor_embed_schema, ensure_ascii=False)}</script>\n</head>')
 
         elif route == "tools/enterprise-agent-snn-neuromorphic-simulator":
+            html_out = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', html_out)
             tool_content = render_snn_tool_semantic_html()
             root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
@@ -19313,30 +19383,71 @@ def generate_ssg():
     <h1 style="font-size:2.35rem;font-weight:800;line-height:1.2;margin:0 0 1rem 0;color:#111827;">About Elesium Online</h1>
     <div class="answer-capsule" style="background:#0f172a;border:1px solid #1e3a8a;border-left:4px solid #38bdf8;border-radius:0.5rem;padding:1.25rem 1.5rem;margin:1.25rem 0 1.75rem 0;">
       <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;color:#38bdf8;margin-bottom:0.35rem;">Organization Summary &bull; Sovereign Systems Practice</div>
-      <p style="font-size:1.05rem;line-height:1.6;color:#f1f5f9;margin:0;font-weight:500;">Elesium (Elesium Online) is an Indian enterprise AI systems engineering firm operating from Shivamogga and Bengaluru, Karnataka, delivering deterministic LangGraph workflows, self-hosted n8n Queue Mode pipelines, and DPDP Act 2023 compliant private VPC AI infrastructure.</p>
+      <p style="font-size:1.05rem;line-height:1.6;color:#f1f5f9;margin:0;font-weight:500;">Elesium (Elesium Online) is an Indian enterprise AI systems engineering firm headquartered in Shivamogga, Karnataka, serving clients remotely across Bengaluru, Mumbai, Delhi NCR, the United States, the United Kingdom, and the UAE. We design and deploy deterministic LangGraph workflows, self-hosted n8n Queue Mode pipelines, private VPC LLM inference stacks, and DPDP Act 2023 compliant automation infrastructure.</p>
     </div>
   </header>
   <main id="main-content">
+    <section style="margin-bottom:2.25rem;display:flex;flex-wrap:wrap;gap:1.5rem;align-items:center;background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.75rem;padding:1.5rem;">
+      <img src="/chaman-shah.png" alt="Chaman Shah, Founder and Principal Systems Architect at Elesium Online" width="128" height="128" loading="lazy" style="border-radius:9999px;object-fit:cover;border:2px solid #e5e7eb;flex-shrink:0;" />
+      <div style="flex:1;min-width:240px;">
+        <h2 style="font-size:1.3rem;font-weight:700;color:#111827;margin:0 0 0.4rem 0;">Founded by Chaman Shah &mdash; Principal Systems Architect</h2>
+        <p style="color:#4b5563;font-size:0.95rem;line-height:1.65;margin:0 0 0.75rem 0;">Chaman Shah leads architecture, system reliability, and production delivery at Elesium Online. Every client engagement is scoped directly with engineering leadership rather than delegated through account-management layers. Work focuses on deterministic state machines, explicit schema validation, audit logging, and private cloud deployments designed for regulated teams in BFSI, healthcare, manufacturing, logistics, and SaaS.</p>
+        <p style="font-size:0.875rem;margin:0;color:#374151;">
+          <a href="/authors/chaman-shah/" style="color:#2563eb;text-decoration:underline;margin-right:1rem;">Full Founder Profile</a>
+          <a href="https://github.com/655Chaman/elesium-website" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:underline;margin-right:1rem;">GitHub</a>
+          <a href="https://www.linkedin.com/company/elesium" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:underline;margin-right:1rem;">LinkedIn</a>
+          <a href="https://dev.to/chaman_shah_elesium" target="_blank" rel="noopener noreferrer" style="color:#2563eb;text-decoration:underline;">DEV.to</a>
+        </p>
+      </div>
+    </section>
+
     <section style="margin-bottom:2rem;display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1rem;">
       <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
         <h2 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">100% Client IP &amp; Code Ownership</h2>
-        <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0;">Every workflow, LangGraph Python service, Pydantic schema, and self-hosted n8n instance deploys inside the customer's own Git repositories and private AWS Mumbai, GCP, Azure, or on-premises VPC accounts.</p>
+        <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0;">Every workflow, LangGraph Python service, Pydantic schema, and self-hosted n8n instance deploys inside the customer's own Git repositories and private AWS Mumbai (ap-south-1), GCP, Azure, or on-premises VPC accounts. Zero vendor lock-in and no proprietary black-box runtimes.</p>
       </div>
       <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
         <h2 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">Transparent Build vs Run Economics</h2>
-        <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0;">Scoped workflow builds start at ₹45,000–₹1,50,000; Document AI &amp; Tally/ERP bridges run ₹1,50,000–₹6,00,000; enterprise multi-agent VPC suites span ₹6,00,000–₹15,00,000+ with monthly API/GPU run costs quoted separately.</p>
+        <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0;">Scoped workflow builds start at ₹45,000&ndash;₹1,50,000; Document AI &amp; Tally/ERP bridges run ₹1,50,000&ndash;₹6,00,000; enterprise multi-agent VPC suites span ₹6,00,000&ndash;₹15,00,000+ with monthly API or GPU cloud compute quoted transparently at provider cost.</p>
       </div>
       <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:0.5rem;padding:1.25rem;">
-        <h2 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">Leadership &amp; Verification</h2>
-        <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0;">Founded by <a href="/authors/chaman-shah/" style="color:#2563eb;text-decoration:underline;">Chaman Shah</a>. Independently listed on <a href="https://clutch.co/profile/elesium-online" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">Clutch</a>, <a href="https://www.goodfirms.co/company/elesium-online" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">GoodFirms</a>, and <a href="https://github.com/655Chaman/elesium-website" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">GitHub</a>.</p>
+        <h2 style="font-size:1.15rem;font-weight:700;color:#111827;margin-top:0;">Security &amp; DPDP Act 2023 Posture</h2>
+        <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0;">Architectures are built to align with India's Digital Personal Data Protection (DPDP) Act 2023 data-minimization and erasure obligations, including zero third-party prompt retention, role-based access control, immutable audit logs, and regional residency controls.</p>
       </div>
     </section>
+
+    <section style="margin-bottom:2.25rem;">
+      <h2 style="font-size:1.45rem;font-weight:700;color:#111827;margin:0 0 1rem 0;">Representative Architecture Domains</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(260px, 1fr));gap:1rem;">
+        <figure style="margin:0;border:1px solid #e5e7eb;border-radius:0.5rem;overflow:hidden;background:#ffffff;">
+          <img src="/case-studies/portfolio_1_bfsi_thumb.png" alt="BFSI autonomous reconciliation and compliance workflow interface preview" width="400" height="240" loading="lazy" style="width:100%;height:auto;display:block;" />
+          <figcaption style="padding:0.75rem 1rem;font-size:0.85rem;color:#374151;line-height:1.5;"><strong>BFSI &amp; Compliance:</strong> Private-VPC document extraction, KYC exception routing, and ledger reconciliation workflows.</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid #e5e7eb;border-radius:0.5rem;overflow:hidden;background:#ffffff;">
+          <img src="/case-studies/portfolio_2_sap_supplychain_thumb.png" alt="SAP and supply chain enterprise workflow orchestration interface preview" width="400" height="240" loading="lazy" style="width:100%;height:auto;display:block;" />
+          <figcaption style="padding:0.75rem 1rem;font-size:0.85rem;color:#374151;line-height:1.5;"><strong>ERP &amp; Supply Chain:</strong> Tally Prime, SAP RFC, and procurement approval automation with human-in-the-loop escalation.</figcaption>
+        </figure>
+        <figure style="margin:0;border:1px solid #e5e7eb;border-radius:0.5rem;overflow:hidden;background:#ffffff;">
+          <img src="/case-studies/portfolio_3_saas_onboarding_thumb.png" alt="B2B SaaS onboarding and multi-agent workflow console preview" width="400" height="240" loading="lazy" style="width:100%;height:auto;display:block;" />
+          <figcaption style="padding:0.75rem 1rem;font-size:0.85rem;color:#374151;line-height:1.5;"><strong>B2B Operations &amp; SaaS:</strong> Automated lead qualification, CRM/ticket enrichment, and customer onboarding orchestration.</figcaption>
+        </figure>
+      </div>
+    </section>
+
     <section style="margin-bottom:2rem;border-top:1px solid #e5e7eb;padding-top:1.5rem;">
-      <h2 style="font-size:1.4rem;font-weight:700;color:#111827;margin-bottom:1rem;">Explore Practice Hubs &amp; Documentation</h2>
+      <h2 style="font-size:1.4rem;font-weight:700;color:#111827;margin:0 0 0.75rem 0;">How We Deliver &amp; Measure Outcomes</h2>
+      <p style="color:#4b5563;font-size:0.95rem;line-height:1.7;margin:0 0 0.9rem 0;">Every engagement begins with a concrete workflow audit: mapping manual hours, error rates, compliance constraints, and upstream API readiness. Rather than shipping brittle demos, we deliver staged production pipelines with regression tests, latency budgets measured on target hardware, and explicit rollback paths. Target ROI models (commonly 3x&ndash;5x annualized operational savings) are calculated per workflow baseline and tracked after go-live.</p>
+      <p style="color:#4b5563;font-size:0.95rem;line-height:1.7;margin:0;"><strong>Operating Base:</strong> Shivamogga, Karnataka 577205, India (remote engineering team serving global time zones). &bull; <strong>Email:</strong> <a href="mailto:contact@elesium.online" style="color:#2563eb;">contact@elesium.online</a> &bull; <strong>Phone:</strong> +91 83173 29312</p>
+    </section>
+
+    <section style="margin-bottom:2rem;border-top:1px solid #e5e7eb;padding-top:1.5rem;">
+      <h2 style="font-size:1.4rem;font-weight:700;color:#111827;margin-bottom:1rem;">Directory Verification &amp; Practice Hubs</h2>
+      <p style="color:#4b5563;font-size:0.9rem;line-height:1.6;margin:0 0 0.75rem 0;">External profiles: <a href="https://clutch.co/profile/elesium-online" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">Clutch</a> &bull; <a href="https://www.goodfirms.co/company/elesium-online" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">GoodFirms</a> &bull; <a href="https://github.com/655Chaman/sovereign-enterprise-ai-benchmarks" target="_blank" rel="noopener noreferrer" style="color:#2563eb;">Open Benchmarks</a></p>
       <ul style="line-height:1.8;color:#374151;">
         <li><a href="/ai-automation-agency-india/" style="color:#059669;font-weight:600;">Enterprise AI Automation Agency India &rarr;</a></li>
         <li><a href="/signals/ai-automation-cost-india-2026-pricing/" style="color:#2563eb;">AI Automation Cost in India (2026 Pricing Matrix) &rarr;</a></li>
         <li><a href="/compare/vllm-vs-sglang/" style="color:#2563eb;">vLLM vs SGLang vs TensorRT-LLM Inference Benchmarks &rarr;</a></li>
+        <li><a href="/tools/dpdp-act-penalty-exposure-calculator/" style="color:#2563eb;">DPDP Act 2023 Penalty Exposure Calculator &rarr;</a></li>
         <li><a href="/authors/chaman-shah/" style="color:#2563eb;">Founder &amp; Author Profile: Chaman Shah &rarr;</a></li>
       </ul>
     </section>
@@ -19487,7 +19598,31 @@ def generate_ssg():
             "enterprise-ai-kolkata"
         ]:
             city_key = route.replace("enterprise-ai-", "")
+            # Consolidate overlapping secondary city doorways (38-39% template overlap)
+            # Keep Bengaluru, Mumbai, and Delhi NCR indexable; noindex secondary cities
+            # until rewritten with unique local case studies and physical proof.
+            if city_key in {"pune", "hyderabad", "chennai", "ahmedabad", "kolkata"}:
+                html_out = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', html_out)
             city_content = render_regional_city_hub_semantic_html(city_key)
+            if city_key == "bangalore":
+                city_content += """
+<section style="max-width:960px;margin:2rem auto;padding:0 1rem;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;">
+  <h2 style="font-size:1.35rem;font-weight:700;margin:0 0 1rem 0;">Representative Architecture Previews</h2>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1rem;">
+    <figure style="margin:0;border:1px solid #e5e7eb;border-radius:0.5rem;overflow:hidden;">
+      <img src="/case-studies/portfolio_1_bfsi_thumb.png" alt="BFSI compliance and reconciliation agent dashboard preview" width="400" height="240" loading="lazy" style="width:100%;height:auto;display:block;" />
+      <figcaption style="padding:0.6rem 0.85rem;font-size:0.82rem;color:#4b5563;">BFSI private-VPC document &amp; ledger reconciliation</figcaption>
+    </figure>
+    <figure style="margin:0;border:1px solid #e5e7eb;border-radius:0.5rem;overflow:hidden;">
+      <img src="/case-studies/portfolio_2_sap_supplychain_thumb.png" alt="SAP and supply chain workflow orchestration dashboard preview" width="400" height="240" loading="lazy" style="width:100%;height:auto;display:block;" />
+      <figcaption style="padding:0.6rem 0.85rem;font-size:0.82rem;color:#4b5563;">SAP / ERP &amp; supply chain multi-agent routing</figcaption>
+    </figure>
+    <figure style="margin:0;border:1px solid #e5e7eb;border-radius:0.5rem;overflow:hidden;">
+      <img src="/case-studies/portfolio_3_saas_onboarding_thumb.png" alt="B2B SaaS onboarding orchestration workflow preview" width="400" height="240" loading="lazy" style="width:100%;height:auto;display:block;" />
+      <figcaption style="padding:0.6rem 0.85rem;font-size:0.82rem;color:#4b5563;">B2B SaaS onboarding &amp; CRM workflow automation</figcaption>
+    </figure>
+  </div>
+</section>"""
             root_pattern = re.compile(r'<div id="root">[\s\S]*?</div>(?=\s*<footer class="footer-seo-mesh"|\s*<script|\s*</body>)', re.DOTALL)
             if root_pattern.search(html_out):
                 html_out = root_pattern.sub(lambda m: f'<div id="root">{city_content}</div>', html_out)
@@ -20046,8 +20181,9 @@ def generate_ssg():
 </main>
 """
         d_html = get_pristine_base_html()
-        if d_word_count < 280:
-            d_html = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', d_html)
+        # Quarantine all personal diary essays from Google index to keep domain topical focus
+        # strictly on enterprise AI systems engineering.
+        d_html = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', d_html)
         d_html = re.sub(r'<title>.*?</title>', f'<title>{d_title}</title>', d_html, flags=re.DOTALL)
         d_html = re.sub(r'<meta name="description" content="[^"]*"\s*/?>', f'<meta name="description" content="{d_desc}" />', d_html)
         d_html = re.sub(r'<link rel="canonical" href="[^"]*"\s*/?>', f'<link rel="canonical" href="{d_canonical}" />', d_html)

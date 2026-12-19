@@ -79,8 +79,8 @@ def load_retained_slugs() -> List[str]:
         raise FileNotFoundError(f"Missing retained slugs file: {RETAINED_SLUGS_FILE}")
     with open(RETAINED_SLUGS_FILE, "r", encoding="utf-8") as f:
         slugs = json.load(f)
-    if len(slugs) != 100:
-        raise ValueError(f"Expected exactly 100 retained slugs, found {len(slugs)}")
+    if not slugs:
+        raise ValueError("Expected non-empty retained slugs list, found 0")
     return slugs
 
 

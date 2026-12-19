@@ -103,11 +103,6 @@ def generate_sitemap():
         {"path": "/enterprise-ai-bangalore/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/RegionalCityHub.tsx"},
         {"path": "/enterprise-ai-mumbai/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/RegionalCityHub.tsx"},
         {"path": "/enterprise-ai-delhi-ncr/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/RegionalCityHub.tsx"},
-        {"path": "/enterprise-ai-pune/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/RegionalCityHub.tsx"},
-        {"path": "/enterprise-ai-hyderabad/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/RegionalCityHub.tsx"},
-        {"path": "/enterprise-ai-chennai/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/RegionalCityHub.tsx"},
-        {"path": "/enterprise-ai-ahmedabad/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/RegionalCityHub.tsx"},
-        {"path": "/enterprise-ai-kolkata/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/RegionalCityHub.tsx"},
         {"path": "/us/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/InternationalRegionHub.tsx"},
         {"path": "/uk/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/InternationalRegionHub.tsx"},
         {"path": "/ae/", "priority": "0.9", "changefreq": "weekly", "file": "frontend/src/components/pages/InternationalRegionHub.tsx"},
@@ -244,37 +239,19 @@ def generate_sitemap():
             print(f"Warning: diaryEntries parse error ({e}); falling back to regex slugs.")
             d_entries = [{"slug": s} for s in re.findall(r"slug:\s*'([^']+)'", d_content)]
         d_file_date = date_map.get("frontend/src/data/diaryEntries.ts", fallback_date)
+        # Personal diary essays are excluded from sitemap-core.xml to keep domain topical focus
+        # strictly on enterprise AI systems engineering (pages remain accessible with noindex, follow).
         indexed_diary_count = 0
-        for d_entry in d_entries:
-            d_slug = d_entry.get("slug", "")
-            if not d_slug:
-                continue
-            d_parts = [
-                d_entry.get("title", ""),
-                d_entry.get("category", ""),
-                d_entry.get("readTime", ""),
-                d_entry.get("date", ""),
-                d_entry.get("excerpt", ""),
-            ]
-            for blk in d_entry.get("blocks", []):
-                if blk.get("type") == "list":
-                    d_parts.extend(blk.get("items", []))
-                else:
-                    d_parts.append(blk.get("text", ""))
-            if d_entry.get("blocks") is not None and len(" ".join(d_parts).split()) < 280:
-                continue
-            indexed_diary_count += 1
-            core_urls.append({
-                "loc": f"{BASE_URL}/portfolio/{d_slug}/",
-                "priority": "0.8",
-                "changefreq": "monthly",
-                "lastmod": d_file_date,
-            })
-        print(f"Mapped {indexed_diary_count} substantive portfolio diary entries to sitemap-core.xml (pruned {len(d_entries) - indexed_diary_count} thin entries).")
+        print(f"Excluded {len(d_entries)} personal portfolio diary entries from sitemap-core.xml (topical focus hygiene).")
+
+    # Off-topic / retired tool slugs kept out of sitemap
+    excluded_tool_slugs = {"enterprise-agent-snn-neuromorphic-simulator"}
 
     # 75 Tool routes mapped to their component commit dates
     tool_map = get_tool_route_component_map(APP_TSX_PATH)
     for slug in sorted(tool_map.keys()):
+        if slug in excluded_tool_slugs:
+            continue
         tool_file = tool_map[slug]
         tool_date = date_map.get(tool_file, fallback_date)
         core_urls.append({
@@ -283,7 +260,7 @@ def generate_sitemap():
             "changefreq": "weekly",
             "lastmod": tool_date
         })
-    print(f"Mapped {len(tool_map)} tools with component commit dates.")
+    print(f"Mapped {len([s for s in tool_map if s not in excluded_tool_slugs])} tools with component commit dates.")
 
     # Phase 9 Micro-SaaS Link Magnets & Interactive Simulators (Priority 0.9, Weekly changefreq)
     standalone_tools = [
@@ -391,6 +368,8 @@ def generate_sitemap():
 
     # Add curated architecture walkthrough pages (/videos/{slug}/) directly to sitemap-core.xml
     for v_slug, v_dt in video_entries:
+        if v_slug in excluded_tool_slugs:
+            continue
         core_urls.append({
             "loc": f"{BASE_URL}/videos/{v_slug}/",
             "priority": "0.7",

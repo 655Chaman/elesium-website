@@ -1,0 +1,7 @@
+name = "elesium-edge-seo"
+main = "worker-edge-seo.js"
+compatibility_date = "2026-12-01"
+
+routes = [
+  { pattern = "elesium.online/*", zone_name = "elesium.online" }
+]
