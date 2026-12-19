@@ -20070,6 +20070,12 @@ def generate_ssg():
             continue
 
         if route.startswith("tools/"):
+            _tool_slug = route[len("tools/"):].strip("/")
+            _pruned_tools_file = BASE_DIR / "automation" / "pruned_tool_slugs.json"
+            if _pruned_tools_file.exists():
+                _pruned_tools_set = set(json.loads(_pruned_tools_file.read_text(encoding="utf-8")))
+                if _tool_slug in _pruned_tools_set:
+                    html_out = re.sub(r'<meta name="robots" content="[^"]*"\s*/?>', '<meta name="robots" content="noindex, follow" />', html_out)
             # Ensure answer-capsule is present in tool semantic HTML
             if "answer-capsule" not in html_out:
                 p_match = re.search(r'(<header[^>]*>.*?<h1[^>]*>.*?</h1>\s*(?:<div[^>]*>.*?</div>\s*)?)<p[^>]*>(.*?)</p>', html_out, re.DOTALL | re.IGNORECASE)

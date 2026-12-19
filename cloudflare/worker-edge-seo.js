@@ -3827,6 +3827,71 @@ const RETIRED_SIGNAL_SLUGS = new Set([
   "two-wave-javascript-rendering-trap-enterprise-seo",
 ]);
 
+const RETIRED_TOOL_SLUGS = new Set([
+  "enterprise-agent-3d-parallelism-simulator",
+  "enterprise-agent-abdm-fhir-privacy-simulator",
+  "enterprise-agent-aiops-incident-remediation-simulator",
+  "enterprise-agent-async-checkpointing-simulator",
+  "enterprise-agent-byzantine-consensus-simulator",
+  "enterprise-agent-cfr-part-11-validation-simulator",
+  "enterprise-agent-chunked-cross-attention-simulator",
+  "enterprise-agent-chunked-prefill-radix-attention-simulator",
+  "enterprise-agent-consensus-byzantine-fault-simulator",
+  "enterprise-agent-context-parallelism-simulator",
+  "enterprise-agent-deepseek-v3-serving-fabric-simulator",
+  "enterprise-agent-differential-privacy-simulator",
+  "enterprise-agent-disaggregated-prefill-simulator",
+  "enterprise-agent-dualpipe-pipeline-parallelism-simulator",
+  "enterprise-agent-dynamic-replanning-simulator",
+  "enterprise-agent-epistemic-ood-simulator",
+  "enterprise-agent-expert-parallelism-simulator",
+  "enterprise-agent-flashdecoding-parallelism-simulator",
+  "enterprise-agent-fp8-microscaling-simulator",
+  "enterprise-agent-graph-consensus-simulator",
+  "enterprise-agent-hierarchical-storage-paging-simulator",
+  "enterprise-agent-homomorphic-enclave-simulator",
+  "enterprise-agent-hsm-pkcs11-simulator",
+  "enterprise-agent-industrial-iot-opc-ua-simulator",
+  "enterprise-agent-kv-cache-eviction-simulator",
+  "enterprise-agent-kvcache-memory-compaction-simulator",
+  "enterprise-agent-kvcache-prefix-caching-simulator",
+  "enterprise-agent-mcp-tool-routing-simulator",
+  "enterprise-agent-medusa-speculative-tree-simulator",
+  "enterprise-agent-memory-drift-compression-simulator",
+  "enterprise-agent-memristor-crossbar-simulator",
+  "enterprise-agent-mixture-of-depths-simulator",
+  "enterprise-agent-mla-latent-projection-simulator",
+  "enterprise-agent-mtp-speculative-draft-simulator",
+  "enterprise-agent-multi-lora-routing-simulator",
+  "enterprise-agent-nemo-guardrails-simulator",
+  "enterprise-agent-ondc-retail-inventory-simulator",
+  "enterprise-agent-pagedattention-cache-simulator",
+  "enterprise-agent-photonic-compute-simulator",
+  "enterprise-agent-pipeline-parallelism-simulator",
+  "enterprise-agent-post-quantum-simulator",
+  "enterprise-agent-prefill-decode-disaggregation-simulator",
+  "enterprise-agent-prompt-optimizer-simulator",
+  "enterprise-agent-ptq-quantization-perplexity-simulator",
+  "enterprise-agent-sandbox-formal-verification-simulator",
+  "enterprise-agent-self-healing-canary-simulator",
+  "enterprise-agent-sequence-parallelism-simulator",
+  "enterprise-agent-sliding-window-attention-simulator",
+  "enterprise-agent-smart-contract-formal-verification-simulator",
+  "enterprise-agent-snn-neuromorphic-simulator",
+  "enterprise-agent-speculative-decoding-simulator",
+  "enterprise-agent-speculative-tree-simulator",
+  "enterprise-agent-speculative-verification-simulator",
+  "enterprise-agent-state-snapshot-rollback-simulator",
+  "enterprise-agent-tensor-parallelism-simulator",
+  "enterprise-agent-tracing-opentelemetry-simulator",
+  "enterprise-agent-vector-db-sharding-simulator",
+  "enterprise-agent-zk-attestation-simulator",
+  "enterprise-llm-context-kv-cache-simulator",
+  "enterprise-multi-agent-deadlock-circuit-breaker-visualizer",
+  "enterprise-semantic-cache-simulator",
+  "enterprise-structured-output-latency-simulator",
+]);
+
 const HTML_410 = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -3880,6 +3945,20 @@ export default {
     if (path.startsWith("/signals/")) {
       const slug = path.slice("/signals/".length).replace(/\/$/, "");
       if (slug && !slug.includes("/") && RETIRED_SIGNAL_SLUGS.has(slug)) {
+        return new Response(HTML_410, {
+          status: 410,
+          headers: {
+            "Content-Type": "text/html; charset=utf-8",
+            "X-Robots-Tag": "noindex, follow",
+            "Cache-Control": "public, max-age=86400",
+          },
+        });
+      }
+    }
+
+    if (path.startsWith("/tools/")) {
+      const slug = path.slice("/tools/".length).replace(/\/$/, "");
+      if (slug && !slug.includes("/") && RETIRED_TOOL_SLUGS.has(slug)) {
         return new Response(HTML_410, {
           status: 410,
           headers: {

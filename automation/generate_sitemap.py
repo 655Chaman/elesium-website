@@ -249,8 +249,11 @@ def generate_sitemap():
         indexed_diary_count = 0
         print(f"Excluded {len(d_entries)} personal portfolio diary entries from sitemap-core.xml (topical focus hygiene).")
 
-    # Off-topic / retired tool slugs kept out of sitemap
+    # Off-topic / retired / esoteric GPU-kernel tool slugs kept out of sitemap
     excluded_tool_slugs = {"enterprise-agent-snn-neuromorphic-simulator"}
+    pruned_tools_path = BASE_DIR / "pruned_tool_slugs.json"
+    if pruned_tools_path.exists():
+        excluded_tool_slugs |= set(json.loads(pruned_tools_path.read_text(encoding="utf-8")))
 
     # 75 Tool routes mapped to their component commit dates
     tool_map = get_tool_route_component_map(APP_TSX_PATH)
