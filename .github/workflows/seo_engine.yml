@@ -1,8 +1,9 @@
 name: SEO Engine Pipeline
 
 on:
-  schedule:
-    - cron: '0 9 * * *'
+  # Daily schedule paused intentionally during Core/Spam Update recovery to prevent
+  # unreviewed automated articles from publishing (also blocked by deprecated NVIDIA 410 endpoint).
+  # Trigger manually via workflow_dispatch when ready.
   workflow_dispatch:
 
 permissions:
