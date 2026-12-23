@@ -1,0 +1,13 @@
+{
+  "clusters": [
+    {
+      "cluster_id": "homepage",
+      "alternates": {
+        "en-US": "https://acme-cloud.example/",
+        "en-GB": "https://acme-cloud.example/en-gb/",
+        "de-DE": "https://acme-cloud.example/de/",
+        "x-default": "https://acme-cloud.example/"
+      }
+    }
+  ]
+}

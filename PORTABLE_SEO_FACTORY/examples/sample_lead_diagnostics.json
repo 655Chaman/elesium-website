@@ -1,0 +1,40 @@
+{
+  "asset": "Austin Plumbing Experts",
+  "strategy": "DTB",
+  "tracking_active": true,
+  "sessions": 240,
+  "calls": 9,
+  "forms": 4,
+  "texts": 2,
+  "qualified_leads": 12,
+  "closed_jobs": 3,
+  "avg_job_value_usd": 2400.0,
+  "avg_cpc_usd": 38.5,
+  "has_sticky_cta": true,
+  "has_real_team_photo": false,
+  "has_linked_license": false,
+  "has_text_widget": true,
+  "rank_history": [
+    { "date": "2026-11-25", "tracker_rank": 14, "gsc_avg_pos": 16.2, "absolute_visual_rank": 19 },
+    { "date": "2026-12-09", "tracker_rank": 8, "gsc_avg_pos": 9.4, "absolute_visual_rank": 12 },
+    { "date": "2026-12-23", "tracker_rank": 5, "gsc_avg_pos": 6.1, "absolute_visual_rank": 8 }
+  ],
+  "link_events": [
+    {
+      "event_id": "Link #1",
+      "source_url": "https://private-partner-network.internal/placement-881",
+      "anchor_bucket": "bare_url",
+      "indexed_date": "2026-12-02",
+      "rank_before": 14,
+      "rank_after": 8
+    },
+    {
+      "event_id": "Link #2",
+      "source_url": "https://private-partner-network.internal/placement-914",
+      "anchor_bucket": "lsi_partial",
+      "indexed_date": "2026-12-15",
+      "rank_before": 8,
+      "rank_after": 5
+    }
+  ]
+}

@@ -1,172 +1,63 @@
-# Portable SEO & GEO Factory (v2)
-### Turnkey Drop-In Search & Generative Engine Optimization Infrastructure
+# Portable SEO, GEO & Digital Marketing Agency OS (`v3.2.0`)
+### Turnkey Drop-In Operating System for Digital Marketing Agencies, General Marketing Agencies & SEO Agencies
 
-> **PORTABILITY GUARANTEE:**  
-> Drop `PORTABLE_SEO_FACTORY/` into **any codebase** (Next.js, Vite/React, Astro, Vue, Svelte, or static HTML), point an AI coding agent at it, and run the 5-step onboarding, brutal audit scorecard, and autonomous execution pipeline.  
-> Commercial & attribution terms are defined in [`LICENSE_AND_ATTRIBUTION.md`](LICENSE_AND_ATTRIBUTION.md).
+> **ZERO-DEPENDENCY PORTABILITY GUARANTEE:**  
+> Drop `PORTABLE_SEO_FACTORY/` into **any website codebase** (Next.js, Vite/React, Astro, Vue, Svelte, WordPress/Shopify/Webflow themes, or static HTML), run **`python3 PORTABLE_SEO_FACTORY/factory.py doctor`** (or point Claude Code / Codex / Gemini / Cursor / Antigravity at it), and run full-stack audits, live crawls, Schema.org v30.1 checks, Tracking/Consent Mode v2 audits, Paid Media blueprints, CRO A/B tests, Email deliverability checks, Interactive Dashboards, Client Reports, and Native MCP Tools.  
+> Commercial licensing & safe attribution terms: [`LICENSE_AND_ATTRIBUTION.md`](LICENSE_AND_ATTRIBUTION.md).
 
 ---
 
-## Multi-Agent Auto-Discovery (Zero-Config Drop-In)
+## Quick Start (30 Seconds)
 
-This kit includes thin auto-discovery entrypoints so every major coding agent automatically loads the 5-step workflow in [`AUTONOMOUS_AGENCY_ORCHESTRATOR.md`](AUTONOMOUS_AGENCY_ORCHESTRATOR.md):
+```bash
+# 1. Verify environment (0 pip installs required for core modules)
+python3 PORTABLE_SEO_FACTORY/factory.py doctor
 
-| Agent / IDE | Entrypoint File | Behavior |
+# 2. Run the brutal 12-dimension SEO + GEO scorecard on any repo
+python3 PORTABLE_SEO_FACTORY/factory.py audit --project-root . --domain https://client.com --expected-months 6 --da 15
+
+# 3. Open an interactive Agency Command Center Dashboard in any browser
+python3 PORTABLE_SEO_FACTORY/factory.py audit --project-root . --format json > audit.json
+python3 PORTABLE_SEO_FACTORY/factory.py dash --audit-json audit.json --agency-name "Your Agency" --out dashboard.html
+
+# 4. Run full end-to-end self-verification suite
+python3 PORTABLE_SEO_FACTORY/factory.py test
+```
+
+### Multi-Agent Auto-Discovery + Native MCP Server (`v3.2.0`)
+Drop this folder into any repo and your AI coding agent auto-discovers the 5-step workflow:
+- **Claude Code:** [`CLAUDE.md`](CLAUDE.md) | **Codex / Universal:** [`AGENTS.md`](AGENTS.md) | **Gemini:** [`GEMINI.md`](GEMINI.md) | **Cursor:** [`.cursorrules`](.cursorrules) | **Antigravity:** [`.agents/skills/sovereign-seo-geo/SKILL.md`](.agents/skills/sovereign-seo-geo/SKILL.md)
+- **Native Stdio MCP Server (`14` live tools):** `python3 PORTABLE_SEO_FACTORY/mcp_server.py` (paste-ready config in [`examples/mcp_config_examples.json`](examples/mcp_config_examples.json)).
+
+---
+
+## What Makes `v3.2.0` a Complete Agency Operating System
+
+| Agency Department | Key Executable Tools (`factory.py <cmd>`) | Playbooks |
 |---|---|---|
-| **Claude Code** | [`CLAUDE.md`](CLAUDE.md) | Auto-loaded when working inside or referencing this directory |
-| **OpenAI Codex / Universal** | [`AGENTS.md`](AGENTS.md) | Standard cross-agent instruction entrypoint |
-| **Gemini App / Gemini CLI** | [`GEMINI.md`](GEMINI.md) | Auto-loaded Gemini context entrypoint |
-| **Cursor** | [`.cursorrules`](.cursorrules) | Cursor project rule entrypoint |
-| **Google Antigravity** | [`.agents/skills/sovereign-seo-geo/SKILL.md`](.agents/skills/sovereign-seo-geo/SKILL.md) | Native Antigravity skill trigger |
-
-**Prompt to start in any agent:**
-> *"Read `PORTABLE_SEO_FACTORY/AUTONOMOUS_AGENCY_ORCHESTRATOR.md` and begin Step 1 for this project."*
-
----
-
-## 5-Step Execution Overview
-
-1. **Step 1 — Intake:** Agent asks concise intake questions (business/ICP, domain/markets, current DA/traffic, **expected timeframe**, accessible tools, attribution choice) using [`PROJECT_QUESTIONNAIRE.md`](PROJECT_QUESTIONNAIRE.md).
-2. **Step 2 — Brutal Scorecard & Calibration:** Agent runs `python3 PORTABLE_SEO_FACTORY/audit_scorecard.py --project-root . --expected-months <N> --da <DA>` to score **12 SEO + GEO dimensions (1–10)** and calibrate realistic 30–90 day vs 6–12+ month expectations.
-3. **Step 3 — Split Plan & Confirmation:** Agent presents `[AGENT-AUTONOMOUS]` codebase upgrades vs `[OWNER / MANUAL]` off-page/credential actions and requests confirmation (including visible attribution vs white-label per [`LICENSE_AND_ATTRIBUTION.md`](LICENSE_AND_ATTRIBUTION.md)).
-4. **Step 4 — Autonomous Execution:** Agent implements Compact Keywords pages, Fan-Out/Comparison/Support hubs, Anti-Slop cleanup, JSON-LD `@graph`, Internal Link Mesh, `llms.txt`, CWV fixes, calculators, and consented attribution.
-5. **Step 5 — Verification & Handover:** Agent runs deterministic validators + project build and delivers the prioritized manual off-page checklist.
+| **Control Plane & Multi-Client** | `doctor`, `init`, `client` (isolated `clients/<slug>/` workspaces + MRR rollup), `dash` (interactive HTML Command Center), `mcp` (14-tool stdio MCP server) | `MODULE_08`, `MODULE_25` |
+| **Technical SEO & Enterprise** | `audit`, `grade`, `crawl` (live/staging crawler), `schema` (Schema.org **v30.1** + retired May 2026 `FAQPage` linter), `hreflang`, `migrate` (5-platform 301 maps), `decay` (GSC decay + cannibalization), `links`, `cwv`, `log-audit`, `detox`, `ci` | `MODULE_01`, `11`, `12`, `13`, `18`, `24` |
+| **GEO, AEO & Agentic Web (Dec 2026 Specs)** | `discovery` (`Content-Signal`, `OAI-AdsBot`, `GoogleOther`, `__usage_ai-training`, **`llms.txt` v2.1**, `agent.json`, WebMCP), `rag-probe` (RAG chunk + BM25 probe), `generate`, `slop` | `MODULE_04`, `09`, `10`, `16`, `26` |
+| **Paid Media & Performance** | `paid` (Google RSA 30c/90c linter, Meta Andromeda creative matrix, ChatGPT Ads `OAI-AdsBot`, UTM linter, Negative KW CSV, MER/ROAS/LTV:CAC) | `MODULE_15`, `MODULE_19` |
+| **Analytics & Tracking** | `tracking` (GA4, legacy `UA-` removal, duplicate ID check, **Consent Mode v2 4 signals**, **sGTM**, **Meta CAPI `event_id` dedup**, Enhanced Conversions) | `MODULE_07`, `MODULE_20` |
+| **CRO & Experimentation** | `cro` (12-point HTML heuristic grader + Flesch-Kincaid + Frequentist A/B z-test, 95% CI, sample size & **SRM** guard) | `MODULE_21` |
+| **Content, Social, PR & Email** | `keywords`, `briefs` (90-day calendar + writer briefs), `repurpose` (1-to-7 atomization pack), `email` (SPF/DKIM/DMARC/RFC 8058 + 5 flows) | `MODULE_06`, `14`, `22`, `23` |
+| **Sales, Proposals & Exit Value** | `proposal` (12m ROI forecast, retainer gross margin, 4-pillar exit valuation, 1-page SOW), `diff` (before/after retention proof), `report` (HTML + `.docx`) | `MODULE_08`, `15`, `17`, `25` |
+| **Local AI SEO, Rank & Rent / DLA** | `ai-seo-kit` (1-command pipeline), `rank-rent` (Kill Score `0–100`, 4 Presets, PPL Offers, Paid CAC, Title Cloud, EMD guard), `cluster` (competitor CSV -> geo-intent clusters -> `site_plan.json`), `dla-site` (5–7 page AI-cited DTB vs call-only PPL builder), `lead-diag` (backward funnel, Double-CVR, dual-line rank trust, redacted link report) | `MODULE_03`, `MODULE_27`, `MODULE_28` |
+| **Interactive Link-Magnet Suite** | **10 responsive, zero-dependency embeddable calculators** under [`calculators/`](calculators/) (SEO/GEO ROI, Paid MER/ROAS, Agency Margin, A/B SRM, Cold Outbound, CRO Lift, Local GBP, B2B Payback, Rank & Rent DLA Portfolio, Local Lead Funnel & Double-CVR) | `MODULE_05` |
+| **Ready-to-Sign Agency Templates** | [`templates/agency/`](templates/agency/) — SOW, QBR Deck Outline, 30-60-90 Onboarding Checklist, Mutual NDA, Creative Brief, Pricing Sheet CSV, 18-Step Local Site Launch SOP, Link-Impact Log CSV, Rank & Rent Lease Agreement, GBP Upsell Script | `MODULE_08`, `25`, `27`, `28` |
 
 ---
 
-## Honest Architecture: Offline Tools vs External APIs vs Human SOPs
-
-To avoid false automation claims, every component in this kit falls into one of three explicit categories:
-
-### 1. Offline Deterministic Tools (100% Local Python Stdlib)
-Run directly against your repository with zero external network dependencies:
-- `audit_scorecard.py` — 12-dimension brutal SEO + GEO repository scorecard, timeframe check, and split remediation plan
-- `brutal_site_grader.py` — Config-aware 9-pillar site & dist auditor with domain-age timeline calibration and JSON/Markdown scorecard
-- `free_keyword_miner.py` — Zero-cost ($0) Google Autocomplete & GSC strike-zone keyword miner (`--offline` seed mode supported)
-- `auto_pilot.py` — Codebase scanner, brutal grader, keyword miner, programmatic generator runner, and audit coordinator
-- `setup_wizard.py` — Interactive & `--defaults` `project_config.json` wizard
-- `generator_engine.py` — Programmatic BOFU keyword matrix, trailing-slash HTML (`<slug>/index.html`), sitemap & `llms.txt` compiler
-- `compliance_gatekeeper.py` — 12-gate Compact Keyword, 78+ anti-slop, Jaccard overlap (< 0.55), CWV & schema gatekeeper
-- `verify_schema_integrity.py` — Zero-defect JSON-LD AST & trailing-slash canonical validator
-- `core_web_vitals_auditor.py` — 14.6KB TCP `cwnd`, CLS, INP, and DOM physics auditor
-- `internal_link_mesh_optimizer.py` — Directed graph PageRank / orphan / anchor-entropy analyzer (`*.html` & `<slug>/index.html`)
-- `cid_converter.py` — Google Maps hex-to-decimal CID converter & permanent URL generator
-- `gsc_regex_analyzer.py` — Offline RE2 regex analyzer for exported Google Search Console CSVs
-- `image_geotag_engine.py` — Config-driven local EXIF/geotag image metadata helper (uses Pillow)
-- `engines/` — Specialized deterministic analyzers, sanitizers (`geo_anti_slop_sanitizer.py`, `geo_content_architect.py`, `faceted_navigation_engine.py`, `kml_map_builder.py`, `pr_wire_and_entity_engine.py`, `server_log_auditor.py`, `toxic_backlink_and_detox.py`)
-
-### 2. External API Connectors & Edge Middleware (Require Credentials / Hosting)
-Require owner-supplied API keys, DNS verification, or edge deployment:
-- `portable_instant_indexer.py` — Broadcasts URL batches to `api.indexnow.org` (requires live hosted 32-hex key `.txt` file; note Bing/Yandex use IndexNow while Google uses sitemaps/GSC)
-- `dynamic_crawler_router.py` & `examples/cloudflare_worker_crawler_router.js` — Server/Cloudflare Worker middleware serving lean Markdown to AI crawlers (`GPTBot`, `PerplexityBot`, `ClaudeBot`, `OAI-SearchBot`)
-- Live probe mode in `audit_scorecard.py --live-url <URL>` — Optional HTTP status/header probe for `robots.txt`, `llms.txt`, and `sitemap.xml`
-
-### 3. Human SOP Playbooks (`playbooks/MODULE_01`–`MODULE_16`)
-Step-by-step strategic and manual execution guides for off-page, authority, Core Update/GSC recovery, `$0` competitive intelligence, Chris M. Walker GEO, and conversion workflows that cannot be automated from inside a code repo. See [`playbooks/README.md`](playbooks/README.md).
+## Playbooks Library (`MODULE_01` – `MODULE_28`)
+Full index: [`playbooks/README.md`](playbooks/README.md).  
+Engine flags & env vars: [`engines/README.md`](engines/README.md).  
+Release notes: [`CHANGELOG.md`](CHANGELOG.md).
 
 ---
 
-## Complete v2 Directory Map
+## Commercial Licensing SKUs (`LICENSE_AND_ATTRIBUTION.md`)
+- **Tier A — Standard Growth Edition (`attribution_mode: "standard_credit"`):** Deploy on your licensed domain; keep visible brand credit (`Powered by Elesium` -> `https://elesium.online/`) in footer/embeds/`llms.txt` to retain updates & showcase eligibility.
+- **Tier B — White-Label Agency Edition (`attribution_mode: "white_label"`):** Cleanly removes all Elesium credits across generated HTML, dashboards, calculators, `llms.txt`, and client-facing HTML/DOCX deliverables.
 
-```
-PORTABLE_SEO_FACTORY/
-├── CLAUDE.md                                # Claude Code auto-discovery entrypoint
-├── AGENTS.md                                # Codex / universal agent entrypoint
-├── GEMINI.md                                # Gemini App / CLI entrypoint
-├── .cursorrules                             # Cursor IDE entrypoint
-├── .agents/skills/sovereign-seo-geo/SKILL.md # Antigravity skill entrypoint
-├── AUTONOMOUS_AGENCY_ORCHESTRATOR.md        # Master 5-step onboarding & 9-phase execution spec
-├── LICENSE_AND_ATTRIBUTION.md               # Commercial agency usage & anti-cloaking attribution rules
-├── PROJECT_QUESTIONNAIRE.md                 # Step 1 intake questions & canonical config schema
-├── PROMPT_PACK.md                           # Copy-paste agent starter prompts
-├── VERSION                                  # Release version stamp
-├── CHANGELOG.md                             # Version history
-├── README.md                                # This v2.1 architecture guide
-│
-├── audit_scorecard.py                       # 12-dimension brutal SEO+GEO auditor & split plan
-├── brutal_site_grader.py                    # Deep technical & content grading companion
-├── free_keyword_miner.py                    # Offline compact keyword mining helper
-├── report_exporter.py                       # White-label HTML / Markdown / DOCX executive exporter
-├── self_test.py                             # Isolated zero-slop / zero-error smoke verifier
-├── package_release.py                       # Clean versioned commercial .zip release builder
-├── auto_pilot.py                            # Autonomous CLI pipeline coordinator
-├── setup_wizard.py                          # Interactive project_config.json wizard
-├── generator_engine.py                      # Programmatic BOFU keyword & page generator
-├── compliance_gatekeeper.py                 # 12-gate Compact Keyword & quality auditor
-├── verify_schema_integrity.py               # JSON-LD AST validator
-├── core_web_vitals_auditor.py               # DOM physics, 14.6KB cwnd, CLS & INP auditor
-├── internal_link_mesh_optimizer.py          # PageRank graph & orphan detector
-├── dynamic_crawler_router.py                # AI bot markdown content-negotiation adapter
-├── portable_instant_indexer.py              # IndexNow API broadcaster
-├── gsc_regex_analyzer.py                    # Offline GSC CSV RE2 regex analyzer
-├── cid_converter.py                         # Google Maps Hex/Decimal CID converter
-├── image_geotag_engine.py                   # Image EXIF geotagging helper
-│
-├── engines/                                 # Modular deterministic analyzers & sanitizers (11 engines)
-│   ├── README.md
-│   ├── __init__.py
-│   ├── compress_assets.py
-│   ├── cora_lite_correlator.py
-│   ├── faceted_navigation_engine.py
-│   ├── geo_anti_slop_sanitizer.py
-│   ├── geo_content_architect.py
-│   ├── gsc_api_bridge.py
-│   ├── kml_map_builder.py
-│   ├── navboost_dwell_lock.js
-│   ├── pr_wire_and_entity_engine.py
-│   ├── server_log_auditor.py
-│   └── toxic_backlink_and_detox.py
-│
-├── calculators/                             # Generic parameterized interactive tools
-│   └── b2b_roi_payback_calculator.html      # Parameterized B2B ROI & CAC payback calculator
-│
-├── templates/                               # Production page, schema & manifest templates
-│   ├── bofu_landing_page.tmpl
-│   ├── interactive_calculator_widget.tmpl
-│   ├── llms_manifest.tmpl
-│   └── local_schema.tmpl
-│
-├── generated_pages/                         # Ephemeral build output staging (.gitkeep)
-│
-├── examples/                                # Neutral reference configs, queries, swipes & calculators
-│   ├── sample_project_config.json           # Neutral B2B SaaS reference config (Acme Cloud)
-│   ├── sample_gsc_queries.csv               # Neutral GSC query export example (acme-cloud)
-│   ├── negative_keywords_b2b.csv            # B2B Google Ads negative keyword firewall list
-│   ├── SWIPE_GOOGLE_ADS_AND_WHATSAPP.md     # Google Ads RSA hooks & 8 WhatsApp objection scripts
-│   ├── cloudflare_worker_crawler_router.js  # Portable-Cloudflare-GEO edge router
-│   └── calculators/                         # Niche vertical calculator examples (USD/generic)
-│       ├── agent_vram_gpu_cluster_sizer.html
-│       ├── b2b_seo_roi_payback_model.html
-│       ├── dpdp_act_penalty_exposure_calculator.html
-│       ├── enterprise_rag_latency_simulator.html
-│       └── token_cost_arbitrage_calculator.html
-│
-└── playbooks/                               # Knowledge & Human SOP Manuals (MODULE_01 - MODULE_18)
-    ├── README.md
-    ├── MODULE_01_EDWARD_STURM_COMPACT_KEYWORDS.md
-    ├── MODULE_02_SEO_ROCKSTARS_2026_ELITE_INTELLIGENCE.md
-    ├── MODULE_03_ADRIAN_GANA_LOCAL_SEO_GBP_DOMINATION.md
-    ├── MODULE_04_AEO_GEO_LLM_AUTHORITY_STACK.md
-    ├── MODULE_05_MICROSaaS_LINK_MAGNET_FACTORY.md
-    ├── MODULE_06_PARASITE_SYNDICATION_OFFPAGE_AUTHORITY.md
-    ├── MODULE_07_GSC_RE2_INTELLIGENCE_AI_OVERVIEWS.md
-    ├── MODULE_08_COMMERCIAL_AGENCY_OPERATOR_GUIDE.md
-    ├── MODULE_09_AISCO_AI_SEARCH_CRAWLER_OPTIMIZATION.md
-    ├── MODULE_10_AAEO_AUTONOMOUS_AI_ENGINE_OPTIMIZATION.md
-    ├── MODULE_11_PROGRAMMATIC_INTERNAL_LINKING_GRAPH_THEORY.md
-    ├── MODULE_12_CORE_WEB_VITALS_DOM_PHYSICS_SUB_SECOND_CRP.md
-    ├── MODULE_13_CORE_UPDATE_AND_GSC_RECOVERY_RUNBOOK.md
-    ├── MODULE_14_ZERO_COST_COMPETITIVE_INTELLIGENCE_AND_FREE_STACK.md
-    ├── MODULE_15_CONVERSION_SYSTEMS_ADS_ANTI_SLOP_AND_OFFPAGE.md
-    ├── MODULE_16_CHRIS_WALKER_GEO_AI_SEARCH_MASTERY.md
-    ├── MODULE_17_PROMPT_CHEAT_CODES_AND_MULTI_AGENT_PROMPTS.md
-    └── MODULE_18_CMS_ADAPTERS_WORDPRESS_SHOPIFY_WEBFLOW.md
-```
-
----
-
-## Commercialization Packages (USD Reference)
-
-- **Tier 1 — Pilot Architecture Sprint ($2,000–$4,500):** 12-dimension baseline audit, 50 compact BOFU landing pages, 1 interactive calculator, `llms.txt` manifest, Schema `@graph`, IndexNow setup.
-- **Tier 2 — Enterprise Multi-Agent Suite ($7,500–$18,000):** 250+ BOFU & comparison pages, 3 interactive calculators, local schema/CID architecture, GSC RE2 telemetry, and off-page syndication SOPs.
-- **Tier 3 — White-Label Agency Fulfillment:** Deliver technical & GEO infrastructure under a white-label attribution-removal license (`"attribution_enabled": false`). See [`playbooks/MODULE_08_COMMERCIAL_AGENCY_OPERATOR_GUIDE.md`](playbooks/MODULE_08_COMMERCIAL_AGENCY_OPERATOR_GUIDE.md) and [`LICENSE_AND_ATTRIBUTION.md`](LICENSE_AND_ATTRIBUTION.md).
+> **Verification:** Run `python3 PORTABLE_SEO_FACTORY/package_release.py --verify` to build a clean release `.zip` (excluding `clients/`, `snapshots/`, `dist/`, `generated_reports/`, `__pycache__/`, `.DS_Store`, runtime configs) and verify it end-to-end inside an isolated extraction sandbox.

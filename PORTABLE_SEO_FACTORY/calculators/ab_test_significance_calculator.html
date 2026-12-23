@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>A/B Test Statistical Significance &amp; SRM Calculator</title>
+<style>
+:root{--bg:#090d16;--card:#111827;--line:#1e293b;--accent:#38bdf8;--ok:#10b981;--bad:#ef4444;--ink:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:740px;width:100%;padding:28px}
+h1{font-size:21px;margin-bottom:4px}.sub{color:var(--muted);font-size:13px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:18px}
+label{font-size:12px;color:var(--muted);display:block}input{width:100%;margin-top:6px;padding:10px;border-radius:8px;border:1px solid var(--line);background:#0c121e;color:#fff;font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat{background:#0c121e;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.k{font-size:11px;text-transform:uppercase;color:var(--muted)}.v{font-size:22px;font-weight:800;margin-top:6px}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}@media(max-width:600px){.inputs,.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>A/B Test Significance &amp; SRM Checker</h1>
+  <p class="sub">Two-proportion z-test with automatic Sample Ratio Mismatch (SRM) guard.</p>
+  <div class="inputs">
+    <label>Control Visitors<input id="cv" type="number" min="1" value="5000"></label>
+    <label>Control Conversions<input id="cc" type="number" min="0" value="125"></label>
+    <label>Variant Visitors<input id="tv" type="number" min="1" value="5000"></label>
+    <label>Variant Conversions<input id="tc" type="number" min="0" value="170"></label>
+  </div>
+  <div class="grid">
+    <div class="stat"><div class="k">Relative Lift</div><div class="v" id="lift">-</div></div>
+    <div class="stat"><div class="k">p-value (two-sided)</div><div class="v" id="pv">-</div></div>
+    <div class="stat"><div class="k">Decision</div><div class="v" id="dec">-</div></div>
+  </div>
+  <div class="foot"><span id="srm">-</span><span><a href="https://elesium.online/" rel="noopener" target="_blank">Powered by Elesium</a></span></div>
+</div>
+<script>
+function erf(x){const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);const y=1-(((((1.061405429*t-1.453152027)*t)+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x);return s*y;}
+function calc(){
+  const n1=Math.max(1,+cv.value),x1=Math.max(0,+cc.value),n2=Math.max(1,+tv.value),x2=Math.max(0,+tc.value);
+  const p1=x1/n1,p2=x2/n2,pp=(x1+x2)/(n1+n2),se=Math.sqrt(pp*(1-pp)*(1/n1+1/n2));
+  const z=se>0?(p2-p1)/se:0,p=2*(1-0.5*(1+erf(Math.abs(z)/Math.SQRT2)));
+  const exp=(n1+n2)/2,chi2=((n1-exp)**2+(n2-exp)**2)/exp,srm=chi2>10.83;
+  lift.textContent=(p1>0?((p2-p1)/p1*100).toFixed(1):'0.0')+'%';
+  pv.textContent=p.toFixed(4);
+  if(srm){dec.textContent='SRM INVALID';dec.style.color='#ef4444';}
+  else if(p<0.05&&p2>p1){dec.textContent='SHIP VARIANT';dec.style.color='#10b981';}
+  else if(p<0.05&&p2<p1){dec.textContent='KEEP CONTROL';dec.style.color='#ef4444';}
+  else{dec.textContent='INCONCLUSIVE';dec.style.color='#f59e0b';}
+  srmEl=document.getElementById('srm');srmEl.textContent=srm?'Warning: Sample Ratio Mismatch detected (check split/tracking).':'Split integrity OK (no SRM detected).';
+}
+['cv','cc','tv','tc'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script>
+</body></html>

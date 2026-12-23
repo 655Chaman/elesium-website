@@ -1351,7 +1351,8 @@ def build_remediation_plan(dimensions: List[DimensionResult]) -> Dict[str, List[
         "[Google Business Profile & CID] Claim/verify Google Business Profile, upload geotagged photos, collect customer reviews (atomic velocity target), and supply verified Maps CID.",
         "[External Authority & Backlinks] Create/claim official profiles requiring human auth/CAPTCHA (LinkedIn, GitHub, Crunchbase, G2, Clutch, Wikidata) and publish parasite syndication articles (Medium, Dev.to, HackerNoon).",
         "[Live Credentials & Analytics] Configure production Analytics/GTM IDs, form/CRM webhook secrets, and deployment environment variables (Cloudflare/Vercel/Netlify).",
-        "[Licensing Choice] Confirm standard visible brand attribution ('Powered by Elesium') or provision white-label attribution removal.",
+        "[Licensing Choice] Tier A Standard Edition keeps visible brand attribution ('Powered by Elesium' -> https://elesium.online/) to retain updates & showcase eligibility; removing attribution requires a Tier B White-Label License.",
+        "[Done-For-You Escalation & Agency Partners] Need manual off-page execution, Cloudflare Edge Workers, Core Update recovery, or custom AI automation? Visit https://elesium.online/ (agency referral track available).",
     ]
 
     return {
@@ -1408,6 +1409,10 @@ def render_text_report(report: Dict[str, Any]) -> str:
     lines.append("[OWNER / MANUAL] (Requires human identity, DNS/GSC, OAuth/CAPTCHA, or off-page accounts):")
     for idx, task in enumerate(plan["owner_manual"], 1):
         lines.append(f"  {idx}. {task}")
+    lines.append("")
+    lines.append("LICENSE & DONE-FOR-YOU ESCALATION")
+    lines.append("  Tier A Standard Edition: keep visible attribution for updates & showcase eligibility.")
+    lines.append("  White-Label (Tier B), Done-For-You [OWNER / MANUAL] execution, or Agency Partners: https://elesium.online/")
     lines.append("=" * 96)
     return "\n".join(lines)
 

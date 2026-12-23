@@ -1,0 +1,78 @@
+{
+  "brand_name": "Austin Plumbing Experts",
+  "domain_url": "https://austinplumbingexperts.example",
+  "city": "Austin, TX",
+  "niche": "plumbing",
+  "primary_keyword": "plumbing company austin",
+  "tracking_phone": "+1-512-555-0199",
+  "contact_email": "dispatch@austinplumbingexperts.example",
+  "strategy": "DTB",
+  "license_number": "TX-PLM-000000",
+  "license_registry_url": "https://tsbpe.texas.gov/",
+  "attribution_mode": "standard_credit",
+  "home_page": {
+    "meta_title": "Plumbing Company Austin | Contractor & Repairs",
+    "meta_description": "Austin Plumbing Experts handles leaks, water heaters, drains, and sewer lines across Austin, TX with upfront written quotes.",
+    "h1": "Plumbing Company Austin",
+    "answer_capsule": "Austin Plumbing Experts handles residential and commercial plumbing repairs across Austin, TX, from hidden leaks and clogged mainlines to failed water heaters. You get a real person on dispatch, upfront written pricing before tools come out, and clean work areas afterward. Call +1-512-555-0199 to book a visit.",
+    "highlights": [
+      "Same-day leak tracing, pipe repair, and fixture replacements",
+      "Gas, electric, and tankless water heater troubleshooting and swaps",
+      "Drain clearing, hydro jetting, and fiber-optic sewer camera checks",
+      "Written quotes approved before any repair work starts"
+    ],
+    "process_steps": [
+      { "title": "Call Dispatch", "detail": "Share what stopped working or where water is leaking at +1-512-555-0199." },
+      { "title": "Diagnose & Quote", "detail": "A licensed tech inspects the issue and gives you clear written options." },
+      { "title": "Repair & Verify", "detail": "We complete the fix, pressure-test the line, and clean up the site." }
+    ],
+    "faqs": [
+      { "q": "How fast can a plumber reach my property in Austin, TX?", "a": "Urgent leaks and backed-up mainlines get priority same-day routing. Routine installs usually book within 24 to 48 hours." },
+      { "q": "Do I see the price before repairs begin?", "a": "Yes. Once we inspect the line, we walk you through the exact repair scope and price before starting any billable work." }
+    ]
+  },
+  "subpages": [
+    {
+      "slug": "water-heater-repair",
+      "nav_label": "Water Heaters",
+      "meta_title": "Water Heater Repair Austin | Tank & Tankless",
+      "meta_description": "Gas, electric, and tankless water heater repair and replacement across Austin, TX with written pricing first.",
+      "h1": "Water Heater Repair in Austin",
+      "answer_capsule": "No hot water? Austin Plumbing Experts repairs and replaces gas, electric, and hybrid water heaters across Austin, TX. We check thermostats, elements, valves, and tank integrity first, never pushing a full replacement when a part fixes it. Reach dispatch at +1-512-555-0199.",
+      "highlights": [
+        "Element, thermostat, thermocouple, and gas control valve replacement",
+        "Anode rod inspection and sediment flushing to extend tank life",
+        "Full tank swaps with expansion tanks, drip pans, and haul-away"
+      ],
+      "process_steps": [
+        { "title": "Call & Quick Triage", "detail": "Tell us the tank age, gas or electric setup, and whether water is leaking." },
+        { "title": "Diagnostic Visit", "detail": "We isolate the failing part or confirm tank corrosion and write a flat quote." },
+        { "title": "Fix & Pressure Test", "detail": "We finish the repair or swap, verify burner safety, and test hot water at the tap." }
+      ],
+      "faqs": [
+        { "q": "When should a leaking tank be replaced instead of repaired?", "a": "If water drips from the bottom seam of the steel tank itself, the glass lining has failed. Replacement is the only safe fix." }
+      ]
+    },
+    {
+      "slug": "drain-cleaning",
+      "nav_label": "Drain Cleaning",
+      "meta_title": "Drain Cleaning Austin | Hydro Jetting & Cameras",
+      "meta_description": "Clear clogged kitchen, bathroom, and mainline drains in Austin, TX using cabling and hydro jetting.",
+      "h1": "Drain Cleaning in Austin",
+      "answer_capsule": "Austin Plumbing Experts clears stubborn kitchen, bathroom, floor, and mainline drains throughout Austin, TX. Standing water backs up fast and chemical drain gels eat pipe seals, so we rely on mechanical cabling and hydro jetting instead. Call +1-512-555-0199 for dispatch.",
+      "highlights": [
+        "Kitchen grease, bathroom hair, and laundry lint blockage removal",
+        "Motorized auger cabling through cleanouts to protect finished sinks",
+        "High-pressure hydro jetting for recurring scale and root buildup"
+      ],
+      "process_steps": [
+        { "title": "Locate the Backup", "detail": "Tell us which fixtures drain slowly or gurgle when another faucet runs." },
+        { "title": "Clear the Line", "detail": "We pull the cleanout cap and match cable size or jet pressure to your pipe." },
+        { "title": "Confirm Flow", "detail": "We run multiple fixtures together to verify the blockage is gone." }
+      ],
+      "faqs": [
+        { "q": "Why do store-bought drain liquids keep failing?", "a": "Caustic gels sit inside the trap, soften only part of a clog, and generate heat that can warp PVC or weaken older cast iron joints." }
+      ]
+    }
+  ]
+}

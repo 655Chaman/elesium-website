@@ -167,6 +167,8 @@ def build_default_config():
         "estimated_da": 20,
         "attribution_enabled": True,
         "attribution_mode": "standard_credit",
+        "attribution_text": "SEO & GEO Infrastructure by Elesium",
+        "attribution_url": "https://elesium.online",
         "frontend_framework": "nextjs",
         "dist_dir": "dist",
         "locations": [],
@@ -251,7 +253,10 @@ def interactive_wizard():
             validator=validate_da,
         )
     )
-    attr_raw = ask_question("18. Include attribution colophon in generated footers? (y/n)", default="y").lower()
+    attr_raw = ask_question(
+        "18. Enable visible Elesium attribution? ('y' for Tier A Standard Edition updates & showcase eligibility; 'n' ONLY for Tier B White-Label License)",
+        default="y",
+    ).lower()
     attribution_enabled = attr_raw in ("y", "yes", "true", "1")
 
     print("\nStep 5: Technical Stack & Distribution Paths")
@@ -297,6 +302,8 @@ def interactive_wizard():
         "estimated_da": estimated_da,
         "attribution_enabled": attribution_enabled,
         "attribution_mode": "standard_credit" if attribution_enabled else "white_label",
+        "attribution_text": "SEO & GEO Infrastructure by Elesium" if attribution_enabled else "",
+        "attribution_url": "https://elesium.online" if attribution_enabled else "",
         "frontend_framework": frontend_framework,
         "dist_dir": dist_dir,
         "locations": [],

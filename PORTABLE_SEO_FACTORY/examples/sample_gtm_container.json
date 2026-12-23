@@ -1,0 +1,12 @@
+{
+  "containerVersion": {
+    "tag": [
+      { "name": "Consent Mode v2 Init", "type": "cvt_consent_init", "parameter": [{ "key": "ad_storage", "value": "denied" }, { "key": "analytics_storage", "value": "denied" }, { "key": "ad_user_data", "value": "denied" }, { "key": "ad_personalization", "value": "denied" }] },
+      { "name": "GA4 Configuration", "type": "gaawc", "parameter": [{ "key": "measurementId", "value": "G-EXAMPLE123" }, { "key": "server_container_url", "value": "https://metrics.acme-cloud.example" }] },
+      { "name": "Google Ads Enhanced Conversions", "type": "awct", "parameter": [{ "key": "allow_enhanced_conversions", "value": "true" }] },
+      { "name": "Meta Pixel + CAPI Event", "type": "html", "parameter": [{ "key": "html", "value": "fbq('track','Lead',{}, {eventID: '{{Event ID}}'});" }] }
+    ],
+    "trigger": [{ "name": "All Pages", "type": "PAGEVIEW" }],
+    "variable": [{ "name": "Event ID", "type": "jsm" }]
+  }
+}

@@ -38,7 +38,7 @@ except ImportError:
 BASE_DIR = Path(__file__).resolve().parent
 
 
-def scorecard_json_to_markdown(data: Dict[str, Any]) -> str:
+def scorecard_json_to_markdown(data: Dict[str, Any], allow_vendor_lines: bool = True) -> str:
     """Normalizes JSON output from `audit_scorecard.py` or `brutal_site_grader.py` into clean Markdown."""
     if "dimensions" in data and "overall_score" in data:
         meta = data.get("meta", {})
@@ -71,6 +71,8 @@ def scorecard_json_to_markdown(data: Dict[str, Any]) -> str:
                 lines.append(f"- `[AGENT]` {item}")
             lines.extend(["", "## Owner / Founder Manual Actions"])
             for item in plan.get("owner_manual", []):
+                if not allow_vendor_lines and "elesium" in item.lower():
+                    continue
                 lines.append(f"- `[MANUAL]` {item}")
         return "\n".join(lines) + "\n"
 
@@ -390,12 +392,6 @@ def main() -> None:
         print(f"[ERROR] Provide valid --input file (not found: {args.input})", file=sys.stderr)
         sys.exit(1)
 
-    raw = args.input.read_text(encoding="utf-8", errors="replace")
-    if args.input.suffix.lower() == ".json":
-        md_text = scorecard_json_to_markdown(json.loads(raw))
-    else:
-        md_text = raw
-
     show_credit = not args.white_label
     if args.config.exists() and not args.white_label:
         try:
@@ -404,6 +400,14 @@ def main() -> None:
                 show_credit = False
         except Exception:
             pass
+
+    raw = args.input.read_text(encoding="utf-8", errors="replace")
+    if args.input.suffix.lower() == ".json":
+        md_text = scorecard_json_to_markdown(json.loads(raw), allow_vendor_lines=show_credit)
+    else:
+        md_text = "\n".join(
+            ln for ln in raw.splitlines() if show_credit or "elesium" not in ln.lower()
+        ) + "\n"
 
     out_html = args.out_html or args.input.with_suffix(".html")
     out_docx = args.out_docx or args.input.with_suffix(".docx")

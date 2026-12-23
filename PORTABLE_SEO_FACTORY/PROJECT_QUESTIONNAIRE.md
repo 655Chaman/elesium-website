@@ -10,7 +10,7 @@ Never invent metrics, certifications, client review ratings, or external profile
 2. **Domain, Markets & Currency:** What is the canonical production domain, target geographic market (`geo_focus`), and billing currency (`USD`, `EUR`, `GBP`, etc.)?
 3. **Current Domain Authority & Baseline Traffic:** What is the estimated current DR/DA (e.g., `5` for new domains) and approximate monthly organic traffic?
 4. **Expected Timeframe (Months):** Within how many months does the owner expect measurable rankings or pipeline impact (used by `audit_scorecard.py --expected-months <N> --da <DA>`)?
-5. **Accessible Tools, Hosting & Attribution Choice:** Which deployment/analytics tools are available (Next.js/Vite/Astro, Cloudflare/Vercel, GSC, IndexNow), and is this deployment using standard attribution (`attribution_enabled: true`) or a white-label license?
+5. **Accessible Tools, Hosting & License Tier:** Which deployment/analytics tools are available (Next.js/Vite/Astro/WordPress/Shopify/Webflow, Cloudflare/Vercel, GSC, IndexNow), and does this project use **Tier A Standard Edition** (`attribution_enabled: true`, keeps visible `https://elesium.online/` credit for updates & showcase eligibility) or a **Tier B White-Label Agency License** (`attribution_enabled: false`)?
 
 ## Canonical `project_config.json` Schema
 

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Paid Media ROAS, MER &amp; LTV:CAC Calculator</title>
+<style>
+:root{--bg:#090d16;--card:#111827;--line:#1e293b;--accent:#38bdf8;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--ink:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:740px;width:100%;padding:28px}
+h1{font-size:21px;margin-bottom:4px}.sub{color:var(--muted);font-size:13px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sl{margin-bottom:14px}.row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+.stat{background:#0c121e;border:1px solid var(--line);border-radius:12px;padding:14px;text-align:center}
+.k{font-size:10px;text-transform:uppercase;color:var(--muted)}.v{font-size:22px;font-weight:800;margin-top:6px}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}@media(max-width:640px){.grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Paid Media Break-Even ROAS, MER &amp; LTV:CAC</h1>
+  <p class="sub">Stop scaling unprofitable ad spend using platform-reported ROAS alone.</p>
+  <div class="sl"><div class="row"><span>Gross Margin (%)</span><span id="mD">65%</span></div><input id="m" type="range" min="15" max="95" step="1" value="65"></div>
+  <div class="sl"><div class="row"><span>Monthly Ad Spend ($)</span><span id="sD">$25,000</span></div><input id="s" type="range" min="1000" max="200000" step="1000" value="25000"></div>
+  <div class="sl"><div class="row"><span>Total Monthly Revenue ($)</span><span id="rD">$105,000</span></div><input id="r" type="range" min="5000" max="1000000" step="5000" value="105000"></div>
+  <div class="sl"><div class="row"><span>Customer LTV ($)</span><span id="lD">$1,800</span></div><input id="l" type="range" min="100" max="20000" step="100" value="1800"></div>
+  <div class="sl"><div class="row"><span>New Customers Acquired / Mo</span><span id="nD">50</span></div><input id="n" type="range" min="1" max="1000" step="1" value="50"></div>
+  <div class="grid">
+    <div class="stat"><div class="k">Break-Even ROAS</div><div class="v" id="be">-</div></div>
+    <div class="stat"><div class="k">Blended MER</div><div class="v" id="mer">-</div></div>
+    <div class="stat"><div class="k">Actual CAC</div><div class="v" id="cac">-</div></div>
+    <div class="stat"><div class="k">LTV : CAC</div><div class="v" id="ratio">-</div></div>
+  </div>
+  <div class="foot"><span id="verdict">-</span><span><a href="https://elesium.online/" rel="noopener" target="_blank">Powered by Elesium</a></span></div>
+</div>
+<script>
+function calc(){
+  const M=+m.value/100,S=+s.value,R=+r.value,L=+l.value,N=+n.value;
+  mD.textContent=Math.round(M*100)+'%';sD.textContent='$'+S.toLocaleString();rD.textContent='$'+R.toLocaleString();lD.textContent='$'+L.toLocaleString();nD.textContent=N;
+  const beR=1/M,merR=R/S,cacV=S/N,ltvC=L/cacV;
+  be.textContent=beR.toFixed(2)+'x';mer.textContent=merR.toFixed(2)+'x';cac.textContent='$'+Math.round(cacV).toLocaleString();ratio.textContent=ltvC.toFixed(2)+':1';
+  ratio.style.color=ltvC>=3?'#10b981':(ltvC>=2?'#f59e0b':'#ef4444');
+  verdict.textContent=ltvC<1?'CRITICAL: Losing money per customer.':(ltvC<2?'FRAGILE: Improve CVR or margins.':(ltvC<=4.5?'HEALTHY: Ready for disciplined scaling.':'STRONG: Room to invest more aggressively.'));
+}
+['m','s','r','l','n'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script>
+</body></html>

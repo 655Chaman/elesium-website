@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "portable-seo-geo-factory": {
+      "command": "python3",
+      "args": ["/ABS/PATH/TO/PORTABLE_SEO_FACTORY/mcp_server.py"],
+      "description": "Zero-dependency local MCP server exposing 14 SEO, GEO, AI Local SEO, Cluster Planner, Lead Funnel Diagnostics, Schema v30.1, Tracking, Paid Media, CRO, Email & ROI tools."
+    }
+  }
+}

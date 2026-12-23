@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Landing Page CRO Lift Impact Calculator</title>
+<style>
+:root{--bg:#090d16;--card:#111827;--line:#1e293b;--accent:#38bdf8;--ok:#10b981;--ink:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:740px;width:100%;padding:28px}
+h1{font-size:21px;margin-bottom:4px}.sub{color:var(--muted);font-size:13px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sl{margin-bottom:14px}.row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:#0c121e;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.k{font-size:11px;text-transform:uppercase;color:var(--muted)}.v{font-size:24px;font-weight:800;margin-top:6px}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Landing Page CRO Revenue Lift Calculator</h1>
+  <p class="sub">See the compounding profit of lifting conversion rate without buying a single extra click.</p>
+  <div class="sl"><div class="row"><span>Monthly Landing Page Visitors</span><span id="vD">20,000</span></div><input id="v" type="range" min="1000" max="250000" step="1000" value="20000"></div>
+  <div class="sl"><div class="row"><span>Current CVR (%)</span><span id="c1D">1.8%</span></div><input id="c1" type="range" min="0.2" max="10" step="0.1" value="1.8"></div>
+  <div class="sl"><div class="row"><span>Target Post-CRO CVR (%)</span><span id="c2D">2.8%</span></div><input id="c2" type="range" min="0.3" max="15" step="0.1" value="2.8"></div>
+  <div class="sl"><div class="row"><span>Average Order / Lead Value ($)</span><span id="aD">$250</span></div><input id="a" type="range" min="25" max="10000" step="25" value="250"></div>
+  <div class="grid">
+    <div class="stat"><div class="k">Extra Conversions / Mo</div><div class="v" id="ec">-</div></div>
+    <div class="stat"><div class="k">Extra Revenue / Mo</div><div class="v" id="em">-</div></div>
+    <div class="stat"><div class="k">Extra Annual Revenue</div><div class="v" style="color:var(--ok)" id="ey">-</div></div>
+  </div>
+  <div class="foot"><span>Equivalent free traffic multiplier: <strong id="eq">-</strong></span><span><a href="https://elesium.online/" rel="noopener" target="_blank">Powered by Elesium</a></span></div>
+</div>
+<script>
+function calc(){
+  const V=+v.value,C1=+c1.value/100,C2=Math.max(C1,+c2.value/100),A=+a.value;
+  vD.textContent=V.toLocaleString();c1D.textContent=(C1*100).toFixed(1)+'%';c2D.textContent=(C2*100).toFixed(1)+'%';aD.textContent='$'+A.toLocaleString();
+  const extra=V*(C2-C1),rev=extra*A;
+  ec.textContent='+'+Math.round(extra).toLocaleString();em.textContent='+$'+Math.round(rev).toLocaleString();ey.textContent='+$'+Math.round(rev*12).toLocaleString();
+  eq.textContent=(C2/C1).toFixed(2)+'x';
+}
+['v','c1','c2','a'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script>
+</body></html>

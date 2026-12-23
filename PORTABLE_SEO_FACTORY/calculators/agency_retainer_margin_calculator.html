@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Agency Retainer Margin &amp; Pod Capacity Calculator</title>
+<style>
+:root{--bg:#090d16;--card:#111827;--line:#1e293b;--accent:#38bdf8;--ok:#10b981;--warn:#f59e0b;--bad:#ef4444;--ink:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:740px;width:100%;padding:28px}
+h1{font-size:21px;margin-bottom:4px}.sub{color:var(--muted);font-size:13px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sl{margin-bottom:14px}.row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:#0c121e;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.k{font-size:11px;text-transform:uppercase;color:var(--muted)}.v{font-size:24px;font-weight:800;margin-top:6px}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Agency Retainer Gross Margin Calculator</h1>
+  <p class="sub">Protect the 55%–65%+ gross margin target across every client pod.</p>
+  <div class="sl"><div class="row"><span>Monthly Retainer Fee ($)</span><span id="fD">$4,500</span></div><input id="f" type="range" min="1000" max="25000" step="250" value="4500"></div>
+  <div class="sl"><div class="row"><span>Delivery Hours / Month</span><span id="hD">24 hrs</span></div><input id="h" type="range" min="5" max="120" step="1" value="24"></div>
+  <div class="sl"><div class="row"><span>Blended Delivery Hourly Cost ($)</span><span id="cD">$60/hr</span></div><input id="c" type="range" min="15" max="200" step="5" value="60"></div>
+  <div class="sl"><div class="row"><span>Software / Data Cost / Client ($)</span><span id="tD">$150</span></div><input id="t" type="range" min="0" max="2000" step="25" value="150"></div>
+  <div class="grid">
+    <div class="stat"><div class="k">Gross Profit / Mo</div><div class="v" id="gp">-</div></div>
+    <div class="stat"><div class="k">Gross Margin %</div><div class="v" id="gm">-</div></div>
+    <div class="stat"><div class="k">Min Fee for 60% GM</div><div class="v" id="minF">-</div></div>
+  </div>
+  <div class="foot"><span id="st">-</span><span><a href="https://elesium.online/" rel="noopener" target="_blank">Powered by Elesium</a></span></div>
+</div>
+<script>
+function calc(){
+  const F=+f.value,H=+h.value,C=+c.value,T=+t.value;
+  fD.textContent='$'+F.toLocaleString();hD.textContent=H+' hrs';cD.textContent='$'+C+'/hr';tD.textContent='$'+T;
+  const cogs=H*C+T,profit=F-cogs,pct=profit/F*100,minFee=cogs/.40;
+  gp.textContent='$'+Math.round(profit).toLocaleString();gm.textContent=pct.toFixed(1)+'%';minF.textContent='$'+Math.round(minFee).toLocaleString();
+  gm.style.color=pct>=60?'#10b981':(pct>=45?'#f59e0b':'#ef4444');
+  st.textContent=pct>=65?'ELITE agency margin.':(pct>=55?'HEALTHY retainer margin.':'THIN / UNDERPRICED — tighten scope or raise price.');
+}
+['f','h','c','t'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script>
+</body></html>

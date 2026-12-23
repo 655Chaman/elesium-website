@@ -1,0 +1,47 @@
+{
+  "brand_name": "Acme Cloud",
+  "core_offer": "14-Day Kubernetes FinOps Pilot",
+  "personas": ["VP of Engineering", "FinOps Lead", "CTO"],
+  "pain_points": ["idle EKS node spend", "unpredictable monthly cloud bills", "manual rightsizing spreadsheets"],
+  "unit_economics": {
+    "aov": 18000,
+    "gross_margin": 0.78,
+    "ltv": 54000,
+    "ad_spend": 15000,
+    "total_revenue": 72000,
+    "customers_acquired": 4,
+    "close_rate": 0.22
+  },
+  "google_rsas": [
+    {
+      "name": "K8s FinOps Core BOFU",
+      "target_url": "https://acme-cloud.example/solutions/kubernetes-finops/",
+      "display_paths": ["solutions", "k8s-finops"],
+      "headlines": [
+        "Kubernetes FinOps Platform",
+        "Cut Idle Cloud Spend Fast",
+        "14-Day Staging Pilot Sprint",
+        "Fixed-Fee Transparent Pricing",
+        "Zero Vendor Lock-In",
+        "Built For Platform Teams",
+        "Automated Node Rightsizing",
+        "Read-Only Shadow Mode First",
+        "Full Audit Logs Included",
+        "Acme Cloud Engineering"
+      ],
+      "descriptions": [
+        "Eliminate idle Kubernetes compute spend with deterministic rightsizing. See pricing.",
+        "Run in read-only shadow mode inside your VPC for 14 days before live cutover."
+      ]
+    }
+  ],
+  "utm_targets": [
+    {
+      "url": "https://acme-cloud.example/solutions/kubernetes-finops/",
+      "source": "google",
+      "medium": "cpc",
+      "campaign": "bofu_k8s_finops",
+      "content": "rsa_pilot_v1"
+    }
+  ]
+}

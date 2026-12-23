@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>SEO &amp; GEO 12-Month Revenue Forecaster</title>
+<style>
+:root{--bg:#090d16;--card:#111827;--line:#1e293b;--accent:#38bdf8;--ok:#10b981;--ink:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:740px;width:100%;padding:28px;box-shadow:0 20px 40px rgba(0,0,0,.4)}
+h1{font-size:21px;margin-bottom:4px}.sub{color:var(--muted);font-size:13px;margin-bottom:20px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sl{margin-bottom:14px}.row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:#0c121e;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.stat.hi{border-color:var(--accent)}.k{font-size:11px;text-transform:uppercase;color:var(--muted)}.v{font-size:24px;font-weight:800;margin-top:6px;color:#fff}
+.v.ok{color:var(--ok)}.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>SEO &amp; GEO 12-Month Revenue Forecaster</h1>
+  <p class="sub">Model Conservative, Base, and Aggressive organic + AI citation pipeline upside.</p>
+  <div class="sl"><div class="row"><span>Current Monthly Organic Visits</span><span id="vD">5,000</span></div><input id="v" type="range" min="500" max="100000" step="500" value="5000"></div>
+  <div class="sl"><div class="row"><span>Visitor-to-Lead CVR (%)</span><span id="cD">2.2%</span></div><input id="c" type="range" min="0.5" max="10" step="0.1" value="2.2"></div>
+  <div class="sl"><div class="row"><span>Lead-to-Deal Close Rate (%)</span><span id="wD">20%</span></div><input id="w" type="range" min="5" max="50" step="1" value="20"></div>
+  <div class="sl"><div class="row"><span>Average Deal Value / ACV ($)</span><span id="aD">$12,000</span></div><input id="a" type="range" min="500" max="100000" step="500" value="12000"></div>
+  <div class="sl"><div class="row"><span>Monthly Retainer Investment ($)</span><span id="rD">$4,500/mo</span></div><input id="r" type="range" min="1000" max="25000" step="500" value="4500"></div>
+  <div class="grid">
+    <div class="stat"><div class="k">Conservative (+35%)</div><div class="v" id="s1">-</div></div>
+    <div class="stat hi"><div class="k">Base Case (+110%)</div><div class="v ok" id="s2">-</div></div>
+    <div class="stat"><div class="k">Aggressive (+240%)</div><div class="v" id="s3">-</div></div>
+  </div>
+  <div class="foot"><span>Base 12m ROI Multiple: <strong id="roi" style="color:var(--ok)">-</strong></span><span><a href="https://elesium.online/" rel="noopener" target="_blank">Powered by Elesium</a></span></div>
+</div>
+<script>
+const fmt=n=>'$'+Math.round(n).toLocaleString();
+function calc(){
+  const V=+v.value,C=+c.value/100,W=+w.value/100,A=+a.value,R=+r.value*12;
+  vD.textContent=V.toLocaleString();cD.textContent=(C*100).toFixed(1)+'%';wD.textContent=Math.round(W*100)+'%';aD.textContent=fmt(A);rD.textContent=fmt(+r.value)+'/mo';
+  const baseRev=V*C*W*A*12;
+  const run=(tm,cm)=>Math.max(0,(V*(1+(tm-1)*.55))*(C*(1+(cm-1)*.65))*W*A*12-baseRev);
+  const c1=run(1.35,1.15),c2=run(2.10,1.35),c3=run(3.40,1.55);
+  s1.textContent=fmt(c1);s2.textContent=fmt(c2);s3.textContent=fmt(c3);roi.textContent=(c2/Math.max(R,1)).toFixed(2)+'x';
+}
+['v','c','w','a','r'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script>
+</body></html>

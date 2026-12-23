@@ -1,0 +1,48 @@
+{
+  "city": "Austin",
+  "title_cloud_phrases": [
+    { "keyword": "plumber austin", "volume": 2000, "intitle": 1200 },
+    { "keyword": "plumbing company austin", "volume": 1200, "intitle": 100 },
+    { "keyword": "austin plumbing contractor", "volume": 480, "intitle": 65 },
+    { "keyword": "emergency plumber near me", "volume": 4500, "intitle": 900 },
+    { "keyword": "plumber jobs austin", "volume": 320, "intitle": 40 }
+  ],
+  "candidates": [
+    {
+      "keyword": "plumbing company austin",
+      "city": "Austin",
+      "market_size": "metro",
+      "volume": 1200,
+      "cpc_usd": 38.5,
+      "advertiser_competition": 0.42,
+      "intitle_results": 100,
+      "emd_available": true,
+      "strategy": "DTB",
+      "ppl_offer_live": false,
+      "page1_results": [
+        { "domain": "yelp.com", "title": "Top 10 Plumbers in Austin", "da": 93, "page_links": 2 },
+        { "domain": "angi.com", "title": "Best Local Plumbers", "da": 89, "page_links": 1 },
+        { "domain": "bbb.org", "title": "Austin Plumbing Directory", "da": 91, "page_links": 0 },
+        { "domain": "acmehomefix.com", "title": "Acme Home Services", "da": 24, "page_links": 4 },
+        { "domain": "texashomes.example", "title": "Residential Repairs TX", "da": 19, "page_links": 2 }
+      ]
+    },
+    {
+      "keyword": "water damage restoration austin",
+      "city": "Austin",
+      "market_size": "metro",
+      "volume": 880,
+      "cpc_usd": 62.0,
+      "advertiser_competition": 0.55,
+      "intitle_results": 210,
+      "emd_available": false,
+      "strategy": "PPL",
+      "ppl_offer_live": true,
+      "ppl_payout_per_call": 275.0,
+      "page1_results": [
+        { "domain": "yellowpages.com", "title": "Water Cleanup Listings", "da": 86, "page_links": 1 },
+        { "domain": "thumbtack.com", "title": "Restoration Pros", "da": 84, "page_links": 3 }
+      ]
+    }
+  ]
+}

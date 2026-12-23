@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Local Lead Funnel &amp; Double-CVR Leverage Calculator</title>
+<style>
+:root{--bg:#090d16;--card:#111827;--line:#1e293b;--accent:#38bdf8;--ok:#10b981;--warn:#f59e0b;--ink:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:780px;width:100%;padding:28px}
+h1{font-size:21px;margin-bottom:4px}.sub{color:var(--muted);font-size:13px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sl{margin-bottom:14px}.row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
+.stat{background:#0c121e;border:1px solid var(--line);border-radius:12px;padding:15px;text-align:center}
+.k{font-size:10px;text-transform:uppercase;color:var(--muted);letter-spacing:.04em}.v{font-size:20px;font-weight:800;margin-top:6px}
+.callout{margin-top:16px;background:#0c121e;border:1px solid #0ea5e955;border-radius:12px;padding:14px;font-size:13px;color:var(--muted);line-height:1.5}
+.callout strong{color:var(--ink)}
+.foot{margin-top:16px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}@media(max-width:680px){.grid{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Local Lead Funnel &amp; Double-CVR Leverage Calculator</h1>
+  <p class="sub">Work backward from revenue: Traffic &rarr; Conversion Rate &rarr; Leads &rarr; Close Rate &rarr; Paid-Ads Equivalent Anchor.</p>
+  <div class="sl"><div class="row"><span>Monthly Local Visitors (Sessions)</span><span id="sD">250</span></div><input id="s" type="range" min="20" max="3000" step="10" value="250"></div>
+  <div class="sl"><div class="row"><span>Current Conversion Rate (Calls + Forms)</span><span id="cvD">8%</span></div><input id="cv" type="range" min="1" max="35" step="0.5" value="8"></div>
+  <div class="sl"><div class="row"><span>Lead-to-Booked-Job Close Rate</span><span id="clD">25%</span></div><input id="cl" type="range" min="5" max="70" step="1" value="25"></div>
+  <div class="sl"><div class="row"><span>Average Closed Job Value ($)</span><span id="jvD">$1,800</span></div><input id="jv" type="range" min="200" max="25000" step="100" value="1800"></div>
+  <div class="sl"><div class="row"><span>Google Ads CPC in Niche ($)</span><span id="cpD">$35</span></div><input id="cp" type="range" min="5" max="150" step="1" value="35"></div>
+  <div class="grid">
+    <div class="stat"><div class="k">Monthly Leads</div><div class="v" id="lOut">-</div></div>
+    <div class="stat"><div class="k">Monthly Revenue</div><div class="v" style="color:var(--ok)" id="rOut">-</div></div>
+    <div class="stat"><div class="k">2&times; CVR Revenue</div><div class="v" style="color:var(--accent)" id="dOut">-</div></div>
+    <div class="stat"><div class="k">Paid-Ads Cost / Job</div><div class="v" style="color:var(--warn)" id="pOut">-</div></div>
+  </div>
+  <div class="callout" id="note">Loading diagnostic...</div>
+  <div class="foot"><span>Paid traffic value saved/mo: <strong id="tv">-</strong></span><span><a href="https://elesium.online/" rel="noopener" target="_blank">Powered by Elesium</a></span></div>
+</div>
+<script>
+function fmt(n){return '$'+Math.round(n).toLocaleString();}
+function calc(){
+  const S=+s.value, CV=+cv.value/100, CL=+cl.value/100, JV=+jv.value, CP=+cp.value;
+  const leads=S*CV, jobs=leads*CL, rev=jobs*JV, rev2x=rev*2;
+  const paidCPL=CP/Math.max(0.01,CV), paidCAC=paidCPL/Math.max(0.01,CL);
+  sD.textContent=S.toLocaleString(); cvD.textContent=cv.value+'%'; clD.textContent=cl.value+'%';
+  jvD.textContent=fmt(JV); cpD.textContent=fmt(CP);
+  lOut.textContent=Math.round(leads); rOut.textContent=fmt(rev); dOut.textContent=fmt(rev2x); pOut.textContent=fmt(paidCAC);
+  tv.textContent=fmt(S*CP);
+  const rel=S<100?'<strong>Warning (&lt;100 sessions):</strong> sample is too small to trust CVR% — grow traffic past 100+ sessions before running CRO tests.':'<strong>Reliable sample (&ge;100 sessions):</strong> doubling CVR (e.g. sticky call bar + authentic crew photos + linked state license) adds <strong>'+fmt(rev)+'/mo</strong> with ZERO extra traffic.';
+  note.innerHTML=rel+' On Google Ads at '+fmt(CP)+' CPC, buying 1 lead costs ~<strong>'+fmt(paidCPL)+'</strong> and 1 booked job costs ~<strong>'+fmt(paidCAC)+'</strong>.';
+}
+['s','cv','cl','jv','cp'].forEach(id=>document.getElementById(id).addEventListener('input',calc)); calc();
+</script>
+</body></html>

@@ -567,7 +567,12 @@ def render_markdown_report(report: Dict[str, Any]) -> str:
     if str(report["attribution_mode"]).lower() != "white_label":
         lines.extend([
             "---",
-            "Transparency Note: `attribution_mode` is set to `standard_credit`. Generated footer attribution will visibly credit https://elesium.online/ unless switched to `white_label` in `project_config.json`.",
+            "License & Escalation Note: `attribution_mode` is set to `standard_credit` (Tier A Standard Edition — keeps visible attribution to https://elesium.online/ to retain updates & showcase eligibility; removing credit requires a Tier B White-Label License). For Done-For-You execution of `[MANUAL]` items, Cloudflare Workers, or partner referrals: https://elesium.online/",
+        ])
+    else:
+        lines.extend([
+            "---",
+            "White-Label Mode Active (`attribution_mode: white_label`): All client-facing outputs omit external credit.",
         ])
     return "\n".join(lines) + "\n"
 

@@ -24,9 +24,9 @@ from pathlib import Path
 from typing import List
 
 ROOT = Path(__file__).resolve().parent
-DEFAULT_VERSION = "v2.1.0"
+DEFAULT_VERSION = "v3.2.0"
 
-EXCLUDED_DIRS = {"__pycache__", ".pytest_cache", ".git", "dist", "generated_reports"}
+EXCLUDED_DIRS = {"__pycache__", ".pytest_cache", ".git", "dist", "generated_reports", "clients", "snapshots"}
 EXCLUDED_ROOT_FILES = {
     "project_config.json",
     "keywords_queue.json",
@@ -83,7 +83,7 @@ def verify_zip_archive(zip_path: Path) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Package PORTABLE_SEO_FACTORY into a clean commercial release zip.")
-    parser.add_argument("--version", default=DEFAULT_VERSION, help="Release tag (default: v2.1.0)")
+    parser.add_argument("--version", default=DEFAULT_VERSION, help="Release tag (default: v3.2.0)")
     parser.add_argument("--out", type=Path, default=None, help="Explicit output zip path")
     parser.add_argument("--dry-run", action="store_true", help="List included files without writing zip")
     parser.add_argument("--verify", action="store_true", help="Extract built zip to temp folder and run self_test.py")

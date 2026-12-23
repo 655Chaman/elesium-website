@@ -1,0 +1,38 @@
+[
+  {
+    "niche": "Water Damage",
+    "city": "Lawrenceville, GA",
+    "population": 30954,
+    "payout_type": "per_lead",
+    "payout_usd": 422.0,
+    "us_avg_payout_usd": 180.0,
+    "covered_zips": 6,
+    "total_zips": 6,
+    "competition_tier": "E",
+    "offer_live": true
+  },
+  {
+    "niche": "Water Damage",
+    "city": "Duluth, GA",
+    "population": 32426,
+    "payout_type": "per_call",
+    "payout_usd": 398.0,
+    "us_avg_payout_usd": 180.0,
+    "covered_zips": 5,
+    "total_zips": 5,
+    "competition_tier": "E",
+    "offer_live": true
+  },
+  {
+    "niche": "Roof Repair",
+    "city": "Small Valley, OH",
+    "population": 18200,
+    "payout_type": "per_call",
+    "payout_usd": 95.0,
+    "us_avg_payout_usd": 115.0,
+    "covered_zips": 1,
+    "total_zips": 4,
+    "competition_tier": "H",
+    "offer_live": true
+  }
+]

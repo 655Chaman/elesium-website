@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Local SEO &amp; Google Business Profile Revenue Calculator</title>
+<style>
+:root{--bg:#090d16;--card:#111827;--line:#1e293b;--accent:#38bdf8;--ok:#10b981;--ink:#f1f5f9;--muted:#94a3b8}
+*{box-sizing:border-box;margin:0;padding:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+body{background:var(--bg);color:var(--ink);padding:20px;display:flex;justify-content:center;align-items:center;min-height:100vh}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;max-width:740px;width:100%;padding:28px}
+h1{font-size:21px;margin-bottom:4px}.sub{color:var(--muted);font-size:13px;margin-bottom:18px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.sl{margin-bottom:14px}.row{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:18px}
+.stat{background:#0c121e;border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
+.k{font-size:11px;text-transform:uppercase;color:var(--muted)}.v{font-size:24px;font-weight:800;margin-top:6px}
+.foot{margin-top:18px;padding-top:12px;border-top:1px solid var(--line);font-size:12px;color:var(--muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.foot a{color:var(--accent);text-decoration:none;font-weight:600}@media(max-width:600px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Local SEO &amp; Google Map Pack Revenue Calculator</h1>
+  <p class="sub">Convert GBP calls, direction requests, and website taps into monthly booked revenue.</p>
+  <div class="sl"><div class="row"><span>Monthly Local Searches (Top 3)</span><span id="sD">2,500</span></div><input id="s" type="range" min="200" max="25000" step="100" value="2500"></div>
+  <div class="sl"><div class="row"><span>Map Pack Action Rate (Call/Visit %)</span><span id="rD">8.0%</span></div><input id="r" type="range" min="2" max="20" step="0.5" value="8"></div>
+  <div class="sl"><div class="row"><span>Lead-to-Customer Close Rate (%)</span><span id="cD">35%</span></div><input id="c" type="range" min="10" max="75" step="5" value="35"></div>
+  <div class="sl"><div class="row"><span>Average Customer Job Value ($)</span><span id="aD">$850</span></div><input id="a" type="range" min="100" max="15000" step="50" value="850"></div>
+  <div class="grid">
+    <div class="stat"><div class="k">Calls / Bookings / Mo</div><div class="v" id="bk">-</div></div>
+    <div class="stat"><div class="k">New Customers / Mo</div><div class="v" id="cu">-</div></div>
+    <div class="stat"><div class="k">Annualized Revenue</div><div class="v" style="color:var(--ok)" id="yr">-</div></div>
+  </div>
+  <div class="foot"><span>GBP + Review signals drive ~52% of Local Pack weight.</span><span><a href="https://elesium.online/" rel="noopener" target="_blank">Powered by Elesium</a></span></div>
+</div>
+<script>
+function calc(){
+  const S=+s.value,R=+r.value/100,C=+c.value/100,A=+a.value;
+  sD.textContent=S.toLocaleString();rD.textContent=(R*100).toFixed(1)+'%';cD.textContent=Math.round(C*100)+'%';aD.textContent='$'+A.toLocaleString();
+  const leads=S*R,cust=leads*C;
+  bk.textContent=Math.round(leads).toLocaleString();cu.textContent=Math.round(cust).toLocaleString();yr.textContent='$'+Math.round(cust*A*12).toLocaleString();
+}
+['s','r','c','a'].forEach(id=>document.getElementById(id).addEventListener('input',calc));calc();
+</script>
+</body></html>
