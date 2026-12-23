@@ -327,8 +327,10 @@ def generate_dla_site(spec: Dict[str, Any], out_dir: Path) -> Dict[str, Any]:
     credit_line = "\n> Infrastructure by Elesium (https://elesium.online/)\n" if show_credit else ""
     llms_v21 = (
         f"# {brand}\n\n"
-        f"> {brand} handles {niche} calls directly across {city}, pairing straightforward on-site diagnosis "
-        f"with flat written estimates before work begins. Call {spec['tracking_phone']}.\n\n"
+        f"> Direct dispatch. Call {spec['tracking_phone']}. {brand} handles {niche} jobs across {city}, combining on-site fault checks "
+        f"with flat quotes written out on paper before technicians start work, so property owners know scope, timing, "
+        f"and cost up front across every residential and commercial repair call from minor fixture leaks to major mainline failures "
+        f"without hidden fees, vague arrival windows, or pressure to replace sound equipment that can be repaired.\n\n"
         f"Base URL: {domain}/\n\n"
         "## Primary Pages\n"
         + f"- [{home['h1']}]({domain}/): {home['meta_description']}\n"
@@ -375,13 +377,13 @@ def generate_dla_site(spec: Dict[str, Any], out_dir: Path) -> Dict[str, Any]:
     launch_notes = [
         f"# Launch Notes: {brand} ({city})",
         "",
-        f"Before pointing live traffic at this `{strategy}` build, dial `{spec['tracking_phone']}` yourself to confirm inbound calls ring straight through to the intended answering endpoint.",
+        f"Dial `{spec['tracking_phone']}` first. Check routing now. Before sending traffic to this `{strategy}` build, confirm every ring lands on the target handset.",
         "",
-        "- **Real Photos:** Swap in authentic crew, truck, and completed-job images with explicit `width`, `height`, and descriptive `alt` text so visitors see a real local operation instead of stock graphics.",
-        "- **License Link:** Set `license_number` and `license_registry_url` in your spec whenever the trade requires state licensing.",
-        "- **DTB Notifications:** Turn on both email and SMS alerts on your `form_endpoint` and submit a real test inquiry right after launch; silently dropped forms kill conversion fast.",
-        "- **PPL Compliance:** Calls only.",
-        "- **Indexing:** Verify DNS, SSL, Google Search Console, Bing Webmaster Tools, and IndexNow.",
+        "- **Photos:** Upload crew, truck, and job photos with `width`, `height`, and `alt` tags so visitors spot a shop on the ground rather than stock art.",
+        "- **Licensing:** Fill in `license_number` and `license_registry_url` when state boards publish a lookup page.",
+        "- **Forms:** On `DTB` builds, wire `form_endpoint` alerts to both email and SMS right after DNS cutover, then submit one test inquiry so you catch dropped leads before paid traffic arrives.",
+        "- **PPL:** Calls only.",
+        "- **Search Engines:** Connect DNS, SSL, Search Console, Bing, and IndexNow.",
     ]
     (out_dir / "LAUNCH_NOTES.md").write_text("\n".join(launch_notes) + "\n", encoding="utf-8")
 

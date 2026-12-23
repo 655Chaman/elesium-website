@@ -123,7 +123,7 @@ TRADE_COPY: List[Tuple[Tuple[str, ...], Dict[str, Any]]] = [
     (
         ("sewer", "camera"),
         {
-            "capsule": "Guesswork wastes yard excavation money. {brand} runs fiber-optic sewer camera inspections across {city} to spot cracks, bellies, offsets, and tree roots on video before digging starts. Call {phone} to book a scope and get a clear locator mark.",
+            "capsule": "Fiber-optic sewer camera inspections in {city} show cracks, bellies, offsets, and tree roots on video before any digging starts. Guesswork wastes money. Call {brand} at {phone} to book a scope and get an above-ground locator mark.",
             "highlights": [
                 "HD push-camera footage showing joints, roots, grease, and pipe material",
                 "Surface RF locating to paint exact depth and problem spots above ground",
@@ -532,7 +532,13 @@ def plan_clusters(
             display_phrase = phrase_key
 
         trade_copy = _match_trade_copy(display_phrase, niche, brand_name, city, tracking_phone, is_home=is_home)
-        meta_desc = trade_copy["answer_capsule"][:156].rsplit(" ", 1)[0].rstrip(",;:") + "."
+        sents = [s.strip() for s in re.split(r"(?<=[.!?])\s+", trade_copy["answer_capsule"].strip()) if s.strip()]
+        meta_desc = sents[0]
+        if len(sents) > 1 and len(meta_desc) + 1 + len(sents[1]) <= 158:
+            meta_desc = f"{meta_desc} {sents[1]}"
+        if len(meta_desc) > 158:
+            cut = meta_desc[:155].rsplit(",", 1)[0] if "," in meta_desc[:155] else meta_desc[:155].rsplit(" ", 1)[0]
+            meta_desc = cut.rstrip(",;:") + "."
 
         return {
             "is_home": is_home,
